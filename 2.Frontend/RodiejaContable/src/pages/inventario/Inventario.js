@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   Table,
   Card,
@@ -8,8 +8,9 @@ import {
   Tag,
   Space,
   Typography,
-  Drawer,
   Grid,
+  Row,
+  Col,
   message,
   Spin,
   Image,
@@ -19,17 +20,21 @@ import {
   SearchOutlined,
   PlusOutlined,
   FilterOutlined,
+  ReloadOutlined,
+  UpOutlined,
+  DownOutlined,
   CheckCircleOutlined,
   CloseCircleOutlined,
   SyncOutlined,
   EditOutlined,
   DeleteOutlined,
-  ToolOutlined,
   StarFilled
 } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import InventarioService from '../../api/inventario';
 import { usePartesVehiculo } from '../../hooks/usePartesVehiculo';
+import { useMarcas } from '../../hooks/useMarcas';
+import { useModelos } from '../../hooks/useModelos';
 import { audatexService } from '../../api';
 import { useRepuesto } from '../../hooks/useInventario';
 import { formatImageUrl } from '../../utils/imageUtils';
@@ -71,41 +76,30 @@ const Inventario = () => {
   const [oportunidadesPorRepuesto, setOportunidadesPorRepuesto] = useState({});
   const { data: partesVehiculo = [], isLoading: loadingPartes } = usePartesVehiculo();
 
-  const [filterVisible, setFilterVisible] = useState(false);
+  const [mostrarFiltros, setMostrarFiltros] = useState(true);
   const [filtros, setFiltros] = useState({
+    busqueda: '',
     estado: null,
     parteVehiculoId: null,
-    ubicacion: null,
+    ubicacion: '',
+    marcaId: null,
+    modeloId: null,
+    anio: null,
   });
+  const { data: marcas = [], isLoading: isLoadingMarcas } = useMarcas();
+  const { data: modelos = [], isLoading: isLoadingModelos } = useModelos(filtros.marcaId);
   const [pagination, setPagination] = useState({
     current: 1,
     pageSize: 10,
-    total: 0,
   });
 
   // Fetch data from API
-  const fetchData = async (customFiltros) => {
+  const fetchData = async () => {
     try {
       setLoading(true);
-      const filtrosActivos = customFiltros !== undefined ? customFiltros : filtros;
-      const { estado, parteVehiculoId, ubicacion } = filtrosActivos;
-
-      // Build query params
-      const queryParams = {
-        ...(estado && { estado }),
-        ...(parteVehiculoId && { parteVehiculoId }),
-        ...(ubicacion && { ubicacion }),
-      };
-
-      const data = await InventarioService.getRepuestos(queryParams);
-      const activeData = Array.isArray(data) ? data.filter(item => item.activo) : [];
-
+      const respData = await InventarioService.getRepuestos();
+      const activeData = Array.isArray(respData) ? respData.filter(item => item.activo) : [];
       setData(activeData);
-      setPagination(prev => ({
-        ...prev,
-        total: activeData.length,
-        current: 1,
-      }));
     } catch (error) {
       console.error('Error fetching data:', error);
       message.error('Error al cargar el inventario');
@@ -138,31 +132,110 @@ const Inventario = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
-  // Handle table change (pagination, filters, sorter)
-  const handleTableChange = (newPagination) => {
-    setPagination(prev => ({
-      ...prev,
-      current: newPagination.current,
-      pageSize: newPagination.pageSize,
-    }));
+  const marcaSeleccionada = useMemo(
+    () => marcas.find((m) => m.id === filtros.marcaId)?.nombre || null,
+    [marcas, filtros.marcaId]
+  );
+
+  const modeloSeleccionado = useMemo(
+    () => modelos.find((m) => m.id === filtros.modeloId)?.nombre || null,
+    [modelos, filtros.modeloId]
+  );
+
+  const aniosDisponibles = useMemo(() => {
+    const anios = new Set();
+    data.forEach((item) => {
+      if (marcaSeleccionada && (item.marca || '').toLowerCase() !== marcaSeleccionada.toLowerCase()) return;
+      if (modeloSeleccionado && (item.modelo || '').toLowerCase() !== modeloSeleccionado.toLowerCase()) return;
+      if (item.anioVehiculo) anios.add(Number(item.anioVehiculo));
+    });
+    return Array.from(anios).sort((a, b) => b - a);
+  }, [data, marcaSeleccionada, modeloSeleccionado]);
+
+  const filteredData = useMemo(() => {
+    const busquedaNorm = (filtros.busqueda || '').trim().toLowerCase();
+    const ubicacionNorm = (filtros.ubicacion || '').trim().toLowerCase().replace(/\s+/g, '');
+
+    return data.filter((item) => {
+      if (filtros.estado && item.estado?.toUpperCase() !== filtros.estado.toUpperCase()) {
+        return false;
+      }
+      if (filtros.parteVehiculoId && item.parteVehiculoId !== parseInt(filtros.parteVehiculoId, 10)) {
+        return false;
+      }
+      if (ubicacionNorm) {
+        const itemUb = (item.ubicacion || '').toLowerCase().replace(/\s+/g, '');
+        if (!itemUb.includes(ubicacionNorm)) return false;
+      }
+      if (marcaSeleccionada && (item.marca || '').toLowerCase() !== marcaSeleccionada.toLowerCase()) {
+        return false;
+      }
+      if (modeloSeleccionado && (item.modelo || '').toLowerCase() !== modeloSeleccionado.toLowerCase()) {
+        return false;
+      }
+      if (filtros.anio && Number(item.anioVehiculo) !== Number(filtros.anio)) {
+        return false;
+      }
+      if (busquedaNorm) {
+        const campos = [
+          item.codigo,
+          item.descripcion,
+          item.marca,
+          item.modelo,
+          item.anioVehiculo,
+          item.parteVehiculo,
+          item.vehiculoCodigo,
+          item.ubicacion,
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        if (!campos.includes(busquedaNorm)) return false;
+      }
+      return true;
+    });
+  }, [data, filtros, marcaSeleccionada, modeloSeleccionado]);
+
+  const actualizarFiltro = (campo, valor) => {
+    setFiltros((prev) => {
+      const next = { ...prev, [campo]: valor };
+      if (campo === 'marcaId') {
+        next.modeloId = null;
+      }
+      return next;
+    });
+    setPagination((prev) => ({ ...prev, current: 1 }));
   };
 
-  // Handle search
-  const handleSearch = (value) => {
-    if (value) {
-      InventarioService.buscarPorCodigo(value)
-        .then((results) => {
-          const activeResults = Array.isArray(results) ? results.filter(item => item.activo) : [];
-          setData(activeResults);
-          setPagination(prev => ({ ...prev, current: 1, total: activeResults.length }));
-        })
-        .catch((error) => {
-          console.error('Error searching:', error);
-          message.error('Error al buscar repuestos');
-        });
-    } else {
-      fetchData();
-    }
+  const limpiarFiltros = () => {
+    setFiltros({
+      busqueda: '',
+      estado: null,
+      parteVehiculoId: null,
+      ubicacion: '',
+      marcaId: null,
+      modeloId: null,
+      anio: null,
+    });
+    setPagination((prev) => ({ ...prev, current: 1 }));
+  };
+
+  const tieneFiltrosActivos = Boolean(
+    filtros.busqueda ||
+    filtros.estado ||
+    filtros.parteVehiculoId ||
+    filtros.ubicacion ||
+    filtros.marcaId ||
+    filtros.modeloId ||
+    filtros.anio
+  );
+
+  // Handle table change (pagination, filters, sorter)
+  const handleTableChange = (newPagination) => {
+    setPagination({
+      current: newPagination.current,
+      pageSize: newPagination.pageSize,
+    });
   };
 
   // Handle delete
@@ -225,6 +298,15 @@ const Inventario = () => {
       dataIndex: 'descripcion',
       key: 'descripcion',
       width: 250,
+    },
+    {
+      title: 'Vehículo',
+      key: 'vehiculo',
+      width: 200,
+      render: (_, record) => {
+        const texto = [record.marca, record.modelo, record.anioVehiculo].filter(Boolean).join(' ');
+        return texto || '-';
+      },
     },
     {
       title: 'Parte',
@@ -293,21 +375,21 @@ const Inventario = () => {
       width: 150,
       filters: [
         { text: 'En Stock', value: 'STOCK' },
+        { text: 'En Proceso', value: 'PROCESO' },
         { text: 'Vendido', value: 'VENDIDO' },
         { text: 'Agotado', value: 'AGOTADO' },
-        { text: 'Disponible', value: 'DISPONIBLE' },
-        { text: 'Desarmado', value: 'DESARMADO' },
-        { text: 'En Reparación', value: 'REPARACION' },
+        { text: 'Dañado', value: 'DAÑADO' },
+        { text: 'Uso Interno', value: 'USADO_INTERNO' },
       ],
       onFilter: (value, record) => record.estado === value,
       render: (estado) => {
         const estados = {
           'STOCK': { color: 'success', icon: <CheckCircleOutlined />, label: 'En Stock' },
+          'PROCESO': { color: 'processing', icon: <SyncOutlined spin />, label: 'En Proceso' },
           'VENDIDO': { color: 'default', icon: <CheckCircleOutlined />, label: 'Vendido' },
           'AGOTADO': { color: 'error', icon: <CloseCircleOutlined />, label: 'Agotado' },
-          'DISPONIBLE': { color: 'processing', icon: <SyncOutlined spin />, label: 'Disponible' },
-          'DESARMADO': { color: 'warning', icon: <ToolOutlined />, label: 'Desarmado' },
-          'REPARACION': { color: 'processing', icon: <SyncOutlined spin />, label: 'En Reparación' },
+          'DAÑADO': { color: 'warning', icon: <CloseCircleOutlined />, label: 'Dañado' },
+          'USADO_INTERNO': { color: 'purple', icon: <CheckCircleOutlined />, label: 'Uso Interno' },
         };
 
         const estadoInfo = estados[estado] || { color: 'default', icon: null, label: estado };
@@ -390,10 +472,10 @@ const Inventario = () => {
   ];
 
   return (
-    <div style={{ maxWidth: '1200px', margin: '0 auto', paddingBottom: '40px' }}>
+    <div style={{ maxWidth: '1200px', margin: '0 auto', padding: screens.sm ? '0 0 40px' : '0 4px 32px' }}>
       {/* ── Header de navegación ─────────────────────── */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', flexWrap: 'wrap', gap: '16px' }}>
-        <div>
+        <div style={{ flex: '1 1 240px' }}>
           <Title level={3} style={{ margin: 0, fontWeight: 600 }}>Gestión de Inventario</Title>
           <Text type="secondary">Administra los repuestos disponibles, en reparación o agotados.</Text>
         </div>
@@ -404,7 +486,7 @@ const Inventario = () => {
             onClick={() => navigate('/inventario/nuevo')}
             size="large"
             className="btn-agregar"
-            style={{ minWidth: '180px', borderRadius: '6px' }}
+            style={{ width: screens.sm ? 'auto' : '100%', minWidth: screens.sm ? '180px' : undefined, borderRadius: '6px' }}
           >
             Nuevo Repuesto
           </Button>
@@ -413,30 +495,199 @@ const Inventario = () => {
 
       <Card
         bordered={false}
-        style={{ borderRadius: '12px', border: '1px solid #f0f0f0', boxShadow: '0 4px 12px rgba(0,0,0,0.03)' }}
-        bodyStyle={{ padding: '24px' }}
+        style={{ borderRadius: '12px', border: '1px solid #f0f0f0', boxShadow: '0 4px 12px rgba(0,0,0,0.03)', marginBottom: '20px' }}
+        bodyStyle={{ padding: screens.sm ? '20px 24px' : '16px' }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: '12px' }}>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', flex: '1 1 auto', width: '100%' }}>
-            <Search
-              placeholder="Buscar por código..."
-              allowClear
-              enterButton={<SearchOutlined />}
-              size="large"
-              style={{ flex: '1 1 auto', minWidth: '200px', maxWidth: '400px' }}
-              onSearch={handleSearch}
-            />
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: mostrarFiltros ? '18px' : '0', flexWrap: 'wrap', gap: '12px' }}>
+          <Title
+            level={5}
+            style={{ margin: 0, display: 'flex', alignItems: 'center', cursor: 'pointer', userSelect: 'none' }}
+            onClick={() => setMostrarFiltros((prev) => !prev)}
+          >
+            <FilterOutlined style={{ marginRight: '8px', color: '#3b82f6' }} />
+            Filtros de Búsqueda
+            {mostrarFiltros ? (
+              <UpOutlined style={{ marginLeft: '8px', fontSize: '12px', color: '#94a3b8' }} />
+            ) : (
+              <DownOutlined style={{ marginLeft: '8px', fontSize: '12px', color: '#94a3b8' }} />
+            )}
+          </Title>
+          <Space wrap style={{ width: screens.sm ? 'auto' : '100%', justifyContent: screens.sm ? 'flex-end' : 'flex-start' }}>
+            {tieneFiltrosActivos && (
+              <Button onClick={limpiarFiltros}>
+                Limpiar filtros
+              </Button>
+            )}
             <Button
-              size="large"
-              icon={<FilterOutlined />}
-              onClick={() => setFilterVisible(true)}
-              style={{ flex: '1 1 auto', maxWidth: '120px' }}
+              icon={<ReloadOutlined />}
+              onClick={fetchData}
+              loading={loading}
             >
-              Filtros
+              Actualizar
             </Button>
-          </div>
+          </Space>
         </div>
 
+        {mostrarFiltros && (
+          <Row gutter={[12, 12]} align="middle">
+            <Col xs={24} sm={24} md={12} lg={8}>
+              <Search
+                placeholder="Buscar por código, descripción..."
+                allowClear
+                enterButton={<SearchOutlined />}
+                value={filtros.busqueda}
+                onChange={(e) => actualizarFiltro('busqueda', e.target.value)}
+                onSearch={(value) => actualizarFiltro('busqueda', value)}
+                style={{ width: '100%' }}
+              />
+            </Col>
+            <Col xs={24} sm={12} md={6} lg={5}>
+              <Select
+                style={{ width: '100%' }}
+                placeholder="Seleccione marca"
+                allowClear
+                showSearch
+                optionFilterProp="children"
+                loading={isLoadingMarcas}
+                value={filtros.marcaId}
+                onChange={(value) => actualizarFiltro('marcaId', value || null)}
+              >
+                {marcas.map((marca) => (
+                  <Option key={marca.id} value={marca.id}>
+                    {marca.nombre}
+                  </Option>
+                ))}
+              </Select>
+            </Col>
+            <Col xs={24} sm={12} md={6} lg={5}>
+              <Select
+                style={{ width: '100%' }}
+                placeholder={filtros.marcaId ? 'Seleccione modelo' : 'Elija marca primero'}
+                allowClear
+                showSearch
+                optionFilterProp="children"
+                disabled={!filtros.marcaId}
+                loading={isLoadingModelos}
+                value={filtros.modeloId}
+                onChange={(value) => actualizarFiltro('modeloId', value || null)}
+              >
+                {modelos.map((modelo) => (
+                  <Option key={modelo.id} value={modelo.id}>
+                    {modelo.nombre}
+                  </Option>
+                ))}
+              </Select>
+            </Col>
+            <Col xs={12} sm={12} md={6} lg={3}>
+              <Select
+                style={{ width: '100%' }}
+                placeholder="Año"
+                allowClear
+                showSearch
+                optionFilterProp="children"
+                value={filtros.anio}
+                onChange={(value) => actualizarFiltro('anio', value || null)}
+              >
+                {aniosDisponibles.map((anio) => (
+                  <Option key={anio} value={anio}>
+                    {anio}
+                  </Option>
+                ))}
+              </Select>
+            </Col>
+            <Col xs={12} sm={12} md={6} lg={3}>
+              <Select
+                style={{ width: '100%' }}
+                placeholder="Estado"
+                allowClear
+                value={filtros.estado}
+                onChange={(value) => actualizarFiltro('estado', value || null)}
+              >
+                <Option value="STOCK">En Stock</Option>
+                <Option value="PROCESO">En Proceso</Option>
+                <Option value="VENDIDO">Vendido</Option>
+                <Option value="AGOTADO">Agotado</Option>
+                <Option value="DAÑADO">Dañado</Option>
+                <Option value="USADO_INTERNO">Uso Interno</Option>
+              </Select>
+            </Col>
+            <Col xs={24} sm={12} md={6} lg={6}>
+              <Select
+                style={{ width: '100%' }}
+                placeholder="Parte del vehículo"
+                allowClear
+                showSearch
+                optionFilterProp="children"
+                loading={loadingPartes}
+                value={filtros.parteVehiculoId}
+                onChange={(value) => actualizarFiltro('parteVehiculoId', value || null)}
+              >
+                {partesVehiculo.map(parte => (
+                  <Option key={parte.id} value={parte.id}>
+                    {parte.nombre}
+                  </Option>
+                ))}
+              </Select>
+            </Col>
+            <Col xs={24} sm={12} md={6} lg={6}>
+              <Input
+                placeholder="Ubicación (Ej: B1 Z1)"
+                allowClear
+                prefix={<FilterOutlined style={{ color: '#bfbfbf' }} />}
+                value={filtros.ubicacion}
+                onChange={(e) => actualizarFiltro('ubicacion', e.target.value)}
+              />
+            </Col>
+          </Row>
+        )}
+
+        {tieneFiltrosActivos && (
+          <div style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+            <Text type="secondary" style={{ fontSize: 12, marginRight: 4 }}>Filtros activos:</Text>
+            {filtros.busqueda && (
+              <Tag color="blue" closable onClose={() => actualizarFiltro('busqueda', '')}>
+                Búsqueda: &quot;{filtros.busqueda}&quot;
+              </Tag>
+            )}
+            {marcaSeleccionada && (
+              <Tag color="geekblue" closable onClose={() => actualizarFiltro('marcaId', null)}>
+                Marca: {marcaSeleccionada}
+              </Tag>
+            )}
+            {modeloSeleccionado && (
+              <Tag color="cyan" closable onClose={() => actualizarFiltro('modeloId', null)}>
+                Modelo: {modeloSeleccionado}
+              </Tag>
+            )}
+            {filtros.anio && (
+              <Tag color="gold" closable onClose={() => actualizarFiltro('anio', null)}>
+                Año: {filtros.anio}
+              </Tag>
+            )}
+            {filtros.estado && (
+              <Tag color="green" closable onClose={() => actualizarFiltro('estado', null)}>
+                Estado: {filtros.estado}
+              </Tag>
+            )}
+            {filtros.parteVehiculoId && (
+              <Tag color="purple" closable onClose={() => actualizarFiltro('parteVehiculoId', null)}>
+                Parte: {partesVehiculo.find(p => p.id === filtros.parteVehiculoId)?.nombre || filtros.parteVehiculoId}
+              </Tag>
+            )}
+            {filtros.ubicacion && (
+              <Tag color="orange" closable onClose={() => actualizarFiltro('ubicacion', '')}>
+                Ubicación: {filtros.ubicacion}
+              </Tag>
+            )}
+          </div>
+        )}
+      </Card>
+
+      <Card
+        bordered={false}
+        style={{ borderRadius: '12px', border: '1px solid #f0f0f0', boxShadow: '0 4px 12px rgba(0,0,0,0.03)' }}
+        bodyStyle={{ padding: screens.sm ? '24px' : '12px' }}
+      >
         <Spin spinning={loading}>
           <Table 
             scroll={{ x: 'max-content' }}
@@ -445,106 +696,25 @@ const Inventario = () => {
               style: { cursor: 'pointer' }
             })}
             columns={columns}
-            dataSource={data}
+            dataSource={filteredData}
             pagination={{
-              ...pagination,
+              current: pagination.current,
+              pageSize: pagination.pageSize,
+              total: filteredData.length,
+              responsive: true,
+              size: screens.sm ? 'default' : 'small',
               showSizeChanger: true,
-              showQuickJumper: true,
-              showTotal: (total) => `Total ${total} repuestos`,
+              showQuickJumper: screens.sm,
+              showTotal: (total, range) => `Mostrando ${range[0]}-${range[1]} de ${total} repuestos`,
               pageSizeOptions: ['10', '20', '50', '100'],
             }}
             loading={loading}
             onChange={handleTableChange}
             rowKey="id"
-            style={{ marginTop: 16 }}
+            style={{ marginTop: 8 }}
           />
         </Spin>
       </Card>
-
-      <Drawer
-        title="Filtros de búsqueda"
-        placement="right"
-        onClose={() => setFilterVisible(false)}
-        open={filterVisible}
-        width={350}
-      >
-        <Space direction="vertical" style={{ width: '100%' }}>
-          <div>
-            <Text strong>Estado</Text>
-            <Select
-              style={{ width: '100%', marginTop: 8 }}
-              placeholder="Seleccionar estado"
-              allowClear
-              value={filtros.estado}
-              onChange={(value) => setFiltros({ ...filtros, estado: value })}
-            >
-              <Option value="STOCK">En Stock</Option>
-              <Option value="VENDIDO">Vendido</Option>
-              <Option value="AGOTADO">Agotado</Option>
-              <Option value="DISPONIBLE">Disponible</Option>
-              <Option value="DESARMADO">Desarmado</Option>
-              <Option value="REPARACION">En Reparación</Option>
-            </Select>
-          </div>
-
-          <div>
-            <Text strong>Parte del Vehículo</Text>
-            <Select
-              style={{ width: '100%', marginTop: 8 }}
-              placeholder="Seleccionar parte"
-              allowClear
-              loading={loadingPartes}
-              value={filtros.parteVehiculoId}
-              onChange={(value) => setFiltros({ ...filtros, parteVehiculoId: value })}
-            >
-              {partesVehiculo.map(parte => (
-                <Option key={parte.id} value={parte.id}>
-                  {parte.nombre}
-                </Option>
-              ))}
-            </Select>
-          </div>
-
-          <div>
-            <Text strong>Ubicación</Text>
-            <Input
-              placeholder="Ej: B1 Z1 P1"
-              style={{ marginTop: 8 }}
-              value={filtros.ubicacion || ''}
-              onChange={(e) => setFiltros({ ...filtros, ubicacion: e.target.value })}
-            />
-          </div>
-
-          <Button
-            type="primary"
-            block
-            style={{ marginTop: 16 }}
-            onClick={() => {
-              fetchData();
-              setFilterVisible(false);
-            }}
-          >
-            Aplicar Filtros
-          </Button>
-
-          <Button
-            block
-            style={{ marginTop: 8 }}
-            onClick={() => {
-              const filtrosLimpios = {
-                estado: null,
-                parteVehiculoId: null,
-                ubicacion: null,
-              };
-              setFiltros(filtrosLimpios);
-              fetchData(filtrosLimpios);
-              setFilterVisible(false);
-            }}
-          >
-            Limpiar Filtros
-          </Button>
-        </Space>
-      </Drawer>
     </div>
   );
 };
