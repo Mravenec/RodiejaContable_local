@@ -23,6 +23,17 @@
           "agent": "orchestrator-1"
         }
       ]
+    },
+    "ROD-0-2": {
+      "active_ms": 0,
+      "paused": false,
+      "open": {
+        "start": "2026-12-10T19:14:37.955Z",
+        "last": "2026-12-10T19:14:37.955Z",
+        "agent": "orchestrator-1",
+        "event": "claim"
+      },
+      "segments": []
     }
   },
   "land": {
