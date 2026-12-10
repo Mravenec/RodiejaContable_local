@@ -1,0 +1,14 @@
+{"at":"2026-12-10T18:31:47.275Z","type":"create","issueId":"ROD-0-1","column":"backlog"}
+{"at":"2026-12-10T18:31:47.493Z","type":"create","issueId":"ROD-0-2","column":"backlog"}
+{"at":"2026-12-10T18:31:47.715Z","type":"create","issueId":"ROD-0-3","column":"backlog"}
+{"at":"2026-12-10T18:31:47.933Z","type":"create","issueId":"ROD-0-4","column":"backlog"}
+{"at":"2026-12-10T18:31:48.116Z","type":"create","issueId":"ROD-0-5","column":"backlog"}
+{"at":"2026-12-10T18:44:46.302Z","type":"claim","issueId":"ROD-0-1","agent":"orchestrator-1"}
+{"at":"2026-12-10T18:44:46.818Z","type":"checklist","issueId":"ROD-0-1","item":"1"}
+{"at":"2026-12-10T18:44:47.136Z","type":"checklist","issueId":"ROD-0-1","item":"2"}
+{"at":"2026-12-10T18:44:47.466Z","type":"checklist","issueId":"ROD-0-1","item":"3"}
+{"at":"2026-12-10T18:46:31.003Z","type":"evidence","issueId":"ROD-0-1","title":"Promote columns"}
+{"at":"2026-12-10T18:46:31.347Z","type":"checklist","issueId":"ROD-0-1","item":"4"}
+{"at":"2026-12-10T18:46:31.690Z","type":"evidence","issueId":"ROD-0-1","title":"UI + Local adapt"}
+{"at":"2026-12-10T18:46:32.047Z","type":"checklist","issueId":"ROD-0-1","item":"5"}
+{"at":"2026-12-10T18:46:32.551Z","type":"move","issueId":"ROD-0-1","from":"doing","to":"testing","reason":"Local harness adapted; UI up; awaiting human walkthrough confirmation"}

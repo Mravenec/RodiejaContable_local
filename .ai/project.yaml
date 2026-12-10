@@ -1,0 +1,7 @@
+# Rodieja Contable — host identity for private.board + harness process
+# Existing product trees stay: 0.BaseDeDatos / 1.Backend/RodiejaContable / 2.Frontend/RodiejaContable
+
+module_name: RodiejaContable
+
+# Layer audit allowlist: services with no table / no I*Repository (document why in .ai/specs).
+services_without_repository: []

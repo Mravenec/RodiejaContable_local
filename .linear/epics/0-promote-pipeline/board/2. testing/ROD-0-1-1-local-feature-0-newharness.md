@@ -1,0 +1,104 @@
+---
+id: ROD-0-1
+title: 1. Local — feature/0.newharness
+role: orchestrator
+epic: 0
+estimate: 1
+blocked_by: []
+blocks:
+  - ROD-0-2
+agent: orchestrator-1
+claimed_at: "2026-12-10T18:44:46.292Z"
+---
+## Objetivo
+
+Trabajo en Local (`feature/0.newharness`). Columnas de este ticket: `doing` → `testing`. Las rules, skills y specs de producto que ya existen se quedan. El tablero operativo es solo `.linear` (sin `_linear`). En esta primera pasada no se promueve a Development, Stage, UAT ni Producción.
+
+## Checklist
+
+- [x] Conservar rules, skills y specs de RodiejaContable_local
+- [x] Quitar `_linear` y operar solo con `.linear`
+- [x] Dejar un solo snapshot de board: `.docs/board/0-promote-pipeline`
+- [x] Mostrar columnas Local → qa-development → qa-stage → qa-uat → production → done → summarize
+- [x] Levantar la interfaz y recorrer este primer paso juntos
+
+## Evidence
+
+Layer artifacts for the living HTML (code, commands, results). Compact windows — not the whole file. After each checklist item: `evidence <id> --title …`.
+
+### Promote columns
+
+Path: `.linear/config.yaml`
+
+```yaml
+columns:
+  0. backlog
+  1. doing
+  2. testing
+  3. qa-development
+  4. qa-stage
+  5. qa-uat
+  6. production
+  7. done
+  8. summarize
+```
+
+Ran:
+
+```bash
+board columns in config.yaml
+```
+
+Result:
+
+```text
+columns:
+  0. backlog
+  1. doing
+  2. testing
+  3. qa-development
+  4. qa-stage
+  5. qa-uat
+  6. production
+  7. done
+  8. summarize
+```
+
+### UI + Local adapt
+
+Path: `AGENTS.md`
+
+```markdown
+Kept: database-workflow skill, database-import-export rule
+Repointed: AGENTS.md, .agents/AGENTS.md, linear-gate/checklist/multiagente → .linear
+Legacy (alwaysApply false): linear-plan-*.mdc
+Added: .ai process from harness + rodieja-pipeline harness + promote columns
+Deployment AGENTS + deploy skill: Local→Dev→Stage→UAT→Prod
+Removed: _linear; .docs/board only 0-promote-pipeline
+```
+
+Ran:
+
+```bash
+http://127.0.0.1:47382
+```
+
+Result:
+
+```text
+UI: http://127.0.0.1:47382
+API: http://127.0.0.1:47381
+Epic: 0-promote-pipeline
+Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes
+```
+
+## History
+
+- 2026-12-10T18:46:32.541Z moved doing → testing (Local harness adapted; UI up; awaiting human walkthrough confirmation)
+- 2026-12-10T18:46:32.040Z checklist item 5 marked
+- 2026-12-10T18:46:31.340Z checklist item 4 marked
+- 2026-12-10T18:44:47.460Z checklist item 3 marked
+- 2026-12-10T18:44:47.131Z checklist item 2 marked
+- 2026-12-10T18:44:46.810Z checklist item 1 marked
+- 2026-12-10T18:44:46.295Z claimed by orchestrator-1 → doing
+- 2026-12-10T18:31:47.271Z created → backlog

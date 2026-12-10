@@ -1,0 +1,20 @@
+---
+description: Windows git worktrees — agents commit, merge, push feature/{n}-{slug} after summarize, then drop _epic
+alwaysApply: true
+---
+
+# Git worktrees (Windows-first)
+
+Canonical: `.ai/rules/worktrees.md` · spec: `.ai/specs/worktree-auto-integrate.md`
+
+After **every** `claim`: `node .ai/scripts/worktree-add.mjs <ISSUE_ID>`. Starts from newest committed parked same-epic ticket **or** done `blocked_by` (other epics included). Fails if a parked dep is dirty — that owner runs `worktree-commit` / `worktree-finish`.
+
+- Serial `blocked_by`: **wait** for finish on the dep (files arrive via start point).
+- Parallel independent tickets: **do not** merge mid-doing.
+- Ticket verified: `worktree-finish` (layer audit, commit, then park). Refuses before the commit on `layer-audit.mjs` violations. Board refuses dirty `move done`.
+- Whole epic `done`: `worktree-integrate` (apply). Merges into `_epic`, runs the **layer audit** there (exit 1 before persist + prune on violations), **unlinks board junctions**, stops java/vite still using ticket folders, then removes ticket folders. **Fails** if leftover `APP-*` remain (spec failure #9). Primary `.linear/epics` stays. Agent resolves conflicts in `_epic`.
+- Commit guard: every commit helper refuses a folder that is not its own worktree, the primary checkout, a non `ticket/`/`feature/` branch, or new undeclared gitlinks (nested clones) — spec failure #11. Fix the folder; never bypass with `git add -A` on the primary.
+- Never recurse-delete a worktree `.linear/epics` junction (Windows deletes the live board). Recovery: `.docs/board/{n}-{slug}/` · `.ai/rules/board-persist.md`.
+- Then `handoff` (git line + Supervisor / Manager smoke note in the living HTML).
+- Then from the primary checkout: `node .ai/scripts/worktree-push.mjs <n>` (publishes `feature/{n}-{slug}`, drops `_epic` and leftover ticket folders). Never `HEAD`. Never `--force`.
+- After every epic is on origin: `node .ai/scripts/worktree-origin-ready.mjs` — **do not merge `main` yet**.

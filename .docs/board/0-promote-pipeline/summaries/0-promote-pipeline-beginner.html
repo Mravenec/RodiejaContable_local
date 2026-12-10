@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epic 0 — Rodieja · de Local a Produccion — Living summary</title>
+<style>
+:root{
+  --green900:#0f3d2e; --green700:#1b5e42; --green500:#2e8b63;
+  --cream50:#f7f4ec; --cream100:#efe9dc; --copper600:#b06a2c;
+  --ink900:#1c2622; --ink600:#4a5852; --danger:#a23b2d;
+  --code-bg:#0f1a15; --code-fg:#e8f0ea;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth;}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  line-height:1.65; color:var(--ink900); background:var(--cream50);
+  margin:0; font-size:16px; overflow-x:hidden;
+}
+p,li{max-width:72ch;}
+.wrap{max-width:100%; margin:0 auto; padding:10px 14px calc(56px + env(safe-area-inset-bottom,0px));}
+header.hero{
+  background:linear-gradient(135deg,var(--green900),var(--green700));
+  color:#fff; border-radius:14px; padding:22px 18px; margin-bottom:18px;
+  box-shadow:0 4px 16px rgba(15,61,46,.14);
+}
+header.hero h1{margin:0 0 8px; font-size:1.35rem; font-weight:800; letter-spacing:-.3px;}
+header.hero p{margin:4px 0; opacity:.92; font-size:.94rem;}
+.badge{display:inline-block; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3);
+  padding:3px 10px; border-radius:999px; font-size:.76rem; margin:0 6px 6px 0;}
+h2{color:var(--green900); font-weight:800; margin-top:28px; font-size:1.22rem;
+  border-bottom:2px solid var(--cream100); padding-bottom:6px;}
+h3{color:var(--green700); font-weight:700; margin-top:20px; font-size:1.02rem;}
+a{color:var(--green700);}
+.card{background:#fff; border:1px solid var(--cream100); border-radius:12px;
+  padding:16px; margin:12px 0; box-shadow:0 1px 4px rgba(15,61,46,.06);}
+.step{border-left:5px solid var(--green500);}
+.note{border-left:5px solid var(--copper600); background:#fdf7f0;}
+.warn{border-left:5px solid var(--danger); background:#fbf0ee;}
+.ok{border-left:5px solid var(--green500); background:#f0f7f3;}
+.beginner p{margin:10px 0;}
+.beginner p:first-of-type{margin-top:0;}
+code{background:var(--cream100); padding:1px 6px; border-radius:5px; font-size:.9em;
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace; color:var(--green900);}
+pre{background:var(--code-bg); color:var(--code-fg); padding:14px; border-radius:10px;
+  overflow-x:auto; font-size:.79rem; line-height:1.5;
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;}
+pre code{background:none; color:inherit; padding:0;}
+.filepath{display:block; background:var(--green900); color:#cfe6da; font-size:.78rem;
+  padding:6px 12px; border-radius:8px 8px 0 0; margin-bottom:-8px; font-family:Consolas,monospace;}
+.filepath + pre{border-top-left-radius:0; border-top-right-radius:0;}
+.html-window{margin:12px 0;}
+.html-frame{display:block;width:100%;height:240px;border:1px solid var(--cream100);border-radius:0 0 10px 10px;background:#fff;}
+.html-window .filepath + .html-frame{margin-top:0;}
+table{width:100%; border-collapse:collapse; margin:14px 0; background:#fff;}
+th,td{border:1px solid var(--cream100); padding:10px 11px; text-align:left; font-size:.86rem;}
+th{background:var(--green700); color:#fff; font-weight:700;}
+tr:nth-child(even){background:var(--cream50);}
+.table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:14px 0;}
+.table-scroll table{min-width:480px; margin:0;}
+.toc{columns:1;}
+.toc a{
+  display:block; padding:13px 14px; margin-bottom:8px;
+  background:var(--cream50); border:1px solid var(--cream100);
+  border-radius:10px; text-decoration:none; font-size:.94rem;
+}
+.faq dt{font-weight:700; color:var(--green900); margin-top:14px;}
+.faq dd{margin:6px 0 0 0; color:var(--ink600);}
+.checklist{list-style:none; padding-left:0;}
+.checklist li{padding:6px 0 6px 30px; position:relative;}
+.checklist li::before{content:"\2611"; position:absolute; left:0; font-size:1.2rem; color:var(--green700);}
+.checklist li.pending::before{content:"\2610";}
+.pill{font-size:.72rem; background:var(--green500); color:#fff; padding:1px 8px; border-radius:999px;}
+.pill-bounce{background:var(--danger);}
+.pill-fail{background:var(--danger);}
+.hist-bounce,.hist-fail{color:var(--danger);}
+.note-pre{white-space:pre-wrap; font-family:inherit; margin:0;}
+.small{font-size:.85rem; color:var(--ink600);}
+.diagram{background:var(--cream50); border:1px dashed var(--cream100); padding:14px; border-radius:8px;
+  font-family:monospace; font-size:.74rem; white-space:pre; overflow-x:auto; line-height:1.5;}
+.mobile-jump{
+  display:flex; gap:8px; position:sticky; top:0; z-index:20;
+  background:rgba(247,244,236,.94); backdrop-filter:blur(8px);
+  padding:8px 0 10px; margin:-10px -14px 14px; padding-left:14px; padding-right:14px;
+  border-bottom:1px solid var(--cream100);
+}
+.mobile-jump a{
+  flex:1; text-align:center; padding:10px 8px;
+  background:#fff; border:1px solid var(--cream100); border-radius:10px;
+  text-decoration:none; font-size:.82rem; font-weight:600; color:var(--green900);
+}
+.ticket{border-top:3px solid var(--green500); padding-top:8px; margin-top:36px;}
+hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+@media (min-width:900px){
+  body{
+    font-size:17px; line-height:1.7;
+    background:linear-gradient(180deg,#ddd8cb 0%,#e8e3d8 80px,#ebe6db 100%);
+    min-height:100vh;
+  }
+  .mobile-jump{display:none;}
+  .wrap{
+    max-width:920px; margin:32px auto 72px; padding:52px 60px 64px;
+    background:#fff; border-radius:10px;
+    box-shadow:0 1px 2px rgba(15,61,46,.04),0 8px 32px rgba(15,61,46,.10),0 0 0 1px rgba(15,61,46,.05);
+  }
+  header.hero{border-radius:18px; padding:36px 40px; margin-bottom:32px;}
+  header.hero h1{font-size:2rem; letter-spacing:-.6px;}
+  header.hero p{font-size:1rem;}
+  .badge{font-size:.8rem; margin-bottom:0;}
+  h2{font-size:1.45rem; margin-top:44px; padding-bottom:10px;}
+  h3{font-size:1.12rem; margin-top:28px;}
+  .card{padding:22px 26px; margin:18px 0; border-radius:14px;}
+  pre{font-size:.88rem; padding:18px 20px;}
+  .diagram{font-size:.84rem; padding:20px;}
+  .toc{columns:2; gap:28px;}
+  .toc a{padding:3px 0; margin-bottom:0; background:none; border:none; border-radius:0; font-size:inherit;}
+  .toc a:hover{text-decoration:underline;}
+  .table-scroll{overflow:visible;}
+  .table-scroll table{min-width:0; width:100%;}
+  th,td{padding:10px 14px; font-size:.93rem;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="mobile-jump" aria-label="Quick jumps">
+  <a href="#toc">Index</a>
+  <a href="#tickets">Tickets</a>
+  <a href="#handoff">Handoff</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <span class="badge">Epic 0</span>
+    <span class="badge">0-promote-pipeline</span>
+    <span class="badge">Rodieja · Local → Production</span>
+    <span class="badge">living summary</span>
+  </div>
+  <h1>Rodieja · de Local a Produccion</h1>
+  <p>This page is a study guide for the epic. Tickets must show <strong>this work’s</strong> compact code, commands, and results — not the same glossary copied from every other summary. Dark windows are artifacts to study.</p>
+  <p class="small" style="opacity:.85;">Slug <code>promote-pipeline</code> · 0/5 in summarize · Generated 2026-12-10T18:46:32.593Z · active work <strong>1m 46s</strong> (elapsed 1m 46s)</p>
+</header>
+
+<div class="card ok" id="time">
+  <strong>Active work time</strong>
+  <p>Counted only while the board sees work. Waiting for a Run / Approve click, overnight, or parked-in-done time is not included.</p>
+  <ul>
+    <li>Active (calendar of working windows): <strong>1m 46s</strong></li>
+    <li>Agent effort (sum of tickets): <strong>1m 46s</strong></li>
+    <li>Elapsed wall (first work → last event): <strong>1m 46s</strong></li>
+  </ul>
+  <p class="small">Started 2026-12-10T18:44:46.303Z · idle gap 3 min</p>
+</div>
+
+<div class="card beginner" id="for-whom">
+  <strong>Who this is for</strong>
+  <p>You are new to this harness language. Words like JOOQ, GATE_HTTP, IREPO, or summarize may be unfamiliar — this page explains them in plain English using only this ticket’s work.</p>
+</div>
+
+<div class="card note" id="how">
+  <strong>How to read this page</strong>
+  <ul><li>Read Basic concepts once (MariaDB, JOOQ, layers, gates).</li>
+<li>Skim Stack layers so you know which folder each role touches.</li>
+<li>Open What was built on each ticket: SQL, JOOQ, I* layers, .http status, React, compact HTML — those windows are this change, not a copied glossary.</li>
+<li>Walk the checklist as numbered steps — that is the real work contract.</li>
+<li>Use How you can verify to confirm without reading the whole tree first.</li></ul>
+</div>
+
+<div class="card" id="toc">
+  <h3 style="margin-top:0">Index</h3>
+  <div class="toc">
+    <a href="#for-whom">Who this is for</a>
+    <a href="#concepts">Basic concepts</a>
+    <a href="#board">Board flow</a>
+    <a href="#layers">Stack layers</a>
+    <a href="#time">Active time</a>
+    <a href="#log">Epic work log</a>
+    <a href="#tickets">Tickets (sections)</a>
+    <a href="#ROD-0-2">ROD-0-2 — 2. Development — features/development <span class="small">(backlog)</span></a>
+<a href="#ROD-0-3">ROD-0-3 — 3. Stage — features/stage <span class="small">(backlog)</span></a>
+<a href="#ROD-0-4">ROD-0-4 — 4. UAT — features/UAT <span class="small">(backlog)</span></a>
+<a href="#ROD-0-5">ROD-0-5 — 5. Produccion — main <span class="small">(backlog)</span></a>
+<a href="#ROD-0-1">ROD-0-1 — 1. Local — feature/0.newharness <span class="small">(testing)</span></a>
+    <a href="#handoff">Git command + Supervisor / Manager</a>
+    <a href="#faq">FAQ for beginners</a>
+    <a href="#file">Where this file lives</a>
+  </div>
+</div>
+
+<h2 id="concepts">Basic concepts (read once)</h2>
+<div class="card beginner">
+<p><strong>MariaDB (0.database)</strong> — The real database. SQL lives in canonical_sql/. Scripts create/start the container and load schema. Agents do not invent fake data stores.</p>
+<p><strong>JOOQ</strong> — A tool that reads your live tables and generates Java classes (POJOs). Backend code must use those generated types — never hand-write table DTOs.</p>
+<p><strong>Spring layers</strong> — Strict order: JOOQ POJOs → repository interfaces → repositories → service interfaces → services → controller interfaces → controllers → .http under src/test/java/.../http that prove the API. English Javadoc on every I* layer.</p>
+<p><strong>GATE_HTTP</strong> — Frontend must wait until backend .http requests return success (2xx). That proof unlocks UI work.</p>
+<p><strong>React path</strong> — Frontend order is services (HTTP clients) → hooks → pages. Pages should not call raw HTTP helpers directly.</p>
+<p><strong>Summarize</strong> — Final wrap-up column. The living HTML grew from the first claim/move (all tickets, including testing → doing). After every ticket is in done, this column plus handoff store the git command and Supervisor / Manager note.</p>
+<p><strong>Evidence</strong> — Compact fenced snippets on the ticket (## Evidence): SQL, JOOQ, IRepository/Repository, .http request+status, Axios/hook/page, HTML preview. Without them every epic summary looks the same.</p>
+<p><strong>qa-development</strong> — Agent smoke on features/development. Fix on that branch if it fails, then retry before Stage.</p>
+<p><strong>qa-stage</strong> — Agent smoke on features/stage. Fix on that branch if it fails, then retry before UAT.</p>
+<p><strong>qa-uat</strong> — Human smoke on features/UAT. Guide one short instruction at a time. Failures return to Local first.</p>
+<p><strong>production</strong> — Land on production main only after UAT passes. Keep environment credentials. App code matches Local and promote branches.</p>
+</div>
+
+<h2 id="board">Board flow</h2>
+<div class="card">
+  <div class="diagram">backlog — waiting
+  → doing — implement one checklist item at a time (no verification yet)
+  → testing — run role verification and set flags
+  → done — flags set (tests_ok / http_ok / build_ok); wait until the whole epic is done
+  → summarize — wrap-up: living HTML already grew; git + Supervisor / Manager via handoff (this page)</div>
+  <p class="small">This page refreshes on claim, checklist, fail, and every column move (including testing → doing). Epic % is column + checklist and reaches 100% when every issue is in <code>summarize</code> with its checklist complete.</p>
+</div>
+
+<h2 id="layers">Stack layers (this harness)</h2>
+<div class="table-scroll">
+<table>
+  <tr><th>Layer / path</th><th>Why it exists</th></tr>
+  <tr><td><code>0.database/</code></td><td>Schema and DB lifecycle (ensure_db / setup_db). Role: database.</td></tr>
+<tr><td><code>1.backend/&lt;module_name&gt;/ (start.spring.io Maven · JOOQ → IREPO → … → CTRL → src/test/java/.../http)</code></td><td>API and business rules. Role: backend. codegen after schema changes. Name from .ai/project.yaml.</td></tr>
+<tr><td><code>2.frontend/&lt;module_name&gt;/ (services → hooks → pages)</code></td><td>UI after GATE_HTTP. Role: frontend. Same module_name as backend.</td></tr>
+<tr><td><code>.linear/</code></td><td>Private board (issues, claims, %). Role: orchestrator for board hygiene.</td></tr>
+<tr><td><code>.docs/journey/</code></td><td>Human-readable epic story; stays aligned with board outcomes.</td></tr>
+</table>
+</div>
+<p class="small">Never invert the chain: database (if schema changed) → JOOQ → backend layers → .http → frontend.</p>
+
+<h2 id="log">Epic work log</h2>
+<div class="card">
+  <p class="small">Board-wide timeline (same events as <code>board/_history/log.jsonl</code>). Returns to an earlier column are marked.</p>
+  <ul>
+<li class=""><code>2026-12-10T18:31:47.275Z</code> create ROD-0-1</li>
+<li class=""><code>2026-12-10T18:31:47.493Z</code> create ROD-0-2</li>
+<li class=""><code>2026-12-10T18:31:47.715Z</code> create ROD-0-3</li>
+<li class=""><code>2026-12-10T18:31:47.933Z</code> create ROD-0-4</li>
+<li class=""><code>2026-12-10T18:31:48.116Z</code> create ROD-0-5</li>
+<li class=""><code>2026-12-10T18:44:46.302Z</code> ROD-0-1 claimed by orchestrator-1</li>
+<li class=""><code>2026-12-10T18:44:46.818Z</code> checklist ROD-0-1</li>
+<li class=""><code>2026-12-10T18:44:47.136Z</code> checklist ROD-0-1</li>
+<li class=""><code>2026-12-10T18:44:47.466Z</code> checklist ROD-0-1</li>
+<li class=""><code>2026-12-10T18:46:31.003Z</code> evidence ROD-0-1</li>
+<li class=""><code>2026-12-10T18:46:31.347Z</code> checklist ROD-0-1</li>
+<li class=""><code>2026-12-10T18:46:31.690Z</code> evidence ROD-0-1</li>
+<li class=""><code>2026-12-10T18:46:32.047Z</code> checklist ROD-0-1</li>
+<li class=""><code>2026-12-10T18:46:32.551Z</code> ROD-0-1 doing → testing (Local harness adapted; UI up; awaiting human walkthrough confirmation)</li>
+  </ul>
+</div>
+
+<hr>
+
+<h2 id="tickets">Tickets (sections)</h2>
+<p class="small">Every ticket in this epic — not only those already in <code>summarize</code>.</p>
+
+<section class="ticket" id="ROD-0-2">
+  <h2>ROD-0-2 — 2. Development — features/development</h2>
+  <p><span class="pill" style="background:var(--copper600)">column:backlog</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span></p>
+  <p class="small">Work folder (required after claim): <code>.worktrees/0-promote-pipeline/ROD-0-2</code> · ticket branch <code>ticket/0-promote-pipeline/ROD-0-2</code> · ships on <code>feature/0-promote-pipeline</code> after integrate (one push).</p>
+
+  <h3>Goal</h3>
+  <div class="card ok">
+    <p>`features/development` sale de Local y se carga en `2. development` (no se para en `main`). Columna de este ticket: `qa-development`. El agente hace el smoke ahí. Si falla, se corrige en la misma rama, se vuelve a probar en `qa-development`, y solo entonces avanza a Stage.</p>
+    <p class="small">Checklist progress: <strong>0/5</strong>.</p>
+  </div>
+
+  <h3>Role</h3>
+  <div class="card note">
+    <p>Creates the journey/epic/issues (all of them first on large briefs) and keeps next/claim healthy. Does not write product features.</p>
+  </div>
+
+  <h3>Checklist</h3>
+  <div class="card">
+    <ul class="checklist">
+<li class="pending"><strong>Step 1.</strong> Crear `features/development` desde Local <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 2.</strong> Cargarla en `2. development` <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 3.</strong> Mover este ticket a `qa-development` y correr el smoke del agente <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 4.</strong> Si falla, corregir en la rama y repetir el smoke en `qa-development` <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 5.</strong> Avanzar a Stage solo cuando el QA pase <span class="pill">pending</span></li>
+    </ul>
+  </div>
+
+  <h3>What was built (this ticket)</h3>
+  <div class="card warn">
+  <p><strong>No layer evidence yet.</strong> This ticket has board history but no compact code/command/result windows. A beginner cannot see what changed; a senior cannot audit the layer. After each checklist item record evidence:</p>
+  <pre><code>node scripts/board.mjs evidence ROD-0-2 --title "…" --path "file" --lang sql --code-file … --command "…" --result-file …</code></pre>
+  <p class="small">Expected windows for role <code>orchestrator</code>:</p><ul><li>Journey or board snippet that defined the tickets</li></ul>
+</div>
+
+  <h3>Board history</h3>
+  <div class="card">
+    <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
+    <ul>
+<li class=""><code>2026-12-10T18:31:47.489Z created → backlog</code></li>
+    </ul>
+  </div>
+
+  <h3>How you can verify this ticket</h3>
+  <div class="card step">
+    <ul>
+<li>Confirm epic/journey files exist and issues have a blocked_by chain that matches layer order.</li>
+<li>Confirm this ticket reached done, then summarize only after every epic ticket is in done. Living HTML is under summaries/&lt;n&gt;-&lt;slug&gt;-beginner.html (Open living summary). Wrap-up: handoff records git + Supervisor / Manager.</li>
+    </ul>
+    
+  </div>
+</section>
+
+<section class="ticket" id="ROD-0-3">
+  <h2>ROD-0-3 — 3. Stage — features/stage</h2>
+  <p><span class="pill" style="background:var(--copper600)">column:backlog</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span></p>
+  <p class="small">Work folder (required after claim): <code>.worktrees/0-promote-pipeline/ROD-0-3</code> · ticket branch <code>ticket/0-promote-pipeline/ROD-0-3</code> · ships on <code>feature/0-promote-pipeline</code> after integrate (one push).</p>
+
+  <h3>Goal</h3>
+  <div class="card ok">
+    <p>`features/stage` sale de Development y se carga en `3. stage` (no se para en `main`). Columna de este ticket: `qa-stage`. El agente hace el smoke ahí. Si falla, se corrige en la misma rama, se vuelve a probar en `qa-stage`, y solo entonces avanza a UAT.</p>
+    <p class="small">Checklist progress: <strong>0/5</strong>.</p>
+  </div>
+
+  <h3>Role</h3>
+  <div class="card note">
+    <p>Creates the journey/epic/issues (all of them first on large briefs) and keeps next/claim healthy. Does not write product features.</p>
+  </div>
+
+  <h3>Checklist</h3>
+  <div class="card">
+    <ul class="checklist">
+<li class="pending"><strong>Step 1.</strong> Crear `features/stage` desde Development <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 2.</strong> Cargarla en `3. stage` <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 3.</strong> Mover este ticket a `qa-stage` y correr el smoke del agente <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 4.</strong> Si falla, corregir en la rama y repetir el smoke en `qa-stage` <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 5.</strong> Avanzar a UAT solo cuando el QA pase <span class="pill">pending</span></li>
+    </ul>
+  </div>
+
+  <h3>What was built (this ticket)</h3>
+  <div class="card warn">
+  <p><strong>No layer evidence yet.</strong> This ticket has board history but no compact code/command/result windows. A beginner cannot see what changed; a senior cannot audit the layer. After each checklist item record evidence:</p>
+  <pre><code>node scripts/board.mjs evidence ROD-0-3 --title "…" --path "file" --lang sql --code-file … --command "…" --result-file …</code></pre>
+  <p class="small">Expected windows for role <code>orchestrator</code>:</p><ul><li>Journey or board snippet that defined the tickets</li></ul>
+</div>
+
+  <h3>Board history</h3>
+  <div class="card">
+    <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
+    <ul>
+<li class=""><code>2026-12-10T18:31:47.710Z created → backlog</code></li>
+    </ul>
+  </div>
+
+  <h3>How you can verify this ticket</h3>
+  <div class="card step">
+    <ul>
+<li>Confirm epic/journey files exist and issues have a blocked_by chain that matches layer order.</li>
+<li>Confirm this ticket reached done, then summarize only after every epic ticket is in done. Living HTML is under summaries/&lt;n&gt;-&lt;slug&gt;-beginner.html (Open living summary). Wrap-up: handoff records git + Supervisor / Manager.</li>
+    </ul>
+    
+  </div>
+</section>
+
+<section class="ticket" id="ROD-0-4">
+  <h2>ROD-0-4 — 4. UAT — features/UAT</h2>
+  <p><span class="pill" style="background:var(--copper600)">column:backlog</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span></p>
+  <p class="small">Work folder (required after claim): <code>.worktrees/0-promote-pipeline/ROD-0-4</code> · ticket branch <code>ticket/0-promote-pipeline/ROD-0-4</code> · ships on <code>feature/0-promote-pipeline</code> after integrate (one push).</p>
+
+  <h3>Goal</h3>
+  <div class="card ok">
+    <p>`features/UAT` es una rama del repo de Producción y se carga en `4. UAT`. Columna de este ticket: `qa-uat`. El smoke lo hace el humano: una instrucción corta cada vez. Si falla, se mira UAT y el arreglo sale de Local, luego Development, Stage y otra vez `qa-uat`.</p>
+    <p class="small">Checklist progress: <strong>0/4</strong>.</p>
+  </div>
+
+  <h3>Role</h3>
+  <div class="card note">
+    <p>Creates the journey/epic/issues (all of them first on large briefs) and keeps next/claim healthy. Does not write product features.</p>
+  </div>
+
+  <h3>Checklist</h3>
+  <div class="card">
+    <ul class="checklist">
+<li class="pending"><strong>Step 1.</strong> Crear `features/UAT` en el repo de Producción <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 2.</strong> Cargarla en `4. UAT` <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 3.</strong> Mover este ticket a `qa-uat` y guiar el smoke, una instrucción por vez <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 4.</strong> Si falla, corregir desde Local y volver a recorrer Development, Stage y `qa-uat` <span class="pill">pending</span></li>
+    </ul>
+  </div>
+
+  <h3>What was built (this ticket)</h3>
+  <div class="card warn">
+  <p><strong>No layer evidence yet.</strong> This ticket has board history but no compact code/command/result windows. A beginner cannot see what changed; a senior cannot audit the layer. After each checklist item record evidence:</p>
+  <pre><code>node scripts/board.mjs evidence ROD-0-4 --title "…" --path "file" --lang sql --code-file … --command "…" --result-file …</code></pre>
+  <p class="small">Expected windows for role <code>orchestrator</code>:</p><ul><li>Journey or board snippet that defined the tickets</li></ul>
+</div>
+
+  <h3>Board history</h3>
+  <div class="card">
+    <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
+    <ul>
+<li class=""><code>2026-12-10T18:31:47.928Z created → backlog</code></li>
+    </ul>
+  </div>
+
+  <h3>How you can verify this ticket</h3>
+  <div class="card step">
+    <ul>
+<li>Confirm epic/journey files exist and issues have a blocked_by chain that matches layer order.</li>
+<li>Confirm this ticket reached done, then summarize only after every epic ticket is in done. Living HTML is under summaries/&lt;n&gt;-&lt;slug&gt;-beginner.html (Open living summary). Wrap-up: handoff records git + Supervisor / Manager.</li>
+    </ul>
+    
+  </div>
+</section>
+
+<section class="ticket" id="ROD-0-5">
+  <h2>ROD-0-5 — 5. Produccion — main</h2>
+  <p><span class="pill" style="background:var(--copper600)">column:backlog</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span></p>
+  <p class="small">Work folder (required after claim): <code>.worktrees/0-promote-pipeline/ROD-0-5</code> · ticket branch <code>ticket/0-promote-pipeline/ROD-0-5</code> · ships on <code>feature/0-promote-pipeline</code> after integrate (one push).</p>
+
+  <h3>Goal</h3>
+  <div class="card ok">
+    <p>Columna de este ticket: `production`, luego `done` → `summarize`. `main` de Producción recibe el cambio solo si `qa-uat` pasó. El código de la aplicación queda igual en `main` de Local, `features/development`, `features/stage`, `features/UAT` y `main` de Producción. Cada entorno conserva sus credenciales. El resumen del tablero cubre hasta este cierre.</p>
+    <p class="small">Checklist progress: <strong>0/4</strong>.</p>
+  </div>
+
+  <h3>Role</h3>
+  <div class="card note">
+    <p>Creates the journey/epic/issues (all of them first on large briefs) and keeps next/claim healthy. Does not write product features.</p>
+  </div>
+
+  <h3>Checklist</h3>
+  <div class="card">
+    <ul class="checklist">
+<li class="pending"><strong>Step 1.</strong> Confirmar el smoke de `qa-uat` <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 2.</strong> Mover este ticket a `production` y pasar el cambio a `main` con las credenciales de ese entorno <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 3.</strong> Igualar el código en Local, Development, Stage, UAT y Producción <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 4.</strong> Cerrar en `done` / `summarize` y registrar el handoff en el resumen <span class="pill">pending</span></li>
+    </ul>
+  </div>
+
+  <h3>What was built (this ticket)</h3>
+  <div class="card warn">
+  <p><strong>No layer evidence yet.</strong> This ticket has board history but no compact code/command/result windows. A beginner cannot see what changed; a senior cannot audit the layer. After each checklist item record evidence:</p>
+  <pre><code>node scripts/board.mjs evidence ROD-0-5 --title "…" --path "file" --lang sql --code-file … --command "…" --result-file …</code></pre>
+  <p class="small">Expected windows for role <code>orchestrator</code>:</p><ul><li>Journey or board snippet that defined the tickets</li></ul>
+</div>
+
+  <h3>Board history</h3>
+  <div class="card">
+    <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
+    <ul>
+<li class=""><code>2026-12-10T18:31:48.113Z created → backlog</code></li>
+    </ul>
+  </div>
+
+  <h3>How you can verify this ticket</h3>
+  <div class="card step">
+    <ul>
+<li>Confirm epic/journey files exist and issues have a blocked_by chain that matches layer order.</li>
+<li>Confirm this ticket reached done, then summarize only after every epic ticket is in done. Living HTML is under summaries/&lt;n&gt;-&lt;slug&gt;-beginner.html (Open living summary). Wrap-up: handoff records git + Supervisor / Manager.</li>
+    </ul>
+    
+  </div>
+</section>
+
+<section class="ticket" id="ROD-0-1">
+  <h2>ROD-0-1 — 1. Local — feature/0.newharness</h2>
+  <p><span class="pill" style="background:var(--copper600)">column:testing</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>orchestrator-1</code> · active <strong>1m 46s</strong></p>
+  <p class="small">Work folder (required after claim): <code>.worktrees/0-promote-pipeline/ROD-0-1</code> · ticket branch <code>ticket/0-promote-pipeline/ROD-0-1</code> · ships on <code>feature/0-promote-pipeline</code> after integrate (one push).</p>
+
+  <h3>Goal</h3>
+  <div class="card ok">
+    <p>Trabajo en Local (`feature/0.newharness`). Columnas de este ticket: `doing` → `testing`. Las rules, skills y specs de producto que ya existen se quedan. El tablero operativo es solo `.linear` (sin `_linear`). En esta primera pasada no se promueve a Development, Stage, UAT ni Producción.</p>
+    <p class="small">Checklist progress: <strong>5/5</strong>.</p>
+  </div>
+
+  <h3>Role</h3>
+  <div class="card note">
+    <p>Creates the journey/epic/issues (all of them first on large briefs) and keeps next/claim healthy. Does not write product features.</p>
+  </div>
+
+  <h3>Checklist</h3>
+  <div class="card">
+    <ul class="checklist">
+<li class=""><strong>Step 1.</strong> Conservar rules, skills y specs de RodiejaContable_local</li>
+<li class=""><strong>Step 2.</strong> Quitar `_linear` y operar solo con `.linear`</li>
+<li class=""><strong>Step 3.</strong> Dejar un solo snapshot de board: `.docs/board/0-promote-pipeline`</li>
+<li class=""><strong>Step 4.</strong> Mostrar columnas Local → qa-development → qa-stage → qa-uat → production → done → summarize</li>
+<li class=""><strong>Step 5.</strong> Levantar la interfaz y recorrer este primer paso juntos</li>
+    </ul>
+  </div>
+
+  <h3>What was built (this ticket)</h3>
+  <div class="card ok beginner">
+  <p class="small">Windows this role should include:</p><ul><li>Journey or board snippet that defined the tickets</li></ul>
+  <p>Layer artifacts for the living HTML (code, commands, results). Compact windows — not the whole file. After each checklist item: `evidence &lt;id&gt; --title …`.</p>
+<p>### Promote columns</p>
+<p>Path: `.linear/config.yaml`</p>
+<span class="filepath">yaml</span><pre><code>columns:
+  0. backlog
+  1. doing
+  2. testing
+  3. qa-development
+  4. qa-stage
+  5. qa-uat
+  6. production
+  7. done
+  8. summarize</code></pre>
+<p>Ran:</p>
+<span class="filepath">bash</span><pre><code>board columns in config.yaml</code></pre>
+<p>Result:</p>
+<span class="filepath">text</span><pre><code>columns:
+  0. backlog
+  1. doing
+  2. testing
+  3. qa-development
+  4. qa-stage
+  5. qa-uat
+  6. production
+  7. done
+  8. summarize</code></pre>
+<p>### UI + Local adapt</p>
+<p>Path: `AGENTS.md`</p>
+<span class="filepath">markdown</span><pre><code>Kept: database-workflow skill, database-import-export rule
+Repointed: AGENTS.md, .agents/AGENTS.md, linear-gate/checklist/multiagente → .linear
+Legacy (alwaysApply false): linear-plan-*.mdc
+Added: .ai process from harness + rodieja-pipeline harness + promote columns
+Deployment AGENTS + deploy skill: Local→Dev→Stage→UAT→Prod
+Removed: _linear; .docs/board only 0-promote-pipeline</code></pre>
+<p>Ran:</p>
+<span class="filepath">bash</span><pre><code>http://127.0.0.1:47382</code></pre>
+<p>Result:</p>
+<span class="filepath">text</span><pre><code>UI: http://127.0.0.1:47382
+API: http://127.0.0.1:47381
+Epic: 0-promote-pipeline
+Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></pre>
+</div>
+
+  <h3>Board history</h3>
+  <div class="card">
+    <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
+    <ul>
+<li class=""><code>2026-12-10T18:46:32.541Z moved doing → testing (Local harness adapted; UI up; awaiting human walkthrough confirmation)</code></li>
+<li class=""><code>2026-12-10T18:46:32.040Z checklist item 5 marked</code></li>
+<li class=""><code>2026-12-10T18:46:31.340Z checklist item 4 marked</code></li>
+<li class=""><code>2026-12-10T18:44:47.460Z checklist item 3 marked</code></li>
+<li class=""><code>2026-12-10T18:44:47.131Z checklist item 2 marked</code></li>
+<li class=""><code>2026-12-10T18:44:46.810Z checklist item 1 marked</code></li>
+<li class=""><code>2026-12-10T18:44:46.295Z claimed by orchestrator-1 → doing</code></li>
+<li class=""><code>2026-12-10T18:31:47.271Z created → backlog</code></li>
+    </ul>
+  </div>
+
+  <h3>How you can verify this ticket</h3>
+  <div class="card step">
+    <ul>
+<li>Confirm epic/journey files exist and issues have a blocked_by chain that matches layer order.</li>
+<li>Confirm this ticket reached done, then summarize only after every epic ticket is in done. Living HTML is under summaries/&lt;n&gt;-&lt;slug&gt;-beginner.html (Open living summary). Wrap-up: handoff records git + Supervisor / Manager.</li>
+    </ul>
+    
+  </div>
+</section>
+
+<h2 id="handoff">Git command + Supervisor / Manager</h2>
+<p class="small">Recorded on the board at wrap-up so the SUMMARIZE column tracks the same git line and note the agent proposed.</p>
+<div class="card warn">
+  <p>The Supervisor / Manager note is not on the board yet. When every ticket is in <code>summarize</code>, record it so this page can track the epic:</p>
+  <pre><code>node scripts/board.mjs handoff 0 --git &quot;cd .worktrees/0-promote-pipeline/_epic &amp;&amp; git push -u origin feature/0-promote-pipeline&quot; --note-file summaries/handoff-note.txt</code></pre>
+  <p class="small">Until then, the suggested git line is:</p>
+  <pre><code>cd .worktrees/0-promote-pipeline/_epic &amp;&amp; git push -u origin feature/0-promote-pipeline</code></pre>
+</div>
+
+<h2 id="faq">FAQ for beginners</h2>
+<div class="card">
+  <dl class="faq">
+<dt>What is JOOQ in one sentence?</dt><dd>It turns your MariaDB tables into generated Java classes so the backend talks to the database safely.</dd>
+<dt>Why can’t frontend start earlier?</dt><dd>Because GATE_HTTP means the API contract is proven. Building screens against an unfinished API causes rework.</dd>
+<dt>Why summarize after done?</dt><dd>Done is for agents and flags. Tickets stay in done until the whole epic is done. The HTML is living from the first claim/move. Then summarize is wrap-up; handoff stores the git command and Supervisor / Manager note.</dd>
+<dt>Where do .http files go?</dt><dd>Inside the Maven test tree: 1.backend/&lt;module_name&gt;/src/test/java/&lt;package&gt;/http/. Not next to pom.xml. SQL stays in 0.database/canonical_sql/.</dd>
+<dt>Where is the board of record?</dt><dd>Only under .linear/ on disk (UI brand private.board). No cloud issue-tracker API is required.</dd>
+  </dl>
+</div>
+
+<h2 id="file">Where this file lives</h2>
+<div class="card note">
+  <p>Board path (relative to the private.board root):</p>
+  <pre><code>epics/0-promote-pipeline/summaries/0-promote-pipeline-beginner.html</code></pre>
+  <p class="small">Refreshes on board moves. Wrap-up: <code>node scripts/board.mjs handoff 0 --git "…" --note-file …</code> then <code>summarize-epic 0</code>.</p>
+</div>
+
+</div>
+</body>
+</html>

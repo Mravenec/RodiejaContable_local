@@ -15,3 +15,10 @@ __pycache__/
 0.BaseDeDatos/DB/_schema_from_live.sql
 0.BaseDeDatos/DB/04_datos.sql
 _schema_from_live.sql
+
+# private.board / harness runtime
+.linear/node_modules/
+.linear/ui/node_modules/
+.linear/ui/dist/
+.linear/agents/claims.json
+.worktrees/
