@@ -1,0 +1,24 @@
+---
+description: Agents may publish only feature/{n}-{slug} via worktree-push after summarize; never force, HEAD, or ticket branches
+alwaysApply: true
+---
+
+# Safe epic push (mandatory)
+
+Canonical: `.ai/rules/no-git-push.md`
+
+Agents **do** publish `feature/{n}-{slug}` after summarize + `handoff`, **only** via `node .ai/scripts/worktree-push.mjs <n>`.
+
+## Forbidden
+
+- `git push --force` / `git push -f`
+- `git push origin HEAD`
+- Pushing `ticket/{n}-{slug}/*` or `main`
+
+## Allowed (required)
+
+- `git add` / `git commit` via worktree scripts
+- `git merge` via `worktree-integrate`
+- After the living HTML has the git line + Supervisor / Manager smoke note: `worktree-push` (named epic branch, then drop `_epic`)
+
+The HTML records `cd .worktrees/{n}-{slug}/_epic && git push -u origin feature/{n}-{slug}` as the audit line. The agent runs `worktree-push`, not the human.

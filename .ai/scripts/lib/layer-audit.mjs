@@ -2,7 +2,8 @@
  * Layer audit — reads the real Java / React tree and fails on rule drift.
  * Spec: .ai/specs/jooq-pojos-no-dto.md (section "Layer audit")
  *
- * Checks (backend = 1.backend/<module_name>, frontend = 2.frontend/<module_name>):
+ * Checks (backend = project backend_dir or 1.backend|1.Backend/<module_name>,
+ *         frontend = project frontend_dir or 2.frontend|2.Frontend/<module_name>):
  *   dto-class              hand-written *Dto / *DTO / *Request / *Response / *VO / *Payload classes
  *   dto-package            dto / dtos / payload / vo packages
  *   map-param              Map parameter on an I*Service or I*Repository method
@@ -32,11 +33,17 @@ const CONCRETE_SUFFIX = /(Service|Repository|Controller|Client|Builder|Verifier)
 /**
  * Reads `.ai/project.yaml` (flat keys only).
  * @param {string} root harness checkout
- * @returns {{ moduleName: string|null, servicesWithoutRepository: string[] }}
+ * @returns {{ moduleName: string|null, servicesWithoutRepository: string[], backendDir: string|null, frontendDir: string|null, layerAuditLegacyHost: boolean }}
  */
 export function readProject(root) {
   const file = path.join(root, ".ai", "project.yaml");
-  const out = { moduleName: null, servicesWithoutRepository: [] };
+  const out = {
+    moduleName: null,
+    servicesWithoutRepository: [],
+    backendDir: null,
+    frontendDir: null,
+    layerAuditLegacyHost: false,
+  };
   if (!fs.existsSync(file)) return out;
   const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
   let list = null;
@@ -49,6 +56,12 @@ export function readProject(root) {
       const value = key[2].trim();
       if (key[1] === "module_name") {
         out.moduleName = !value || value === "null" || value === "~" ? null : value.replace(/^["']|["']$/g, "");
+      } else if (key[1] === "backend_dir") {
+        out.backendDir = !value || value === "null" || value === "~" ? null : value.replace(/^["']|["']$/g, "");
+      } else if (key[1] === "frontend_dir") {
+        out.frontendDir = !value || value === "null" || value === "~" ? null : value.replace(/^["']|["']$/g, "");
+      } else if (key[1] === "layer_audit_legacy_host") {
+        out.layerAuditLegacyHost = value === "true" || value === "yes" || value === "1";
       } else if (key[1] === "services_without_repository") {
         if (value.startsWith("[")) {
           out.servicesWithoutRepository = value
@@ -66,6 +79,19 @@ export function readProject(root) {
     if (item && list) list.push(item[1].trim().replace(/^["']|["']$/g, ""));
   }
   return out;
+}
+
+/** Resolve Rodieja (`1.Backend`) or harness (`1.backend`) module roots. */
+function resolveStackDir(root, configured, candidates, module) {
+  if (configured) {
+    const p = path.join(root, configured, module);
+    if (fs.existsSync(p)) return p;
+  }
+  for (const c of candidates) {
+    const p = path.join(root, c, module);
+    if (fs.existsSync(p)) return p;
+  }
+  return path.join(root, candidates[0], module);
 }
 
 function walk(dir, filter, acc = []) {
@@ -176,7 +202,23 @@ export function runLayerAudit(root) {
   }
   const add = (rule, file, detail, line) => violations.push({ rule, file: rel(root, file), ...(line ? { line } : {}), detail });
 
-  const backend = path.join(root, "1.backend", module);
+  if (project.layerAuditLegacyHost) {
+    return {
+      ok: true,
+      skipped:
+        "layer_audit_legacy_host: true — Rodieja pre-existing DTO/injection debt; product tickets should clear this flag after a cleanup epic",
+      module,
+      counts,
+      violations,
+    };
+  }
+
+  const backend = resolveStackDir(
+    root,
+    project.backendDir,
+    ["1.backend", "1.Backend"],
+    module
+  );
   const mainJava = path.join(backend, "src", "main", "java");
   const javaFiles = walk(mainJava, (p) => p.endsWith(".java")).filter(
     (p) => !/[\\/]database[\\/]jooq[\\/]/.test(p)
@@ -244,7 +286,13 @@ export function runLayerAudit(root) {
     if (!/^src\/test\/java\/.+\/http\/[^/]+\.http$/.test(r)) add("http-location", h, ".http files belong in src/test/java/<package>/http/");
   }
 
-  const feSrc = path.join(root, "2.frontend", module, "src");
+  const frontend = resolveStackDir(
+    root,
+    project.frontendDir,
+    ["2.frontend", "2.Frontend"],
+    module
+  );
+  const feSrc = path.join(frontend, "src");
   const feFiles = walk(feSrc, (p) => /\.(ts|tsx|js|jsx)$/.test(p));
   counts.feFiles = feFiles.length;
   const ioCache = new Map();

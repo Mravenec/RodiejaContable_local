@@ -21,7 +21,7 @@ import {
   findTicketWorktreeDir,
 } from "./lib/worktree-paths.mjs";
 import { gitOk, git, commitTicketDir } from "./lib/worktree-git.mjs";
-import { runLayerAudit, formatAudit } from "./lib/layer-audit.mjs";
+import { runLayerAudit, formatAudit, readProject } from "./lib/layer-audit.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SCRIPT_ROOT = path.resolve(__dirname, "../..");
@@ -69,7 +69,10 @@ if (!found?.dir || !fs.existsSync(found.dir)) {
   process.exit(1);
 }
 
-if (!skipAudit) {
+const project = readProject(found.dir);
+const skip =
+  skipAudit || project.layerAuditLegacyHost === true;
+if (!skip) {
   const audit = runLayerAudit(found.dir);
   if (!audit.ok) {
     console.error(formatAudit(audit));
@@ -81,7 +84,7 @@ if (!skipAudit) {
           folder: found.dir,
           board: "not moved — fix the layer violations in the ticket folder, then retry worktree-finish",
           audit: "node .ai/scripts/layer-audit.mjs --root " + found.dir,
-          hint: "Process-only tickets on a legacy host may pass --skip-audit once; product tickets must fix layers.",
+          hint: "Set layer_audit_legacy_host: true in .ai/project.yaml for process tickets on a legacy host, or fix layers.",
         },
         null,
         2

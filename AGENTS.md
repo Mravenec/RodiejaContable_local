@@ -53,9 +53,10 @@ Prohibido: marcar varios ítems a la vez, saltar el pendiente, o codear el sigui
 
 Orden de capas: **BD → JOOQ → IREPO → REPO → ISVC → SVC → ICTRL → CTRL → `.http` → FE**.
 
-## Skills de producto que se conservan
+## Skills de producto / promote que se conservan
 
 - `.agents/skills/database-workflow` — pipeline BD → JOOQ → HTTP  
+- `.agents/skills/promote-pipeline` — Local → Development → Stage → UAT → Producción  
 - `.cursor/rules/database-import-export.mdc` — Import/Export Local ≠ Producción  
 
 ## Cierre de ticket / epic

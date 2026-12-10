@@ -1,0 +1,19 @@
+---
+description: Agents commit, merge, record summarize HTML, then push feature/{n}-{slug} and drop _epic
+alwaysApply: true
+---
+
+# Git user handoff (mandatory)
+
+Canonical: `.ai/rules/git-user-handoff.md`
+
+Agents **commit, merge, record the living HTML, then `worktree-push`**. The human reads that HTML (git line + smoke note). Do not ask them to push.
+
+| Actor | Does | Never |
+|---|---|---|
+| Agent | `worktree-finish`; `worktree-integrate`; `handoff`; `worktree-push` | `--force`; `HEAD`; ticket branches; asking the human to merge or push |
+| Human | Reads the living HTML + smoke note | Ticket commits; `git merge` |
+
+Ticket → `done`: `worktree-finish`. No manager note.
+
+Epic → `summarize`: integrate, smoke, `handoff` (record `cd .worktrees/{n}-{slug}/_epic && git push -u origin feature/{n}-{slug}` plus the smoke walkthrough), then `node .ai/scripts/worktree-push.mjs <n>`.

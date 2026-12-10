@@ -1,0 +1,12 @@
+---
+description: Snapshots and journeys commit on feature/{n}-{slug}; then land-on-main in order
+alwaysApply: true
+---
+
+# Epic on origin (gate before land)
+
+Canonical: `.ai/rules/epic-on-origin.md` · spec: `.ai/specs/epic-on-origin.md`
+
+`worktree-finish` / `worktree-integrate` / `worktree-push` copy `.docs/board` + journeys into the worktree and commit them on `feature/{n}-{slug}`. Live `.linear/epics` stays gitignored.
+
+`node .ai/scripts/worktree-origin-ready.mjs` — when every epic is on origin, continue with **land-on-main** (`.ai/rules/epic-land-main.md`). Do not `git add .` persist docs on `main` outside the land scripts.

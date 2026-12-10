@@ -1,0 +1,10 @@
+---
+description: Keep private.board recoverable — primary checkout is source of truth; tracked snapshot in .docs/board
+alwaysApply: true
+---
+
+# Board persist (mandatory)
+
+Canonical: `.ai/rules/board-persist.md`
+
+The live board is `.linear/epics/` on the **primary** checkout. Ticket junctions are convenience only. Tracked snapshot: `.docs/board/{n}-{slug}/`. Restore: `node .linear/scripts/board.mjs restore <n|{n}-{slug}>`. Finish / integrate / push commit those snapshots on `feature/{n}-{slug}` — not on `main`. Unlink junctions before `git worktree remove`. Never recurse-delete `.linear/epics` from a worktree.

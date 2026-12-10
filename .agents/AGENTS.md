@@ -60,6 +60,7 @@ Al final: código de app igual en Local `main`, `features/{development,stage,UAT
 ## 5. Skills que se conservan
 
 - `skills/database-workflow` — secuencia BD → JOOQ → HTTP.  
+- `skills/promote-pipeline` — hops Local → Development → Stage → UAT → Producción con worktrees.  
 - Skill `linear-plan-html` — legado de planes HTML; el contrato operativo nuevo es el tablero `.linear` + living summary.
 
 ## 6. Fallos del tablero

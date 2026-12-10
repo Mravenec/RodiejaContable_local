@@ -1,0 +1,14 @@
+---
+description: After origin-ready, land feature/{n}-{slug} onto main in order with land clock + HTML summary
+alwaysApply: true
+---
+
+# Epic land on `main` (after origin-ready)
+
+Canonical: `.ai/rules/epic-land-main.md` · spec: `.ai/specs/epic-land-main.md`
+
+After `worktree-origin-ready` → `originReady: true`, land epics **in order** onto `main`:
+
+`worktree-land-next` → `worktree-land-main <n>` → resolve conflicts → `worktree-land-smoke <n>` → `worktree-land-finish` (HTML land summary + journey + land clock) → push `main` (never `--force`) → `worktree-land-ready`.
+
+`worktree-land-main` only unlinks colliding untracked persist files; any other colliding dirty or untracked path, or a feature branch with an undeclared gitlink, makes it refuse (nothing deleted). `worktree-land-smoke` runs the layer audit on `main` and refuses a pass on violations (fix on `main`, commit, re-run). Land active/elapsed is billable (Hours worked). Do not add Review/QA ticket columns.

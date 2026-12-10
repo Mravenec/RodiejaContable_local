@@ -1,0 +1,10 @@
+---
+description: Progressive disclosure — one job per screen, depth on click; do not dump the whole product on one dashboard
+alwaysApply: true
+---
+
+# Progressive disclosure (mandatory for product UI)
+
+Canonical: `.ai/rules/progressive-disclosure.md` · spec: `.ai/specs/progressive-disclosure.md` · skill: `.ai/skills/progressive-disclosure/SKILL.md`
+
+React: one job per screen, one primary button, drill-down list → record → mutation. Disconnected hub is not the whole app. After session, role destinations only. Keep `services` → `hooks` → `pages`. Pages call hooks; only hooks call services; only services do HTTP (layer audit `fe-page-http` / `fe-direct-http` refuses finish otherwise). Compact HTML evidence in the living summary. Prefer more small pages over one complex page.

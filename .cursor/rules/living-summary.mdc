@@ -1,0 +1,16 @@
+---
+description: Living HTML must show compact code, commands, and results for each ticket — not a cloned glossary
+alwaysApply: true
+---
+
+# Living summary evidence (mandatory)
+
+Canonical: `.ai/rules/living-summary.md` · spec: `.ai/specs/living-summary.md` · skill: `.ai/skills/living-summary/SKILL.md`
+
+After every checklist item, record compact evidence on the ticket so the living HTML **What was built** section shows **this change**, in stack order when touched: SQL + tests → JOOQ/POJOs (never DTOs) → IRepository → Repository → IService → Service → IController → Controller → `.http` request+result → API service → hooks → pages (plus compact HTML). For each page: job, primary action, next click, what is hidden (`.ai/rules/progressive-disclosure.md`).
+
+```bash
+node .linear/scripts/board.mjs evidence <ID> --title "…" --path "file" --lang sql --code-file snippet.sql --command "…" --result-file out.txt --agent NAME
+```
+
+Lang `html` / `html-preview` adds a compact HTML iframe. Empty evidence renders a warning, not a copied glossary.
