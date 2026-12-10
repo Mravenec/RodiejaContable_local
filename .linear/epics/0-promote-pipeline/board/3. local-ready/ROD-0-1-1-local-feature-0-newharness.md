@@ -12,15 +12,16 @@ claimed_at: "2026-12-10T18:44:46.292Z"
 ---
 ## Objetivo
 
-Trabajo en Local (`feature/0.newharness`). Columnas de este ticket: `doing` → `testing`. Las rules, skills y specs de producto que ya existen se quedan. El tablero operativo es solo `.linear` (sin `_linear`). En esta primera pasada no se promueve a Development, Stage, UAT ni Producción.
+Trabajo en Local (`feature/0.newharness`). Columnas de este ticket: `doing` → `testing` → **`local-ready`**. Aquí se aparca Local cuando el harness está aceptado; **no** es el `done` final. Desde `local-ready` se desbloquea Development (`qa-development`) y el resto del promote.
 
 ## Checklist
 
 - [x] Conservar rules, skills y specs de RodiejaContable_local
 - [x] Quitar `_linear` y operar solo con `.linear`
 - [x] Dejar un solo snapshot de board: `.docs/board/0-promote-pipeline`
-- [x] Mostrar columnas Local → qa-development → qa-stage → qa-uat → production → done → summarize
+- [x] Mostrar columnas Local → local-ready → qa-development → qa-stage → qa-uat → production → done → summarize
 - [x] Levantar la interfaz y recorrer este primer paso juntos
+- [x] Aparcado en `local-ready` (no en `done` final) para abrir el promote
 
 ## Evidence
 
@@ -94,6 +95,7 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes
 
 ## History
 
+- 2026-12-10T18:56:00.000Z moved done → local-ready (Local parks here; unlock Development; final done only after promote path)
 - 2026-12-10T18:51:19.551Z moved testing → done (Local harness adapted on ticket worktree; layer-audit grandfathered for process ticket)
 - 2026-12-10T18:46:32.541Z moved doing → testing (Local harness adapted; UI up; awaiting human walkthrough confirmation)
 - 2026-12-10T18:46:32.040Z checklist item 5 marked

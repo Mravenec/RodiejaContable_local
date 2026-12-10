@@ -12,7 +12,7 @@
 
 Issues under `board/` **are the tickets**. Agents move `.md` files:
 
-`0. backlog` → `1. doing` → `2. testing` → `3. qa-development` → `4. qa-stage` → `5. qa-uat` → `6. production` → `7. done` → `8. summarize`
+`0. backlog` → `1. doing` → `2. testing` → `3. local-ready` → `4. qa-development` → `5. qa-stage` → `6. qa-uat` → `7. production` → `8. done` → `9. summarize`
 
 ## Narrative (host project)
 

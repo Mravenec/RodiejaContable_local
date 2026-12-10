@@ -12,39 +12,39 @@ board:
     - id: testing
       folder: "2. testing"
       order: 2
-    - id: qa-development
-      folder: "3. qa-development"
+    - id: local-ready
+      folder: "3. local-ready"
       order: 3
-    - id: qa-stage
-      folder: "4. qa-stage"
+    - id: qa-development
+      folder: "4. qa-development"
       order: 4
-    - id: qa-uat
-      folder: "5. qa-uat"
+    - id: qa-stage
+      folder: "5. qa-stage"
       order: 5
-    - id: production
-      folder: "6. production"
+    - id: qa-uat
+      folder: "6. qa-uat"
       order: 6
-    - id: done
-      folder: "7. done"
+    - id: production
+      folder: "7. production"
       order: 7
-    - id: summarize
-      folder: "8. summarize"
+    - id: done
+      folder: "8. done"
       order: 8
+    - id: summarize
+      folder: "9. summarize"
+      order: 9
 roles:
   - database
   - backend
   - frontend
   - orchestrator
 heartbeat_ttl_ms: 300000
-# Active work clock: a gap longer than idle_ms between board pulses is not counted
-# (approval wait / away). Default 3 minutes.
 time:
   idle_ms: 180000
 progress:
-  # Epic % is column + checklist (backlog→…→summarize and marked items); 100% when all are in done_column with checklists complete
   done_column: summarize
-  # Dependents unlock when work is accepted (done or later)
-  unlock_column: done
+  # Local accepted → unlock Development / Stage / UAT tickets
+  unlock_column: local-ready
 claims_file: agents/claims.json
 ui:
   api_port: 47381

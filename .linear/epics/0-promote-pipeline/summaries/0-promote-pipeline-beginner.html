@@ -142,7 +142,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   </div>
   <h1>Rodieja · de Local a Produccion</h1>
   <p>This page is a study guide for the epic. Tickets must show <strong>this work’s</strong> compact code, commands, and results — not the same glossary copied from every other summary. Dark windows are artifacts to study.</p>
-  <p class="small" style="opacity:.85;">Slug <code>promote-pipeline</code> · 0/5 in summarize · Generated 2026-12-10T18:51:19.600Z · active work <strong>1m 46s</strong> (elapsed 6m 33s)</p>
+  <p class="small" style="opacity:.85;">Slug <code>promote-pipeline</code> · 0/5 in summarize · Generated 2026-12-10T18:56:19.812Z · active work <strong>1m 46s</strong> (elapsed 6m 33s)</p>
 </header>
 
 <div class="card ok" id="time">
@@ -184,7 +184,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <a href="#ROD-0-3">ROD-0-3 — 3. Stage — features/stage <span class="small">(backlog)</span></a>
 <a href="#ROD-0-4">ROD-0-4 — 4. UAT — features/UAT <span class="small">(backlog)</span></a>
 <a href="#ROD-0-5">ROD-0-5 — 5. Produccion — main <span class="small">(backlog)</span></a>
-<a href="#ROD-0-1">ROD-0-1 — 1. Local — feature/0.newharness <span class="small">(done)</span></a>
+<a href="#ROD-0-1">ROD-0-1 — 1. Local — feature/0.newharness <span class="small">(local-ready)</span></a>
     <a href="#handoff">Git command + Supervisor / Manager</a>
     <a href="#faq">FAQ for beginners</a>
     <a href="#file">Where this file lives</a>
@@ -200,10 +200,11 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <p><strong>React path</strong> — Frontend order is services (HTTP clients) → hooks → pages. Pages should not call raw HTTP helpers directly.</p>
 <p><strong>Summarize</strong> — Final wrap-up column. The living HTML grew from the first claim/move (all tickets, including testing → doing). After every ticket is in done, this column plus handoff store the git command and Supervisor / Manager note.</p>
 <p><strong>Evidence</strong> — Compact fenced snippets on the ticket (## Evidence): SQL, JOOQ, IRepository/Repository, .http request+status, Axios/hook/page, HTML preview. Without them every epic summary looks the same.</p>
-<p><strong>qa-development</strong> — Agent smoke on features/development. Fix on that branch if it fails, then retry before Stage.</p>
-<p><strong>qa-stage</strong> — Agent smoke on features/stage. Fix on that branch if it fails, then retry before UAT.</p>
-<p><strong>qa-uat</strong> — Human smoke on features/UAT. Guide one short instruction at a time. Failures return to Local first.</p>
-<p><strong>production</strong> — Land on production main only after UAT passes. Keep environment credentials. App code matches Local and promote branches.</p>
+<p><strong>local-ready</strong> — Local work accepted. Unlocks Development. Not the final done — promote QA columns come next.</p>
+<p><strong>qa-development</strong> — Agent smoke on features/development. Fix on that branch if it fails.</p>
+<p><strong>qa-stage</strong> — Agent smoke on features/stage. Fix on that branch if it fails.</p>
+<p><strong>qa-uat</strong> — Human smoke on features/UAT. One short instruction at a time. Failures return to Local first.</p>
+<p><strong>production</strong> — Land on production main only after UAT passes. Keep environment credentials.</p>
 </div>
 
 <h2 id="board">Board flow</h2>
@@ -464,13 +465,13 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 
 <section class="ticket" id="ROD-0-1">
   <h2>ROD-0-1 — 1. Local — feature/0.newharness</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:done</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>orchestrator-1</code> · active <strong>1m 46s</strong></p>
+  <p><span class="pill" style="background:var(--copper600)">column:local-ready</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>orchestrator-1</code> · active <strong>1m 46s</strong></p>
   <p class="small">Work folder (required after claim): <code>.worktrees/0-promote-pipeline/ROD-0-1</code> · ticket branch <code>ticket/0-promote-pipeline/ROD-0-1</code> · ships on <code>feature/0-promote-pipeline</code> after integrate (one push).</p>
 
   <h3>Goal</h3>
   <div class="card ok">
-    <p>Trabajo en Local (`feature/0.newharness`). Columnas de este ticket: `doing` → `testing`. Las rules, skills y specs de producto que ya existen se quedan. El tablero operativo es solo `.linear` (sin `_linear`). En esta primera pasada no se promueve a Development, Stage, UAT ni Producción.</p>
-    <p class="small">Checklist progress: <strong>5/5</strong>.</p>
+    <p>Trabajo en Local (`feature/0.newharness`). Columnas de este ticket: `doing` → `testing` → **`local-ready`**. Aquí se aparca Local cuando el harness está aceptado; **no** es el `done` final. Desde `local-ready` se desbloquea Development (`qa-development`) y el resto del promote.</p>
+    <p class="small">Checklist progress: <strong>6/6</strong>.</p>
   </div>
 
   <h3>Role</h3>
@@ -484,8 +485,9 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <li class=""><strong>Step 1.</strong> Conservar rules, skills y specs de RodiejaContable_local</li>
 <li class=""><strong>Step 2.</strong> Quitar `_linear` y operar solo con `.linear`</li>
 <li class=""><strong>Step 3.</strong> Dejar un solo snapshot de board: `.docs/board/0-promote-pipeline`</li>
-<li class=""><strong>Step 4.</strong> Mostrar columnas Local → qa-development → qa-stage → qa-uat → production → done → summarize</li>
+<li class=""><strong>Step 4.</strong> Mostrar columnas Local → local-ready → qa-development → qa-stage → qa-uat → production → done → summarize</li>
 <li class=""><strong>Step 5.</strong> Levantar la interfaz y recorrer este primer paso juntos</li>
+<li class=""><strong>Step 6.</strong> Aparcado en `local-ready` (no en `done` final) para abrir el promote</li>
     </ul>
   </div>
 
@@ -539,6 +541,7 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class="hist-bounce"><code>2026-12-10T18:56:00.000Z moved done → local-ready (Local parks here; unlock Development; final done only after promote path)</code> <span class="pill pill-bounce">returned</span></li>
 <li class=""><code>2026-12-10T18:51:19.551Z moved testing → done (Local harness adapted on ticket worktree; layer-audit grandfathered for process ticket)</code></li>
 <li class=""><code>2026-12-10T18:46:32.541Z moved doing → testing (Local harness adapted; UI up; awaiting human walkthrough confirmation)</code></li>
 <li class=""><code>2026-12-10T18:46:32.040Z checklist item 5 marked</code></li>
