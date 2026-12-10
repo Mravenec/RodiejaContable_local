@@ -20,8 +20,8 @@ claimed_at: "2026-12-10T19:14:37.946Z"
 - [x] Crear `features/development` desde Local
 - [x] Cargarla en `2. development/RodiejaContable_development`
 - [x] Mover este ticket a `qa-development` y correr el smoke del agente
-- [ ] Si falla, corregir en la rama y repetir el smoke en `qa-development`
-- [ ] Avanzar a Stage solo cuando el QA pase
+- [x] Si falla, corregir en la rama y repetir el smoke en `qa-development`
+- [x] Avanzar a Stage solo cuando el QA pase
 
 ## Evidence
 
@@ -43,8 +43,39 @@ Result:
 origin/features/development = 5cf6f87. Carpeta 2. development/RodiejaContable_development en esa rama. server.port=8080. datasource localhost:3306/sistema_vehicular. Mismo SHA que ticket/0-promote-pipeline/ROD-0-2.
 ```
 
+### Base de Development
+
+Development no comparte la base de Local ni la de Stage.
+
+Ran:
+
+```bash
+import -> sistema_vehicular_development
+```
+
+Result:
+
+```text
+39 tablas. application.properties apunta a localhost:3306/sistema_vehicular_development. Commit db639d2 en features/development.
+```
+
+### Development agent smoke after prod-repo move
+
+```text
+features/development Production worktree; backend 8084 Started OK; DB sistema_vehicular_development 39 tables; login endpoint 401 on bad password; stopped after smoke.
+```
+
+Result:
+
+```text
+features/development Production worktree; backend 8084 Started OK; DB sistema_vehicular_development 39 tables; login endpoint 401 on bad password; stopped after smoke.
+```
+
 ## History
 
+- 2026-12-10T23:58:27.459Z moved qa-development → done (Epic 0 hop complete; closing for integrate)
+- 2026-12-10T22:16:10.761Z checklist item 5 marked
+- 2026-12-10T22:16:07.671Z checklist item 4 marked
 - 2026-12-10T19:17:03.947Z moved doing → qa-development (Smoke de Development paso: rama en origin y checkout en 2. development)
 - 2026-12-10T19:17:03.660Z checklist item 3 marked
 - 2026-12-10T19:17:03.371Z checklist item 2 marked
