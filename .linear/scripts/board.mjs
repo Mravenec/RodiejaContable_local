@@ -630,6 +630,7 @@ async function cmdMove(config, argv) {
   if (
     [
       "testing",
+      "smoke-local",
       "local-ready",
       "qa-development",
       "qa-stage",

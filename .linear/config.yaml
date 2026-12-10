@@ -12,27 +12,30 @@ board:
     - id: testing
       folder: "2. testing"
       order: 2
-    - id: local-ready
-      folder: "3. local-ready"
+    - id: smoke-local
+      folder: "3. smoke-local"
       order: 3
-    - id: qa-development
-      folder: "4. qa-development"
+    - id: local-ready
+      folder: "4. local-ready"
       order: 4
-    - id: qa-stage
-      folder: "5. qa-stage"
+    - id: qa-development
+      folder: "5. qa-development"
       order: 5
-    - id: qa-uat
-      folder: "6. qa-uat"
+    - id: qa-stage
+      folder: "6. qa-stage"
       order: 6
-    - id: production
-      folder: "7. production"
+    - id: qa-uat
+      folder: "7. qa-uat"
       order: 7
-    - id: done
-      folder: "8. done"
+    - id: production
+      folder: "8. production"
       order: 8
-    - id: summarize
-      folder: "9. summarize"
+    - id: done
+      folder: "9. done"
       order: 9
+    - id: summarize
+      folder: "10. summarize"
+      order: 10
 roles:
   - database
   - backend
@@ -43,7 +46,7 @@ time:
   idle_ms: 180000
 progress:
   done_column: summarize
-  # Local accepted → unlock Development / Stage / UAT tickets
+  # Human local smoke passed → unlock Development / Stage / UAT tickets
   unlock_column: local-ready
 claims_file: agents/claims.json
 ui:

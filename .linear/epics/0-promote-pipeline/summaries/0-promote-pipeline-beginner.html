@@ -142,7 +142,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   </div>
   <h1>Rodieja · de Local a Produccion</h1>
   <p>This page is a study guide for the epic. Tickets must show <strong>this work’s</strong> compact code, commands, and results — not the same glossary copied from every other summary. Dark windows are artifacts to study.</p>
-  <p class="small" style="opacity:.85;">Slug <code>promote-pipeline</code> · 0/5 in summarize · Generated 2026-12-10T19:27:14.921Z · active work <strong>5m 10s</strong> (elapsed 42m 28s)</p>
+  <p class="small" style="opacity:.85;">Slug <code>promote-pipeline</code> · 0/5 in summarize · Generated 2026-12-10T19:37:55.774Z · active work <strong>5m 10s</strong> (elapsed 42m 28s)</p>
 </header>
 
 <div class="card ok" id="time">
@@ -200,7 +200,8 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <p><strong>React path</strong> — Frontend order is services (HTTP clients) → hooks → pages. Pages should not call raw HTTP helpers directly.</p>
 <p><strong>Summarize</strong> — Final wrap-up column. The living HTML grew from the first claim/move (all tickets, including testing → doing). After every ticket is in done, this column plus handoff store the git command and Supervisor / Manager note.</p>
 <p><strong>Evidence</strong> — Compact fenced snippets on the ticket (## Evidence): SQL, JOOQ, IRepository/Repository, .http request+status, Axios/hook/page, HTML preview. Without them every epic summary looks the same.</p>
-<p><strong>local-ready</strong> — Local work accepted. Unlocks Development. Not the final done — promote QA columns come next.</p>
+<p><strong>smoke-local</strong> — Human smoke on Local before local-ready. One short instruction at a time. Several tickets wait here until each one is approved.</p>
+<p><strong>local-ready</strong> — Human accepted the Local smoke. Unlocks the next environment. Not the final done.</p>
 <p><strong>qa-development</strong> — Agent smoke on features/development. Fix on that branch if it fails.</p>
 <p><strong>qa-stage</strong> — Agent smoke on features/stage. Fix on that branch if it fails.</p>
 <p><strong>qa-uat</strong> — Human smoke on features/UAT. One short instruction at a time. Failures return to Local first.</p>

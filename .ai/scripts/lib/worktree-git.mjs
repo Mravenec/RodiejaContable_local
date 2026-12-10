@@ -167,7 +167,7 @@ export function assertParkedDepsCommitted(primary, linearRoot, epicKey, ticketId
   for (const id of ids) {
     const found = findTicketWorktreeDir(primary, linearRoot, id);
     if (!found?.dir || !fs.existsSync(found.dir)) continue;
-    if (!isDirtyOwnFiles(found.dir)) continue;
+    if (!isDirty(found.dir)) continue;
     errors.push(
       `${id} is parked on the board but still has uncommitted files in:\n` +
         `  ${found.dir}\n` +

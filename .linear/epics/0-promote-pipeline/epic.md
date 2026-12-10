@@ -5,14 +5,14 @@
 | Id | 0 |
 | Slug | promote-pipeline |
 | Status | in_progress |
-| Progress | **33%** (0/5 in summarize · column + checklist) |
+| Progress | **35%** (0/5 in summarize · column + checklist) |
 | Color | #b45309 |
 
 ## Board
 
 Issues under `board/` **are the tickets**. Agents move `.md` files:
 
-`0. backlog` → `1. doing` → `2. testing` → `3. local-ready` → `4. qa-development` → `5. qa-stage` → `6. qa-uat` → `7. production` → `8. done` → `9. summarize`
+`0. backlog` → `1. doing` → `2. testing` → `3. smoke-local` → `4. local-ready` → `5. qa-development` → `6. qa-stage` → `7. qa-uat` → `8. production` → `9. done` → `10. summarize`
 
 ## Narrative (host project)
 
@@ -34,31 +34,35 @@ _empty_
 
 _empty_
 
-### 3. local-ready
+### 3. smoke-local
+
+_empty_
+
+### 4. local-ready
 
 - `ROD-0-1` 1. Local — feature/0.newharness _(role:orchestrator)_
 
-### 4. qa-development
+### 5. qa-development
 
 - `ROD-0-2` 2. Development — features/development _(role:orchestrator)_
 
-### 5. qa-stage
+### 6. qa-stage
 
 - `ROD-0-3` 3. Stage — features/stage _(role:orchestrator)_
 
-### 6. qa-uat
+### 7. qa-uat
 
 _empty_
 
-### 7. production
+### 8. production
 
 _empty_
 
-### 8. done
+### 9. done
 
 _empty_
 
-### 9. summarize
+### 10. summarize
 
 _empty_
 

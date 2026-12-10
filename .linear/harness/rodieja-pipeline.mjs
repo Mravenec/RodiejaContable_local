@@ -2,8 +2,9 @@
  * Harness: Rodieja promote pipeline
  *
  * Columns:
- *   backlog → doing → testing
- *     → local-ready (Local accepted — unlocks Development; NOT final done)
+ *   backlog → doing → testing (AI test)
+ *     → smoke-local (human smoke on Local, one instruction at a time)
+ *     → local-ready (human accepted Local — unlocks Development; NOT final done)
  *     → qa-development (agent smoke on features/development)
  *     → qa-stage (agent smoke on features/stage)
  *     → qa-uat (human smoke on features/UAT)
@@ -67,9 +68,10 @@ export async function canMoveToSummarize(ctx) {
 export function testingHints(role) {
   if (role === "orchestrator") {
     return [
-      "doing = Local work on feature/0.newharness",
-      "testing = Local verify",
-      "local-ready = Local accepted (unlocks Development) — not final done",
+      "doing = implement on the ticket branch",
+      "testing = AI test on that branch",
+      "smoke-local = human smoke on Local, one instruction at a time, before local-ready",
+      "local-ready = human accepted Local (unlocks the next environment) — not final done",
       "qa-development = agent smoke on features/development in 2. development",
       "qa-stage = agent smoke on features/stage in 3. stage",
       "qa-uat = human smoke on features/UAT in 4. UAT (one short instruction at a time)",
@@ -88,12 +90,16 @@ export function summaryProfile() {
     id: "rodieja-pipeline",
     label: "Rodieja · Local → Production",
     tagline:
-      "Local parks in local-ready; then qa-development → qa-stage → qa-uat → production → done → summarize.",
+      "AI tests in testing. Human smoke sits in smoke-local. After it passes, local-ready, then qa-development → qa-stage → qa-uat → production → done → summarize.",
     concepts: [
       ...(base.concepts || []),
       {
+        term: "smoke-local",
+        def: "Human smoke on Local before local-ready. One short instruction at a time. Several tickets wait here until each one is approved.",
+      },
+      {
         term: "local-ready",
-        def: "Local work accepted. Unlocks Development. Not the final done — promote QA columns come next.",
+        def: "Human accepted the Local smoke. Unlocks the next environment. Not the final done.",
       },
       {
         term: "qa-development",
