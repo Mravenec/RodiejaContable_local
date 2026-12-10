@@ -5,7 +5,7 @@
 | Id | 0 |
 | Slug | promote-pipeline |
 | Status | in_progress |
-| Progress | **84%** (0/5 in summarize · column + checklist) |
+| Progress | **87%** (0/5 in summarize · column + checklist) |
 | Color | #b45309 |
 
 ## Board
@@ -55,7 +55,7 @@ _empty_
 
 ### 8. next-release
 
-- `ROD-0-5` 5. Produccion — main _(role:orchestrator)_
+_empty_
 
 ### 9. production
 
@@ -67,6 +67,7 @@ _empty_
 - `ROD-0-2` 2. Development — features/development _(role:orchestrator)_
 - `ROD-0-3` 3. Stage — features/stage _(role:orchestrator)_
 - `ROD-0-4` 4. UAT — features/UAT _(role:orchestrator)_
+- `ROD-0-5` 5. Produccion — main _(role:orchestrator)_
 
 ### 11. summarize
 
