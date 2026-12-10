@@ -142,7 +142,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   </div>
   <h1>Rodieja · de Local a Produccion</h1>
   <p>This page is a study guide for the epic. Tickets must show <strong>this work’s</strong> compact code, commands, and results — not the same glossary copied from every other summary. Dark windows are artifacts to study.</p>
-  <p class="small" style="opacity:.85;">Slug <code>promote-pipeline</code> · 0/5 in summarize · Generated 2026-12-10T19:17:03.983Z · active work <strong>4m 12s</strong> (elapsed 32m 17s)</p>
+  <p class="small" style="opacity:.85;">Slug <code>promote-pipeline</code> · 0/5 in summarize · Generated 2026-12-10T19:26:16.228Z · active work <strong>4m 12s</strong> (elapsed 41m 29s)</p>
 </header>
 
 <div class="card ok" id="time">
@@ -151,7 +151,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <ul>
     <li>Active (calendar of working windows): <strong>4m 12s</strong></li>
     <li>Agent effort (sum of tickets): <strong>4m 12s</strong></li>
-    <li>Elapsed wall (first work → last event): <strong>32m 17s</strong></li>
+    <li>Elapsed wall (first work → last event): <strong>41m 29s</strong></li>
   </ul>
   <p class="small">Started 2026-12-10T18:44:46.303Z · idle gap 3 min</p>
 </div>
@@ -180,9 +180,9 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
     <a href="#time">Active time</a>
     <a href="#log">Epic work log</a>
     <a href="#tickets">Tickets (sections)</a>
-    <a href="#ROD-0-3">ROD-0-3 — 3. Stage — features/stage <span class="small">(backlog)</span></a>
-<a href="#ROD-0-4">ROD-0-4 — 4. UAT — features/UAT <span class="small">(backlog)</span></a>
+    <a href="#ROD-0-4">ROD-0-4 — 4. UAT — features/UAT <span class="small">(backlog)</span></a>
 <a href="#ROD-0-5">ROD-0-5 — 5. Produccion — main <span class="small">(backlog)</span></a>
+<a href="#ROD-0-3">ROD-0-3 — 3. Stage — features/stage <span class="small">(doing)</span></a>
 <a href="#ROD-0-1">ROD-0-1 — 1. Local — feature/0.newharness <span class="small">(local-ready)</span></a>
 <a href="#ROD-0-2">ROD-0-2 — 2. Development — features/development <span class="small">(qa-development)</span></a>
     <a href="#handoff">Git command + Supervisor / Manager</a>
@@ -255,6 +255,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <li class=""><code>2026-12-10T19:17:03.375Z</code> checklist ROD-0-2</li>
 <li class=""><code>2026-12-10T19:17:03.666Z</code> checklist ROD-0-2</li>
 <li class="hist-bounce"><code>2026-12-10T19:17:03.953Z</code> ROD-0-2 doing → qa-development (Smoke de Development paso: rama en origin y checkout en 2. development)</li>
+<li class=""><code>2026-12-10T19:26:16.203Z</code> ROD-0-3 claimed by orchestrator-1</li>
   </ul>
 </div>
 
@@ -263,58 +264,6 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <h2 id="tickets">Tickets (sections)</h2>
 <p class="small">Every ticket in this epic — not only those already in <code>summarize</code>.</p>
 
-<section class="ticket" id="ROD-0-3">
-  <h2>ROD-0-3 — 3. Stage — features/stage</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:backlog</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span></p>
-  <p class="small">Work folder (required after claim): <code>.worktrees/0-promote-pipeline/ROD-0-3</code> · ticket branch <code>ticket/0-promote-pipeline/ROD-0-3</code> · ships on <code>feature/0-promote-pipeline</code> after integrate (one push).</p>
-
-  <h3>Goal</h3>
-  <div class="card ok">
-    <p>`features/stage` sale de Development y se carga en `3. stage` (no se para en `main`). Columna de este ticket: `qa-stage`. El agente hace el smoke ahí. Si falla, se corrige en la misma rama, se vuelve a probar en `qa-stage`, y solo entonces avanza a UAT.</p>
-    <p class="small">Checklist progress: <strong>0/5</strong>.</p>
-  </div>
-
-  <h3>Role</h3>
-  <div class="card note">
-    <p>Creates the journey/epic/issues (all of them first on large briefs) and keeps next/claim healthy. Does not write product features.</p>
-  </div>
-
-  <h3>Checklist</h3>
-  <div class="card">
-    <ul class="checklist">
-<li class="pending"><strong>Step 1.</strong> Crear `features/stage` desde Development <span class="pill">pending</span></li>
-<li class="pending"><strong>Step 2.</strong> Cargarla en `3. stage` <span class="pill">pending</span></li>
-<li class="pending"><strong>Step 3.</strong> Mover este ticket a `qa-stage` y correr el smoke del agente <span class="pill">pending</span></li>
-<li class="pending"><strong>Step 4.</strong> Si falla, corregir en la rama y repetir el smoke en `qa-stage` <span class="pill">pending</span></li>
-<li class="pending"><strong>Step 5.</strong> Avanzar a UAT solo cuando el QA pase <span class="pill">pending</span></li>
-    </ul>
-  </div>
-
-  <h3>What was built (this ticket)</h3>
-  <div class="card warn">
-  <p><strong>No layer evidence yet.</strong> This ticket has board history but no compact code/command/result windows. A beginner cannot see what changed; a senior cannot audit the layer. After each checklist item record evidence:</p>
-  <pre><code>node scripts/board.mjs evidence ROD-0-3 --title "…" --path "file" --lang sql --code-file … --command "…" --result-file …</code></pre>
-  <p class="small">Expected windows for role <code>orchestrator</code>:</p><ul><li>Journey or board snippet that defined the tickets</li></ul>
-</div>
-
-  <h3>Board history</h3>
-  <div class="card">
-    <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
-    <ul>
-<li class=""><code>2026-12-10T18:31:47.710Z created → backlog</code></li>
-    </ul>
-  </div>
-
-  <h3>How you can verify this ticket</h3>
-  <div class="card step">
-    <ul>
-<li>Confirm epic/journey files exist and issues have a blocked_by chain that matches layer order.</li>
-<li>Confirm this ticket reached done, then summarize only after every epic ticket is in done. Living HTML is under summaries/&lt;n&gt;-&lt;slug&gt;-beginner.html (Open living summary). Wrap-up: handoff records git + Supervisor / Manager.</li>
-    </ul>
-    
-  </div>
-</section>
-
 <section class="ticket" id="ROD-0-4">
   <h2>ROD-0-4 — 4. UAT — features/UAT</h2>
   <p><span class="pill" style="background:var(--copper600)">column:backlog</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span></p>
@@ -322,7 +271,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 
   <h3>Goal</h3>
   <div class="card ok">
-    <p>`features/UAT` es una rama del repo de Producción y se carga en `4. UAT`. Columna de este ticket: `qa-uat`. El smoke lo hace el humano: una instrucción corta cada vez. Si falla, se mira UAT y el arreglo sale de Local, luego Development, Stage y otra vez `qa-uat`.</p>
+    <p>`features/UAT` es una rama del repo de Producción y se carga en `4. UAT/RodiejaContable_UAT`. Columna de este ticket: `qa-uat`. El smoke lo hace el humano: una instrucción corta cada vez. Si falla, se mira UAT y el arreglo sale de Local, luego Development, Stage y otra vez `qa-uat`.</p>
     <p class="small">Checklist progress: <strong>0/4</strong>.</p>
   </div>
 
@@ -335,7 +284,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <div class="card">
     <ul class="checklist">
 <li class="pending"><strong>Step 1.</strong> Crear `features/UAT` en el repo de Producción <span class="pill">pending</span></li>
-<li class="pending"><strong>Step 2.</strong> Cargarla en `4. UAT` <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 2.</strong> Cargarla en `4. UAT/RodiejaContable_UAT` <span class="pill">pending</span></li>
 <li class="pending"><strong>Step 3.</strong> Mover este ticket a `qa-uat` y guiar el smoke, una instrucción por vez <span class="pill">pending</span></li>
 <li class="pending"><strong>Step 4.</strong> Si falla, corregir desde Local y volver a recorrer Development, Stage y `qa-uat` <span class="pill">pending</span></li>
     </ul>
@@ -404,6 +353,59 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
 <li class=""><code>2026-12-10T18:31:48.113Z created → backlog</code></li>
+    </ul>
+  </div>
+
+  <h3>How you can verify this ticket</h3>
+  <div class="card step">
+    <ul>
+<li>Confirm epic/journey files exist and issues have a blocked_by chain that matches layer order.</li>
+<li>Confirm this ticket reached done, then summarize only after every epic ticket is in done. Living HTML is under summaries/&lt;n&gt;-&lt;slug&gt;-beginner.html (Open living summary). Wrap-up: handoff records git + Supervisor / Manager.</li>
+    </ul>
+    
+  </div>
+</section>
+
+<section class="ticket" id="ROD-0-3">
+  <h2>ROD-0-3 — 3. Stage — features/stage</h2>
+  <p><span class="pill" style="background:var(--copper600)">column:doing</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>orchestrator-1</code> · active <strong>0s</strong></p>
+  <p class="small">Work folder (required after claim): <code>.worktrees/0-promote-pipeline/ROD-0-3</code> · ticket branch <code>ticket/0-promote-pipeline/ROD-0-3</code> · ships on <code>feature/0-promote-pipeline</code> after integrate (one push).</p>
+
+  <h3>Goal</h3>
+  <div class="card ok">
+    <p>`features/stage` sale de Development y se carga en `3. stage/RodiejaContable_stage` (no se para en `main`). Columna de este ticket: `qa-stage`. El agente hace el smoke ahí. Si falla, se corrige en la misma rama, se vuelve a probar en `qa-stage`, y solo entonces avanza a UAT.</p>
+    <p class="small">Checklist progress: <strong>0/5</strong>.</p>
+  </div>
+
+  <h3>Role</h3>
+  <div class="card note">
+    <p>Creates the journey/epic/issues (all of them first on large briefs) and keeps next/claim healthy. Does not write product features.</p>
+  </div>
+
+  <h3>Checklist</h3>
+  <div class="card">
+    <ul class="checklist">
+<li class="pending"><strong>Step 1.</strong> Crear `features/stage` desde Development <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 2.</strong> Cargarla en `3. stage/RodiejaContable_stage` <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 3.</strong> Mover este ticket a `qa-stage` y correr el smoke del agente <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 4.</strong> Si falla, corregir en la rama y repetir el smoke en `qa-stage` <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 5.</strong> Avanzar a UAT solo cuando el QA pase <span class="pill">pending</span></li>
+    </ul>
+  </div>
+
+  <h3>What was built (this ticket)</h3>
+  <div class="card warn">
+  <p><strong>No layer evidence yet.</strong> This ticket has board history but no compact code/command/result windows. A beginner cannot see what changed; a senior cannot audit the layer. After each checklist item record evidence:</p>
+  <pre><code>node scripts/board.mjs evidence ROD-0-3 --title "…" --path "file" --lang sql --code-file … --command "…" --result-file …</code></pre>
+  <p class="small">Expected windows for role <code>orchestrator</code>:</p><ul><li>Journey or board snippet that defined the tickets</li></ul>
+</div>
+
+  <h3>Board history</h3>
+  <div class="card">
+    <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
+    <ul>
+<li class=""><code>2026-12-10T19:26:16.199Z claimed by orchestrator-1 → doing</code></li>
+<li class=""><code>2026-12-10T18:31:47.710Z created → backlog</code></li>
     </ul>
   </div>
 
@@ -525,7 +527,7 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></
 
   <h3>Goal</h3>
   <div class="card ok">
-    <p>`features/development` sale de Local y se carga en `2. development` (no se para en `main`). Columna de este ticket: `qa-development`. El agente hace el smoke ahí. Si falla, se corrige en la misma rama, se vuelve a probar en `qa-development`, y solo entonces avanza a Stage.</p>
+    <p>`features/development` sale de Local y se carga en `2. development/RodiejaContable_development` (no se para en `main`). Columna de este ticket: `qa-development`. El agente hace el smoke ahí. Si falla, se corrige en la misma rama, se vuelve a probar en `qa-development`, y solo entonces avanza a Stage.</p>
     <p class="small">Checklist progress: <strong>3/5</strong>.</p>
   </div>
 
@@ -538,7 +540,7 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></
   <div class="card">
     <ul class="checklist">
 <li class=""><strong>Step 1.</strong> Crear `features/development` desde Local</li>
-<li class=""><strong>Step 2.</strong> Cargarla en `2. development`</li>
+<li class=""><strong>Step 2.</strong> Cargarla en `2. development/RodiejaContable_development`</li>
 <li class=""><strong>Step 3.</strong> Mover este ticket a `qa-development` y correr el smoke del agente</li>
 <li class="pending"><strong>Step 4.</strong> Si falla, corregir en la rama y repetir el smoke en `qa-development` <span class="pill">pending</span></li>
 <li class="pending"><strong>Step 5.</strong> Avanzar a Stage solo cuando el QA pase <span class="pill">pending</span></li>
@@ -554,7 +556,7 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></
 <p>Ran:</p>
 <span class="filepath">bash</span><pre><code>git push -u origin features/development</code></pre>
 <p>Result:</p>
-<span class="filepath">text</span><pre><code>origin/features/development = 5cf6f87. Carpeta 2. development en esa rama. server.port=8080. datasource localhost:3306/sistema_vehicular. Mismo SHA que ticket/0-promote-pipeline/ROD-0-2.</code></pre>
+<span class="filepath">text</span><pre><code>origin/features/development = 5cf6f87. Carpeta 2. development/RodiejaContable_development en esa rama. server.port=8080. datasource localhost:3306/sistema_vehicular. Mismo SHA que ticket/0-promote-pipeline/ROD-0-2.</code></pre>
 </div>
 
   <h3>Board history</h3>

@@ -19,3 +19,4 @@
 {"at":"2026-12-10T19:17:03.375Z","type":"checklist","issueId":"ROD-0-2","item":"2"}
 {"at":"2026-12-10T19:17:03.666Z","type":"checklist","issueId":"ROD-0-2","item":"3"}
 {"at":"2026-12-10T19:17:03.953Z","type":"move","issueId":"ROD-0-2","from":"doing","to":"qa-development","reason":"Smoke de Development paso: rama en origin y checkout en 2. development"}
+{"at":"2026-12-10T19:26:16.203Z","type":"claim","issueId":"ROD-0-3","agent":"orchestrator-1"}

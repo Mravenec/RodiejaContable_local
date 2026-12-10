@@ -8,8 +8,8 @@ blocked_by:
   - ROD-0-2
 blocks:
   - ROD-0-4
-agent: null
-claimed_at: null
+agent: orchestrator-1
+claimed_at: "2026-12-10T19:26:16.195Z"
 ---
 ## Objetivo
 
@@ -29,4 +29,5 @@ Layer artifacts for the living HTML (code, commands, results). Compact windows �
 
 ## History
 
+- 2026-12-10T19:26:16.199Z claimed by orchestrator-1 → doing
 - 2026-12-10T18:31:47.710Z created → backlog
