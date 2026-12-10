@@ -144,15 +144,18 @@
       ]
     },
     "ROD-0-5": {
-      "active_ms": 0,
+      "active_ms": 16218,
       "paused": false,
-      "open": {
-        "start": "2026-12-10T23:58:47.351Z",
-        "last": "2026-12-10T23:58:47.592Z",
-        "agent": "orchestrator-1",
-        "event": "move"
-      },
-      "segments": []
+      "open": null,
+      "segments": [
+        {
+          "start": "2026-12-10T23:58:47.351Z",
+          "end": "2026-12-10T23:59:03.569Z",
+          "ms": 16218,
+          "close": "done",
+          "agent": "orchestrator-1"
+        }
+      ]
     }
   },
   "land": {
