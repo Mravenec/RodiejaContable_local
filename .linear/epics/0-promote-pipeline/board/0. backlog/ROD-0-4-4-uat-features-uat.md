@@ -13,12 +13,12 @@ claimed_at: null
 ---
 ## Objetivo
 
-`features/UAT` es una rama del repo de Producción y se carga en `4. UAT`. Columna de este ticket: `qa-uat`. El smoke lo hace el humano: una instrucción corta cada vez. Si falla, se mira UAT y el arreglo sale de Local, luego Development, Stage y otra vez `qa-uat`.
+`features/UAT` es una rama del repo de Producción y se carga en `4. UAT/RodiejaContable_UAT`. Columna de este ticket: `qa-uat`. El smoke lo hace el humano: una instrucción corta cada vez. Si falla, se mira UAT y el arreglo sale de Local, luego Development, Stage y otra vez `qa-uat`.
 
 ## Checklist
 
 - [ ] Crear `features/UAT` en el repo de Producción
-- [ ] Cargarla en `4. UAT`
+- [ ] Cargarla en `4. UAT/RodiejaContable_UAT`
 - [ ] Mover este ticket a `qa-uat` y guiar el smoke, una instrucción por vez
 - [ ] Si falla, corregir desde Local y volver a recorrer Development, Stage y `qa-uat`
 

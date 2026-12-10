@@ -13,12 +13,12 @@ claimed_at: "2026-12-10T19:14:37.946Z"
 ---
 ## Objetivo
 
-`features/development` sale de Local y se carga en `2. development` (no se para en `main`). Columna de este ticket: `qa-development`. El agente hace el smoke ahí. Si falla, se corrige en la misma rama, se vuelve a probar en `qa-development`, y solo entonces avanza a Stage.
+`features/development` sale de Local y se carga en `2. development/RodiejaContable_development` (no se para en `main`). Columna de este ticket: `qa-development`. El agente hace el smoke ahí. Si falla, se corrige en la misma rama, se vuelve a probar en `qa-development`, y solo entonces avanza a Stage.
 
 ## Checklist
 
 - [x] Crear `features/development` desde Local
-- [x] Cargarla en `2. development`
+- [x] Cargarla en `2. development/RodiejaContable_development`
 - [x] Mover este ticket a `qa-development` y correr el smoke del agente
 - [ ] Si falla, corregir en la rama y repetir el smoke en `qa-development`
 - [ ] Avanzar a Stage solo cuando el QA pase
@@ -40,7 +40,7 @@ git push -u origin features/development
 Result:
 
 ```text
-origin/features/development = 5cf6f87. Carpeta 2. development en esa rama. server.port=8080. datasource localhost:3306/sistema_vehicular. Mismo SHA que ticket/0-promote-pipeline/ROD-0-2.
+origin/features/development = 5cf6f87. Carpeta 2. development/RodiejaContable_development en esa rama. server.port=8080. datasource localhost:3306/sistema_vehicular. Mismo SHA que ticket/0-promote-pipeline/ROD-0-2.
 ```
 
 ## History
