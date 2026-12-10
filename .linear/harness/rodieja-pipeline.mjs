@@ -75,7 +75,7 @@ export function testingHints(role) {
       "local-ready = human accepted Local (unlocks the next environment) — not final done",
       "qa-development = agent smoke on features/development in 2. development",
       "qa-stage = agent smoke on features/stage in 3. stage",
-      "qa-uat = human smoke on features/UAT in 4. UAT (one short instruction at a time)",
+      "qa-uat = human smoke on features/UAT, one paragraph per instruction. First the human creates RDS database sistema_vehicular_uat. Agents do not SSH. Do not use production sistema_vehicular",
       "production = main of 5. Produccion only after UAT passes",
       "done / summarize = only after the promote path for that ticket is complete",
       "If UAT fails: fix in Local, then Development → Stage → UAT again",
@@ -112,7 +112,7 @@ export function summaryProfile() {
       },
       {
         term: "qa-uat",
-        def: "Human smoke on features/UAT. One short instruction at a time. Failures return to Local first.",
+        def: "Human smoke on features/UAT. One paragraph per instruction. The human first creates RDS database sistema_vehicular_uat on the production host, separate from sistema_vehicular. Agents do not SSH. Failures return to Local first.",
       },
       {
         term: "production",
