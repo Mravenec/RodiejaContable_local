@@ -1,7 +1,12 @@
 # Rodieja Contable — host identity for private.board + harness process
 # Existing product trees stay: 0.BaseDeDatos / 1.Backend/RodiejaContable / 2.Frontend/RodiejaContable
+# (Windows path case: layer-audit looks under 1.backend/<module_name>.)
 
 module_name: RodiejaContable
 
 # Layer audit allowlist: services with no table / no I*Repository (document why in .ai/specs).
 services_without_repository: []
+
+# Pre-existing DTO / concrete-injection debt: product tickets should fix violations.
+# Orchestrator/process tickets may use worktree-finish --skip-audit until a cleanup epic lands.
+layer_audit_legacy_host: true

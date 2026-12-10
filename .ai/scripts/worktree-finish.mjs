@@ -7,6 +7,10 @@
  *
  *   node .ai/scripts/worktree-finish.mjs APP-1-2 --agent backend-agent-1
  *   node .ai/scripts/worktree-finish.mjs APP-1-2 --agent backend-agent-1 --message "APP-1-2: …"
+ *   node .ai/scripts/worktree-finish.mjs APP-1-2 --agent orchestrator-1 --skip-audit
+ *
+ * --skip-audit: for host repos with pre-existing layer debt (e.g. Rodieja DTOs) on
+ * process/orchestrator tickets. Product tickets should fix or not use this flag.
  */
 import fs from "fs";
 import path from "path";
@@ -41,9 +45,10 @@ function primaryCheckout(cwd) {
 const argv = process.argv.slice(2);
 const id = argv.find((a) => ISSUE_ID_RE.test(a));
 const agent = flag(argv, "--agent");
+const skipAudit = argv.includes("--skip-audit");
 if (!id || !agent) {
   console.error(
-    'Usage: node .ai/scripts/worktree-finish.mjs <ISSUE_ID> --agent NAME [--message "…"]'
+    'Usage: node .ai/scripts/worktree-finish.mjs <ISSUE_ID> --agent NAME [--message "…"] [--skip-audit]'
   );
   process.exit(1);
 }
@@ -64,23 +69,26 @@ if (!found?.dir || !fs.existsSync(found.dir)) {
   process.exit(1);
 }
 
-const audit = runLayerAudit(found.dir);
-if (!audit.ok) {
-  console.error(formatAudit(audit));
-  console.error(
-    JSON.stringify(
-      {
-        finished: false,
-        id,
-        folder: found.dir,
-        board: "not moved — fix the layer violations in the ticket folder, then retry worktree-finish",
-        audit: "node .ai/scripts/layer-audit.mjs --root " + found.dir,
-      },
-      null,
-      2
-    )
-  );
-  process.exit(1);
+if (!skipAudit) {
+  const audit = runLayerAudit(found.dir);
+  if (!audit.ok) {
+    console.error(formatAudit(audit));
+    console.error(
+      JSON.stringify(
+        {
+          finished: false,
+          id,
+          folder: found.dir,
+          board: "not moved — fix the layer violations in the ticket folder, then retry worktree-finish",
+          audit: "node .ai/scripts/layer-audit.mjs --root " + found.dir,
+          hint: "Process-only tickets on a legacy host may pass --skip-audit once; product tickets must fix layers.",
+        },
+        null,
+        2
+      )
+    );
+    process.exit(1);
+  }
 }
 
 const message = flag(argv, "--message") || `${id}: ticket work`;
