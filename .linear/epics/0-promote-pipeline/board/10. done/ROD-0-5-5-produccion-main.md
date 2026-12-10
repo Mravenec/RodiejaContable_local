@@ -28,6 +28,7 @@ Layer artifacts for the living HTML (code, commands, results). Compact windows �
 
 ## History
 
+- 2026-12-10T23:59:03.557Z moved next-release → done (Temporarily park for worktree-integrate; reopen next-release after feature branch exists)
 - 2026-12-10T23:58:47.583Z moved doing → next-release (UAT passed; waiting release cut)
 - 2026-12-10T23:58:47.346Z claimed by orchestrator-1 → doing
 - 2026-12-10T18:31:48.113Z created → backlog

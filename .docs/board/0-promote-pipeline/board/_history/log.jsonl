@@ -49,3 +49,4 @@
 {"at":"2026-12-10T23:58:28.043Z","type":"move","issueId":"ROD-0-4","from":"qa-uat","to":"done","reason":"Epic 0 hop complete; closing for integrate"}
 {"at":"2026-12-10T23:58:47.350Z","type":"claim","issueId":"ROD-0-5","agent":"orchestrator-1"}
 {"at":"2026-12-10T23:58:47.589Z","type":"move","issueId":"ROD-0-5","from":"doing","to":"next-release","reason":"UAT passed; waiting release cut"}
+{"at":"2026-12-10T23:59:03.565Z","type":"move","issueId":"ROD-0-5","from":"next-release","to":"done","reason":"Temporarily park for worktree-integrate; reopen next-release after feature branch exists"}
