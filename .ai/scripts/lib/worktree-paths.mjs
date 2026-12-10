@@ -113,7 +113,17 @@ export function ticketWorktreeDir(primary, epicKey, issueId) {
   return path.join(primary, ".worktrees", epicKey, issueId);
 }
 
-export const PARKED_COLUMNS = new Set(["done", "summarize"]);
+/** Columns whose committed ticket branch is a valid base for the next ticket.
+ *  Promote hops park before final done: local-ready, then each QA column. */
+export const PARKED_COLUMNS = new Set([
+  "local-ready",
+  "qa-development",
+  "qa-stage",
+  "qa-uat",
+  "production",
+  "done",
+  "summarize",
+]);
 
 /** Ticket trees live under `.worktrees/{epicKey}/{ISSUE_ID}`. That parent is a
  *  plain folder, not a git worktree — git cannot nest a worktree inside another.

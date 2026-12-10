@@ -120,12 +120,23 @@ export function unlinkSharedBoardLinks(worktreeDir) {
   }
 }
 
+function isCheckedOutWorktreeCopy(dirPath, target) {
+  const abs = path.resolve(dirPath);
+  const live = path.resolve(target);
+  if (abs.toLowerCase() === live.toLowerCase()) return false;
+  if (isWindowsReparsePoint(abs)) return false;
+  const norm = abs.toLowerCase();
+  return norm.includes(`${path.sep}.worktrees${path.sep}`.toLowerCase());
+}
+
 export function shareDir(linkPath, target) {
   fs.mkdirSync(target, { recursive: true });
   fs.mkdirSync(path.dirname(linkPath), { recursive: true });
   if (fs.existsSync(linkPath)) {
     if (isGitPlaceholderShareDir(linkPath)) {
       removeGitPlaceholderShareDir(linkPath);
+    } else if (isCheckedOutWorktreeCopy(linkPath, target)) {
+      fs.rmSync(path.resolve(linkPath), { recursive: true, force: true });
     } else {
       unlinkLinkOnly(linkPath);
     }
