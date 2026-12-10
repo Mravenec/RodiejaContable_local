@@ -43,6 +43,22 @@ Result:
 origin/features/development = 5cf6f87. Carpeta 2. development/RodiejaContable_development en esa rama. server.port=8080. datasource localhost:3306/sistema_vehicular. Mismo SHA que ticket/0-promote-pipeline/ROD-0-2.
 ```
 
+### Base de Development
+
+Development no comparte la base de Local ni la de Stage.
+
+Ran:
+
+```bash
+import -> sistema_vehicular_development
+```
+
+Result:
+
+```text
+39 tablas. application.properties apunta a localhost:3306/sistema_vehicular_development. Commit db639d2 en features/development.
+```
+
 ## History
 
 - 2026-12-10T19:17:03.947Z moved doing → qa-development (Smoke de Development paso: rama en origin y checkout en 2. development)

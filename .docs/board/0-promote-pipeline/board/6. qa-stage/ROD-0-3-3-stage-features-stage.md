@@ -43,6 +43,22 @@ Result:
 features/stage en 3. stage/RodiejaContable_stage, basada en features/development ee67438. server.port=8080. datasource localhost:3306/sistema_vehicular.
 ```
 
+### Base de Stage
+
+Stage no comparte la base de Local ni la de Development.
+
+Ran:
+
+```bash
+import -> sistema_vehicular_stage
+```
+
+Result:
+
+```text
+39 tablas. application.properties apunta a localhost:3306/sistema_vehicular_stage. Commit 9593bbc en features/stage.
+```
+
 ## History
 
 - 2026-12-10T19:27:14.886Z moved doing → qa-stage (Smoke de Stage paso: rama cargada en RodiejaContable_stage con config local)

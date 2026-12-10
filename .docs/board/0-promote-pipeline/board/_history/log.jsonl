@@ -30,3 +30,6 @@
 {"at":"2026-12-10T19:46:58.999Z","type":"checklist","issueId":"ROD-0-4","item":"1"}
 {"at":"2026-12-10T19:46:59.245Z","type":"checklist","issueId":"ROD-0-4","item":"2"}
 {"at":"2026-12-10T19:46:59.497Z","type":"move","issueId":"ROD-0-4","from":"doing","to":"qa-uat","reason":"Rama features/UAT lista con credenciales de Produccion. El smoke humano sigue en esta columna."}
+{"at":"2026-12-10T19:56:27.310Z","type":"evidence","issueId":"ROD-0-1","title":"Base local independiente"}
+{"at":"2026-12-10T19:56:27.833Z","type":"evidence","issueId":"ROD-0-2","title":"Base de Development"}
+{"at":"2026-12-10T19:56:28.452Z","type":"evidence","issueId":"ROD-0-3","title":"Base de Stage"}

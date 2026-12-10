@@ -142,7 +142,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   </div>
   <h1>Rodieja · de Local a Produccion</h1>
   <p>This page is a study guide for the epic. Tickets must show <strong>this work’s</strong> compact code, commands, and results — not the same glossary copied from every other summary. Dark windows are artifacts to study.</p>
-  <p class="small" style="opacity:.85;">Slug <code>promote-pipeline</code> · 0/5 in summarize · Generated 2026-12-10T19:46:59.530Z · active work <strong>6m 12s</strong> (elapsed 1h 2m)</p>
+  <p class="small" style="opacity:.85;">Slug <code>promote-pipeline</code> · 0/5 in summarize · Generated 2026-12-10T19:56:28.555Z · active work <strong>6m 12s</strong> (elapsed 1h 11m)</p>
 </header>
 
 <div class="card ok" id="time">
@@ -151,7 +151,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <ul>
     <li>Active (calendar of working windows): <strong>6m 12s</strong></li>
     <li>Agent effort (sum of tickets): <strong>6m 12s</strong></li>
-    <li>Elapsed wall (first work → last event): <strong>1h 2m</strong></li>
+    <li>Elapsed wall (first work → last event): <strong>1h 11m</strong></li>
   </ul>
   <p class="small">Started 2026-12-10T18:44:46.303Z · idle gap 3 min</p>
 </div>
@@ -267,6 +267,9 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <li class=""><code>2026-12-10T19:46:58.999Z</code> checklist ROD-0-4</li>
 <li class=""><code>2026-12-10T19:46:59.245Z</code> checklist ROD-0-4</li>
 <li class="hist-bounce"><code>2026-12-10T19:46:59.497Z</code> ROD-0-4 doing → qa-uat (Rama features/UAT lista con credenciales de Produccion. El smoke humano sigue en esta columna.)</li>
+<li class=""><code>2026-12-10T19:56:27.310Z</code> evidence ROD-0-1</li>
+<li class=""><code>2026-12-10T19:56:27.833Z</code> evidence ROD-0-2</li>
+<li class=""><code>2026-12-10T19:56:28.452Z</code> evidence ROD-0-3</li>
   </ul>
 </div>
 
@@ -398,6 +401,12 @@ Removed: _linear; .docs/board only 0-promote-pipeline</code></pre>
 API: http://127.0.0.1:47381
 Epic: 0-promote-pipeline
 Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></pre>
+<p>### Base local independiente</p>
+<p>Local conserva su propia base, cargada con el export de Produccion.</p>
+<p>Ran:</p>
+<span class="filepath">bash</span><pre><code>import sistema_vehicular.sql.gz -&gt; sistema_vehicular</code></pre>
+<p>Result:</p>
+<span class="filepath">text</span><pre><code>39 tablas en localhost/sistema_vehicular. Development y Stage ya no usan esta base.</code></pre>
 </div>
 
   <h3>Board history</h3>
@@ -464,6 +473,12 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></
 <span class="filepath">bash</span><pre><code>git push -u origin features/development</code></pre>
 <p>Result:</p>
 <span class="filepath">text</span><pre><code>origin/features/development = 5cf6f87. Carpeta 2. development/RodiejaContable_development en esa rama. server.port=8080. datasource localhost:3306/sistema_vehicular. Mismo SHA que ticket/0-promote-pipeline/ROD-0-2.</code></pre>
+<p>### Base de Development</p>
+<p>Development no comparte la base de Local ni la de Stage.</p>
+<p>Ran:</p>
+<span class="filepath">bash</span><pre><code>import -&gt; sistema_vehicular_development</code></pre>
+<p>Result:</p>
+<span class="filepath">text</span><pre><code>39 tablas. application.properties apunta a localhost:3306/sistema_vehicular_development. Commit db639d2 en features/development.</code></pre>
 </div>
 
   <h3>Board history</h3>
@@ -526,6 +541,12 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></
 <span class="filepath">bash</span><pre><code>git worktree add 3. stage/RodiejaContable_stage features/stage</code></pre>
 <p>Result:</p>
 <span class="filepath">text</span><pre><code>features/stage en 3. stage/RodiejaContable_stage, basada en features/development ee67438. server.port=8080. datasource localhost:3306/sistema_vehicular.</code></pre>
+<p>### Base de Stage</p>
+<p>Stage no comparte la base de Local ni la de Development.</p>
+<p>Ran:</p>
+<span class="filepath">bash</span><pre><code>import -&gt; sistema_vehicular_stage</code></pre>
+<p>Result:</p>
+<span class="filepath">text</span><pre><code>39 tablas. application.properties apunta a localhost:3306/sistema_vehicular_stage. Commit 9593bbc en features/stage.</code></pre>
 </div>
 
   <h3>Board history</h3>
