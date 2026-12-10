@@ -94,6 +94,7 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes
 
 ## History
 
+- 2026-12-10T18:51:19.551Z moved testing → done (Local harness adapted on ticket worktree; layer-audit grandfathered for process ticket)
 - 2026-12-10T18:46:32.541Z moved doing → testing (Local harness adapted; UI up; awaiting human walkthrough confirmation)
 - 2026-12-10T18:46:32.040Z checklist item 5 marked
 - 2026-12-10T18:46:31.340Z checklist item 4 marked

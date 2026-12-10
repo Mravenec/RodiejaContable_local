@@ -5,7 +5,7 @@
 | Id | 0 |
 | Slug | promote-pipeline |
 | Status | in_progress |
-| Progress | **10%** (0/5 in summarize · column + checklist) |
+| Progress | **18%** (0/5 in summarize · column + checklist) |
 | Color | #b45309 |
 
 ## Board
@@ -34,7 +34,7 @@ _empty_
 
 ### 2. testing
 
-- `ROD-0-1` 1. Local — feature/0.newharness _(role:orchestrator)_
+_empty_
 
 ### 3. qa-development
 
@@ -54,7 +54,7 @@ _empty_
 
 ### 7. done
 
-_empty_
+- `ROD-0-1` 1. Local — feature/0.newharness _(role:orchestrator)_
 
 ### 8. summarize
 
