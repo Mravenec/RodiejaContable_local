@@ -33,3 +33,4 @@
 {"at":"2026-12-10T19:56:27.310Z","type":"evidence","issueId":"ROD-0-1","title":"Base local independiente"}
 {"at":"2026-12-10T19:56:27.833Z","type":"evidence","issueId":"ROD-0-2","title":"Base de Development"}
 {"at":"2026-12-10T19:56:28.452Z","type":"evidence","issueId":"ROD-0-3","title":"Base de Stage"}
+{"at":"2026-12-10T20:01:50.325Z","type":"evidence","issueId":"ROD-0-4","title":"Base UAT separada de Produccion"}

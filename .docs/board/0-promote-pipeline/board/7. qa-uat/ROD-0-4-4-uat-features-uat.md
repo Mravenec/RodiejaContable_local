@@ -42,6 +42,22 @@ Result:
 features/UAT cargada en 4. UAT/RodiejaContable_UAT. Base de Produccion main 6a5b114. Puerto 8081, RDS, mode=direct. Los tres archivos protegidos siguen iguales a main.
 ```
 
+### Base UAT separada de Produccion
+
+UAT no puede escribir en la base que sirve Produccion.
+
+Ran:
+
+```bash
+human creates sistema_vehicular_uat on RDS
+```
+
+Result:
+
+```text
+Parte del smoke de qa-uat. Misma instancia RDS, base nueva sistema_vehicular_uat. No se usa sistema_vehicular. El agente no entra por SSH.
+```
+
 ## History
 
 - 2026-12-10T19:46:59.490Z moved doing → qa-uat (Rama features/UAT lista con credenciales de Produccion. El smoke humano sigue en esta columna.)

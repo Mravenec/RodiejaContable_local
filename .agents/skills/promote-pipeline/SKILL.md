@@ -37,7 +37,7 @@ Guide the human one paragraph per instruction. Several tickets may wait in this 
 | local-ready | Local accepted | Unlocks the next environment |
 | qa-development | `features/development` in `2. development/RodiejaContable_development` | Agent smoke; fix on that branch |
 | qa-stage | `features/stage` in `3. stage/RodiejaContable_stage` | Agent smoke; fix on that branch |
-| qa-uat | `features/UAT` in `4. UAT/RodiejaContable_UAT` (prod repo) | **Human** smoke — one paragraph per instruction, on the existing production URL |
+| qa-uat | `features/UAT` in `4. UAT/RodiejaContable_UAT` (prod repo) | **Human** smoke — one paragraph per instruction. First: create RDS database `sistema_vehicular_uat` (same host, never production `sistema_vehicular`). Agents do not SSH |
 | production | `main` in `5. Produccion/RodiejaContable` | Only after UAT passes |
 
 Development and Stage **never** park on `main`.  

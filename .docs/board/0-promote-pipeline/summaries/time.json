@@ -68,15 +68,23 @@
       ]
     },
     "ROD-0-4": {
-      "active_ms": 0,
+      "active_ms": 61632,
       "paused": false,
       "open": {
-        "start": "2026-12-10T19:45:57.867Z",
-        "last": "2026-12-10T19:46:59.499Z",
+        "start": "2026-12-10T20:01:50.327Z",
+        "last": "2026-12-10T20:01:50.327Z",
         "agent": "orchestrator-1",
-        "event": "move"
+        "event": "evidence"
       },
-      "segments": []
+      "segments": [
+        {
+          "start": "2026-12-10T19:45:57.867Z",
+          "end": "2026-12-10T19:46:59.499Z",
+          "ms": 61632,
+          "close": "idle",
+          "agent": "orchestrator-1"
+        }
+      ]
     }
   },
   "land": {

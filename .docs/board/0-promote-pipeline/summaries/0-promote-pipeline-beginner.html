@@ -142,7 +142,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   </div>
   <h1>Rodieja · de Local a Produccion</h1>
   <p>This page is a study guide for the epic. Tickets must show <strong>this work’s</strong> compact code, commands, and results — not the same glossary copied from every other summary. Dark windows are artifacts to study.</p>
-  <p class="small" style="opacity:.85;">Slug <code>promote-pipeline</code> · 0/5 in summarize · Generated 2026-12-10T19:56:28.555Z · active work <strong>6m 12s</strong> (elapsed 1h 11m)</p>
+  <p class="small" style="opacity:.85;">Slug <code>promote-pipeline</code> · 0/5 in summarize · Generated 2026-12-10T20:01:50.343Z · active work <strong>6m 12s</strong> (elapsed 1h 17m)</p>
 </header>
 
 <div class="card ok" id="time">
@@ -151,7 +151,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <ul>
     <li>Active (calendar of working windows): <strong>6m 12s</strong></li>
     <li>Agent effort (sum of tickets): <strong>6m 12s</strong></li>
-    <li>Elapsed wall (first work → last event): <strong>1h 11m</strong></li>
+    <li>Elapsed wall (first work → last event): <strong>1h 17m</strong></li>
   </ul>
   <p class="small">Started 2026-12-10T18:44:46.303Z · idle gap 3 min</p>
 </div>
@@ -204,7 +204,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <p><strong>local-ready</strong> — Human accepted the Local smoke. Unlocks the next environment. Not the final done.</p>
 <p><strong>qa-development</strong> — Agent smoke on features/development. Fix on that branch if it fails.</p>
 <p><strong>qa-stage</strong> — Agent smoke on features/stage. Fix on that branch if it fails.</p>
-<p><strong>qa-uat</strong> — Human smoke on features/UAT. One short instruction at a time. Failures return to Local first.</p>
+<p><strong>qa-uat</strong> — Human smoke on features/UAT. One paragraph per instruction. The human first creates RDS database sistema_vehicular_uat on the production host, separate from sistema_vehicular. Agents do not SSH. Failures return to Local first.</p>
 <p><strong>production</strong> — Land on production main only after UAT passes. Keep environment credentials.</p>
 </div>
 
@@ -270,6 +270,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <li class=""><code>2026-12-10T19:56:27.310Z</code> evidence ROD-0-1</li>
 <li class=""><code>2026-12-10T19:56:27.833Z</code> evidence ROD-0-2</li>
 <li class=""><code>2026-12-10T19:56:28.452Z</code> evidence ROD-0-3</li>
+<li class=""><code>2026-12-10T20:01:50.325Z</code> evidence ROD-0-4</li>
   </ul>
 </div>
 
@@ -608,6 +609,12 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></
 <span class="filepath">bash</span><pre><code>git branch features/UAT main</code></pre>
 <p>Result:</p>
 <span class="filepath">text</span><pre><code>features/UAT cargada en 4. UAT/RodiejaContable_UAT. Base de Produccion main 6a5b114. Puerto 8081, RDS, mode=direct. Los tres archivos protegidos siguen iguales a main.</code></pre>
+<p>### Base UAT separada de Produccion</p>
+<p>UAT no puede escribir en la base que sirve Produccion.</p>
+<p>Ran:</p>
+<span class="filepath">bash</span><pre><code>human creates sistema_vehicular_uat on RDS</code></pre>
+<p>Result:</p>
+<span class="filepath">text</span><pre><code>Parte del smoke de qa-uat. Misma instancia RDS, base nueva sistema_vehicular_uat. No se usa sistema_vehicular. El agente no entra por SSH.</code></pre>
 </div>
 
   <h3>Board history</h3>
