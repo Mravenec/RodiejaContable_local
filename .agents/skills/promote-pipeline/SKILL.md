@@ -15,21 +15,30 @@ Deployment folders: `1. Local` · `2. development` · `3. stage` · `4. UAT` · 
 
 ```text
 claim → worktree-add → implement in .worktrees/{n}-{slug}/{ID}
-→ testing → worktree-finish → done
+→ testing (AI) → smoke-local (human) → local-ready
+→ qa-development → qa-stage → qa-uat → production → done → summarize
 → (all tickets done) worktree-integrate → handoff → worktree-push
 ```
 
 Never implement on the primary checkout. Never auto-promote the first time — walk the board with the human.
 
+## smoke-local
+
+Guide the human one paragraph per instruction. Several tickets may wait in this column. Approving one does not approve another.
+
+**Once, epic 0 only:** the human waived this guided Local smoke while the deployment pipeline itself is being built. Repair tickets after epic 0 do not get that waiver.
+
 ## Environment hops
 
 | Column | Branch / folder | QA |
 |--------|-----------------|----|
-| doing / testing | Local feature work | Local verify |
-| qa-development | `features/development` in `2. development` | Agent smoke; fix on that branch |
-| qa-stage | `features/stage` in `3. stage` | Agent smoke; fix on that branch |
-| qa-uat | `features/UAT` in `4. UAT` (prod repo) | **Human** smoke — one short instruction at a time |
-| production | `main` in `5. Produccion` | Only after UAT passes |
+| testing | Ticket worktree | AI test |
+| smoke-local | Local checkout | Human, one paragraph per instruction |
+| local-ready | Local accepted | Unlocks the next environment |
+| qa-development | `features/development` in `2. development/RodiejaContable_development` | Agent smoke; fix on that branch |
+| qa-stage | `features/stage` in `3. stage/RodiejaContable_stage` | Agent smoke; fix on that branch |
+| qa-uat | `features/UAT` in `4. UAT/RodiejaContable_UAT` (prod repo) | **Human** smoke — one paragraph per instruction, on the existing production URL |
+| production | `main` in `5. Produccion/RodiejaContable` | Only after UAT passes |
 
 Development and Stage **never** park on `main`.  
 If UAT fails: fix in Local → Development → Stage → UAT again.  
