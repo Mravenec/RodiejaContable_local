@@ -45,6 +45,17 @@
         "event": "move"
       },
       "segments": []
+    },
+    "ROD-0-4": {
+      "active_ms": 0,
+      "paused": false,
+      "open": {
+        "start": "2026-12-10T19:45:57.867Z",
+        "last": "2026-12-10T19:45:57.867Z",
+        "agent": "orchestrator-1",
+        "event": "claim"
+      },
+      "segments": []
     }
   },
   "land": {
