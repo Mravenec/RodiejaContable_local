@@ -43,6 +43,32 @@ export function isDirty(dir) {
   return Boolean((r.stdout || "").trim());
 }
 
+function porcelainPath(line) {
+  let rest = line.slice(3).trim();
+  const arrow = rest.includes(" -> ") ? rest.split(" -> ").pop() : rest;
+  if (arrow.startsWith('"') && arrow.endsWith('"')) {
+    return arrow.slice(1, -1).replace(/\\/g, "/");
+  }
+  return arrow.replace(/\\/g, "/");
+}
+
+/** Live board is a junction. Older ticket checkouts always look dirty there. */
+export function isDirtyOwnFiles(dir) {
+  const r = run("git", ["status", "--porcelain"], dir);
+  return (r.stdout || "")
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .some((line) => {
+      const p = porcelainPath(line);
+      return !(
+        p === ".linear/epics" ||
+        p.startsWith(".linear/epics/") ||
+        p === ".linear/agents" ||
+        p.startsWith(".linear/agents/")
+      );
+    });
+}
+
 export function isMerging(dir) {
   return gitOk(["rev-parse", "-q", "--verify", "MERGE_HEAD"], dir);
 }
@@ -141,7 +167,7 @@ export function assertParkedDepsCommitted(primary, linearRoot, epicKey, ticketId
   for (const id of ids) {
     const found = findTicketWorktreeDir(primary, linearRoot, id);
     if (!found?.dir || !fs.existsSync(found.dir)) continue;
-    if (!isDirty(found.dir)) continue;
+    if (!isDirtyOwnFiles(found.dir)) continue;
     errors.push(
       `${id} is parked on the board but still has uncommitted files in:\n` +
         `  ${found.dir}\n` +
