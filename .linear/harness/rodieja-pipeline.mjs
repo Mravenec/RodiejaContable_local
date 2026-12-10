@@ -70,7 +70,8 @@ export function testingHints(role) {
     return [
       "doing = implement on the ticket branch",
       "testing = AI test on that branch",
-      "smoke-local = human smoke on Local, one instruction at a time, before local-ready",
+      "smoke-local = human smoke on Local, one paragraph per instruction, before local-ready",
+      "Epic 0 only: human waived smoke-local for this deployment build. Repair tickets after it: guide smoke-local; one ticket does not approve another",
       "local-ready = human accepted Local (unlocks the next environment) — not final done",
       "qa-development = agent smoke on features/development in 2. development",
       "qa-stage = agent smoke on features/stage in 3. stage",
@@ -95,7 +96,7 @@ export function summaryProfile() {
       ...(base.concepts || []),
       {
         term: "smoke-local",
-        def: "Human smoke on Local before local-ready. One short instruction at a time. Several tickets wait here until each one is approved.",
+        def: "Human smoke on Local before local-ready. One paragraph per instruction. Several tickets wait here until each one is approved. Epic 0 (this deployment build) waived that guide once. Repair tickets do not.",
       },
       {
         term: "local-ready",
