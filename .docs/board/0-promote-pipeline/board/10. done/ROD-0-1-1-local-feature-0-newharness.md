@@ -1,6 +1,6 @@
 ---
 id: ROD-0-1
-title: 1. Local — feature/0.newharness
+title: 1. Local — feature/0-promote-pipeline
 role: orchestrator
 epic: 0
 estimate: 1
@@ -111,6 +111,7 @@ Result:
 
 ## History
 
+- 2026-12-10T23:58:27.223Z moved local-ready → done (Epic 0 hop complete; closing for integrate)
 - 2026-12-10T18:56:00.000Z moved done → local-ready (Local parks here; unlock Development; final done only after promote path)
 - 2026-12-10T18:51:19.551Z moved testing → done (Local harness adapted on ticket worktree; layer-audit grandfathered for process ticket)
 - 2026-12-10T18:46:32.541Z moved doing → testing (Local harness adapted; UI up; awaiting human walkthrough confirmation)

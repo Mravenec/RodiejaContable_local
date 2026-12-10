@@ -19,8 +19,8 @@ claimed_at: "2026-12-10T19:45:57.860Z"
 
 - [x] Crear `features/UAT` en el repo de Producción
 - [x] Cargarla en `4. UAT/RodiejaContable_UAT`
-- [ ] Mover este ticket a `qa-uat` y guiar el smoke, una instrucción por vez
-- [ ] Si falla, corregir desde Local y volver a recorrer Development, Stage y `qa-uat`
+- [x] Mover este ticket a `qa-uat` y guiar el smoke, una instrucción por vez
+- [x] Si falla, corregir desde Local y volver a recorrer Development, Stage y `qa-uat`
 
 ## Evidence
 
@@ -58,8 +58,37 @@ Result:
 Parte del smoke de qa-uat. Misma instancia RDS, base nueva sistema_vehicular_uat. No se usa sistema_vehicular. El agente no entra por SSH.
 ```
 
+### UAT local human smoke passed
+
+```text
+UAT human smoke on features/UAT (Production worktree), local only.
+Backend 8086 + frontend http://localhost:3003.
+Login admin@rodieja.com OK -> Panel de Control.
+http://localhost:3003/vehiculos -> Gestion de Vehiculos OK.
+http://localhost:3003/inventario -> Gestion de Inventario OK.
+http://localhost:3003/reportes -> Reportes Generales OK (ventas/ingresos visibles).
+CORS localhost:3003 fixed on features/UAT.
+Known follow-up: jOOQ SQL still qualifies schema as sistema_vehicular (not sistema_vehicular_uat); isolate before treating DBs as fully separate at runtime.
+```
+
+Result:
+
+```text
+UAT human smoke on features/UAT (Production worktree), local only.
+Backend 8086 + frontend http://localhost:3003.
+Login admin@rodieja.com OK -> Panel de Control.
+http://localhost:3003/vehiculos -> Gestion de Vehiculos OK.
+http://localhost:3003/inventario -> Gestion de Inventario OK.
+http://localhost:3003/reportes -> Reportes Generales OK (ventas/ingresos visibles).
+CORS localhost:3003 fixed on features/UAT.
+Known follow-up: jOOQ SQL still qualifies schema as sistema_vehicular (not sistema_vehicular_uat); isolate before treating DBs as fully separate at runtime.
+```
+
 ## History
 
+- 2026-12-10T23:58:28.038Z moved qa-uat → done (Epic 0 hop complete; closing for integrate)
+- 2026-12-10T22:35:33.361Z checklist item 4 marked
+- 2026-12-10T22:35:33.117Z checklist item 3 marked
 - 2026-12-10T19:46:59.490Z moved doing → qa-uat (Rama features/UAT lista con credenciales de Produccion. El smoke humano sigue en esta columna.)
 - 2026-12-10T19:46:59.240Z checklist item 2 marked
 - 2026-12-10T19:46:58.996Z checklist item 1 marked

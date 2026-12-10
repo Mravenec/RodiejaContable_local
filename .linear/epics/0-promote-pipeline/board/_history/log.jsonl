@@ -34,3 +34,18 @@
 {"at":"2026-12-10T19:56:27.833Z","type":"evidence","issueId":"ROD-0-2","title":"Base de Development"}
 {"at":"2026-12-10T19:56:28.452Z","type":"evidence","issueId":"ROD-0-3","title":"Base de Stage"}
 {"at":"2026-12-10T20:01:50.325Z","type":"evidence","issueId":"ROD-0-4","title":"Base UAT separada de Produccion"}
+{"at":"2026-12-10T22:16:07.459Z","type":"evidence","issueId":"ROD-0-2","title":"Development agent smoke after prod-repo move"}
+{"at":"2026-12-10T22:16:07.674Z","type":"checklist","issueId":"ROD-0-2","item":"4"}
+{"at":"2026-12-10T22:16:10.764Z","type":"checklist","issueId":"ROD-0-2","item":"5"}
+{"at":"2026-12-10T22:17:14.426Z","type":"evidence","issueId":"ROD-0-3","title":"Stage agent smoke after prod-repo move"}
+{"at":"2026-12-10T22:17:14.797Z","type":"checklist","issueId":"ROD-0-3","item":"4"}
+{"at":"2026-12-10T22:17:15.029Z","type":"checklist","issueId":"ROD-0-3","item":"5"}
+{"at":"2026-12-10T22:35:32.898Z","type":"evidence","issueId":"ROD-0-4","title":"UAT local human smoke passed"}
+{"at":"2026-12-10T22:35:33.120Z","type":"checklist","issueId":"ROD-0-4","item":"3"}
+{"at":"2026-12-10T22:35:33.367Z","type":"checklist","issueId":"ROD-0-4","item":"4"}
+{"at":"2026-12-10T23:58:27.228Z","type":"move","issueId":"ROD-0-1","from":"local-ready","to":"done","reason":"Epic 0 hop complete; closing for integrate"}
+{"at":"2026-12-10T23:58:27.466Z","type":"move","issueId":"ROD-0-2","from":"qa-development","to":"done","reason":"Epic 0 hop complete; closing for integrate"}
+{"at":"2026-12-10T23:58:27.791Z","type":"move","issueId":"ROD-0-3","from":"qa-stage","to":"done","reason":"Epic 0 hop complete; closing for integrate"}
+{"at":"2026-12-10T23:58:28.043Z","type":"move","issueId":"ROD-0-4","from":"qa-uat","to":"done","reason":"Epic 0 hop complete; closing for integrate"}
+{"at":"2026-12-10T23:58:47.350Z","type":"claim","issueId":"ROD-0-5","agent":"orchestrator-1"}
+{"at":"2026-12-10T23:58:47.589Z","type":"move","issueId":"ROD-0-5","from":"doing","to":"next-release","reason":"UAT passed; waiting release cut"}

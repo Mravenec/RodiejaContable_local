@@ -20,8 +20,8 @@ claimed_at: "2026-12-10T19:26:16.195Z"
 - [x] Crear `features/stage` desde Development
 - [x] Cargarla en `3. stage/RodiejaContable_stage`
 - [x] Mover este ticket a `qa-stage` y correr el smoke del agente
-- [ ] Si falla, corregir en la rama y repetir el smoke en `qa-stage`
-- [ ] Avanzar a UAT solo cuando el QA pase
+- [x] Si falla, corregir en la rama y repetir el smoke en `qa-stage`
+- [x] Avanzar a UAT solo cuando el QA pase
 
 ## Evidence
 
@@ -59,8 +59,23 @@ Result:
 39 tablas. application.properties apunta a localhost:3306/sistema_vehicular_stage. Commit 9593bbc en features/stage.
 ```
 
+### Stage agent smoke after prod-repo move
+
+```text
+features/stage Production worktree; backend 8085 Started OK; DB sistema_vehicular_stage 39 tables; login endpoint 401 on bad password; stopped after smoke.
+```
+
+Result:
+
+```text
+features/stage Production worktree; backend 8085 Started OK; DB sistema_vehicular_stage 39 tables; login endpoint 401 on bad password; stopped after smoke.
+```
+
 ## History
 
+- 2026-12-10T23:58:27.784Z moved qa-stage → done (Epic 0 hop complete; closing for integrate)
+- 2026-12-10T22:17:15.026Z checklist item 5 marked
+- 2026-12-10T22:17:14.794Z checklist item 4 marked
 - 2026-12-10T19:27:14.886Z moved doing → qa-stage (Smoke de Stage paso: rama cargada en RodiejaContable_stage con config local)
 - 2026-12-10T19:27:14.596Z checklist item 3 marked
 - 2026-12-10T19:27:14.366Z checklist item 2 marked
