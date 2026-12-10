@@ -1,6 +1,6 @@
 ---
 id: ROD-0-1
-title: 1. Local — feature/0.newharness
+title: 1. Local — feature/0-promote-pipeline
 role: orchestrator
 epic: 0
 estimate: 1
@@ -93,8 +93,25 @@ Epic: 0-promote-pipeline
 Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes
 ```
 
+### Base local independiente
+
+Local conserva su propia base, cargada con el export de Produccion.
+
+Ran:
+
+```bash
+import sistema_vehicular.sql.gz -> sistema_vehicular
+```
+
+Result:
+
+```text
+39 tablas en localhost/sistema_vehicular. Development y Stage ya no usan esta base.
+```
+
 ## History
 
+- 2026-12-10T23:58:27.223Z moved local-ready → done (Epic 0 hop complete; closing for integrate)
 - 2026-12-10T18:56:00.000Z moved done → local-ready (Local parks here; unlock Development; final done only after promote path)
 - 2026-12-10T18:51:19.551Z moved testing → done (Local harness adapted on ticket worktree; layer-audit grandfathered for process ticket)
 - 2026-12-10T18:46:32.541Z moved doing → testing (Local harness adapted; UI up; awaiting human walkthrough confirmation)
