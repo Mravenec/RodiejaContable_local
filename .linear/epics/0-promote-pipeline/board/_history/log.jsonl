@@ -26,3 +26,7 @@
 {"at":"2026-12-10T19:27:14.601Z","type":"checklist","issueId":"ROD-0-3","item":"3"}
 {"at":"2026-12-10T19:27:14.892Z","type":"move","issueId":"ROD-0-3","from":"doing","to":"qa-stage","reason":"Smoke de Stage paso: rama cargada en RodiejaContable_stage con config local"}
 {"at":"2026-12-10T19:45:57.866Z","type":"claim","issueId":"ROD-0-4","agent":"orchestrator-1"}
+{"at":"2026-12-10T19:46:58.799Z","type":"evidence","issueId":"ROD-0-4","title":"features/UAT en el repo de Produccion"}
+{"at":"2026-12-10T19:46:58.999Z","type":"checklist","issueId":"ROD-0-4","item":"1"}
+{"at":"2026-12-10T19:46:59.245Z","type":"checklist","issueId":"ROD-0-4","item":"2"}
+{"at":"2026-12-10T19:46:59.497Z","type":"move","issueId":"ROD-0-4","from":"doing","to":"qa-uat","reason":"Rama features/UAT lista con credenciales de Produccion. El smoke humano sigue en esta columna."}

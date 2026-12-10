@@ -17,8 +17,8 @@ claimed_at: "2026-12-10T19:45:57.860Z"
 
 ## Checklist
 
-- [ ] Crear `features/UAT` en el repo de Producción
-- [ ] Cargarla en `4. UAT/RodiejaContable_UAT`
+- [x] Crear `features/UAT` en el repo de Producción
+- [x] Cargarla en `4. UAT/RodiejaContable_UAT`
 - [ ] Mover este ticket a `qa-uat` y guiar el smoke, una instrucción por vez
 - [ ] Si falla, corregir desde Local y volver a recorrer Development, Stage y `qa-uat`
 
@@ -26,7 +26,26 @@ claimed_at: "2026-12-10T19:45:57.860Z"
 
 Layer artifacts for the living HTML (code, commands, results). Compact windows — not the whole file. After each checklist item: `evidence <id> --title …`.
 
+### features/UAT en el repo de Produccion
+
+El harness de Local entra en la rama. Las credenciales de Produccion no se tocan.
+
+Ran:
+
+```bash
+git branch features/UAT main
+```
+
+Result:
+
+```text
+features/UAT cargada en 4. UAT/RodiejaContable_UAT. Base de Produccion main 6a5b114. Puerto 8081, RDS, mode=direct. Los tres archivos protegidos siguen iguales a main.
+```
+
 ## History
 
+- 2026-12-10T19:46:59.490Z moved doing → qa-uat (Rama features/UAT lista con credenciales de Produccion. El smoke humano sigue en esta columna.)
+- 2026-12-10T19:46:59.240Z checklist item 2 marked
+- 2026-12-10T19:46:58.996Z checklist item 1 marked
 - 2026-12-10T19:45:57.863Z claimed by orchestrator-1 → doing
 - 2026-12-10T18:31:47.928Z created → backlog

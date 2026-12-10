@@ -5,7 +5,7 @@
 | Id | 0 |
 | Slug | promote-pipeline |
 | Status | in_progress |
-| Progress | **36%** (0/5 in summarize · column + checklist) |
+| Progress | **48%** (0/5 in summarize · column + checklist) |
 | Color | #b45309 |
 
 ## Board
@@ -27,7 +27,7 @@ This folder is the **operational** board (claims, checklist, %). There is no `.a
 
 ### 1. doing
 
-- `ROD-0-4` 4. UAT — features/UAT _(role:orchestrator)_
+_empty_
 
 ### 2. testing
 
@@ -51,7 +51,7 @@ _empty_
 
 ### 7. qa-uat
 
-_empty_
+- `ROD-0-4` 4. UAT — features/UAT _(role:orchestrator)_
 
 ### 8. production
 
