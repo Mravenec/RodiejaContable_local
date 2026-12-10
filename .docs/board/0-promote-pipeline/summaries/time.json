@@ -29,9 +29,9 @@
       "paused": false,
       "open": {
         "start": "2026-12-10T19:14:37.955Z",
-        "last": "2026-12-10T19:14:37.955Z",
+        "last": "2026-12-10T19:17:03.956Z",
         "agent": "orchestrator-1",
-        "event": "claim"
+        "event": "move"
       },
       "segments": []
     }

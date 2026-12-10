@@ -14,3 +14,8 @@
 {"at":"2026-12-10T18:46:32.551Z","type":"move","issueId":"ROD-0-1","from":"doing","to":"testing","reason":"Local harness adapted; UI up; awaiting human walkthrough confirmation"}
 {"at":"2026-12-10T18:51:19.560Z","type":"move","issueId":"ROD-0-1","from":"testing","to":"done","reason":"Local harness adapted on ticket worktree; layer-audit grandfathered for process ticket"}
 {"at":"2026-12-10T19:14:37.954Z","type":"claim","issueId":"ROD-0-2","agent":"orchestrator-1"}
+{"at":"2026-12-10T19:17:02.759Z","type":"evidence","issueId":"ROD-0-2","title":"features/development publicada"}
+{"at":"2026-12-10T19:17:03.100Z","type":"checklist","issueId":"ROD-0-2","item":"1"}
+{"at":"2026-12-10T19:17:03.375Z","type":"checklist","issueId":"ROD-0-2","item":"2"}
+{"at":"2026-12-10T19:17:03.666Z","type":"checklist","issueId":"ROD-0-2","item":"3"}
+{"at":"2026-12-10T19:17:03.953Z","type":"move","issueId":"ROD-0-2","from":"doing","to":"qa-development","reason":"Smoke de Development paso: rama en origin y checkout en 2. development"}

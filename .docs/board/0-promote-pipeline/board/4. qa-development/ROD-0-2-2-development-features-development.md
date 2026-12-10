@@ -17,9 +17,9 @@ claimed_at: "2026-12-10T19:14:37.946Z"
 
 ## Checklist
 
-- [ ] Crear `features/development` desde Local
-- [ ] Cargarla en `2. development`
-- [ ] Mover este ticket a `qa-development` y correr el smoke del agente
+- [x] Crear `features/development` desde Local
+- [x] Cargarla en `2. development`
+- [x] Mover este ticket a `qa-development` y correr el smoke del agente
 - [ ] Si falla, corregir en la rama y repetir el smoke en `qa-development`
 - [ ] Avanzar a Stage solo cuando el QA pase
 
@@ -27,7 +27,27 @@ claimed_at: "2026-12-10T19:14:37.946Z"
 
 Layer artifacts for the living HTML (code, commands, results). Compact windows — not the whole file. After each checklist item: `evidence <id> --title …`.
 
+### features/development publicada
+
+Checkout permanente del repo Local. El worktree de ticket sigue en .worktrees.
+
+Ran:
+
+```bash
+git push -u origin features/development
+```
+
+Result:
+
+```text
+origin/features/development = 5cf6f87. Carpeta 2. development en esa rama. server.port=8080. datasource localhost:3306/sistema_vehicular. Mismo SHA que ticket/0-promote-pipeline/ROD-0-2.
+```
+
 ## History
 
+- 2026-12-10T19:17:03.947Z moved doing → qa-development (Smoke de Development paso: rama en origin y checkout en 2. development)
+- 2026-12-10T19:17:03.660Z checklist item 3 marked
+- 2026-12-10T19:17:03.371Z checklist item 2 marked
+- 2026-12-10T19:17:03.087Z checklist item 1 marked
 - 2026-12-10T19:14:37.950Z claimed by orchestrator-1 → doing
 - 2026-12-10T18:31:47.489Z created → backlog
