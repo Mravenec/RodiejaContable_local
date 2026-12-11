@@ -16,8 +16,9 @@ alwaysApply: true
 ## How
 
 1. Prefer **admin UI**, not EC2 `mariadb-dump` (avoids OOM on `t3.small`).
-2. Path: **Configuración → Ajustes → Base de datos → Exportar**  
-   Start URL: `https://contabilidad.tuprimernegocio.org/configuracion/ajustes`
+2. Pace **one message each**: first **Open this URL:** with fence **only**  
+   `https://contabilidad.tuprimernegocio.org/configuracion/ajustes`  
+   then **Click:** `Base de datos`, then **Click:** `Exportar`. Never combine URL + arrows in one fence.
 3. **Exactly one** action per message; **Qué hace / Qué no hace / Riesgo**; wait for the human (`human-smoke-instructions`).
 4. Expect dated download: `C:\Users\kcamp\Downloads\sistema_vehicular_yyyyMMdd_HHmmss.sql.gz` — size > 0.
 5. Never import that file into RDS without an explicit recovery plan + human OK. Docker import only via `import_envs_from_dump.py`.

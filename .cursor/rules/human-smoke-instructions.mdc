@@ -12,13 +12,14 @@ For `smoke-local`, `qa-uat`, **ship-vs-batch (after UAT)**, Production (EC2/DDL/
 2. **At most one short paragraph** of prose (no multi-step lists for the human).
 3. Start with **Open this URL:**, **Click:**, or **Run this command:** (or a single yes/no).
 4. One fenced block with the single URL / click target / command. Paths match the human’s cwd (no doubled `1. Local/…`); Windows: full CPython path for imports, not MySQL Shell `python`.
-5. Wait for the human before the next instruction.
-6. **UI when the product can; console when it must** (Production DB export → `production-db-export-gui`).
-7. For Production / EC2 / RDS / `git reset --hard` / rebuild / restart: same paragraph must cover **Qué hace / Qué no hace / Riesgo o downtime**, invite questions if unclear, then the labeled fence. Explain restart+curl (`active` / `local:NNN` / `local:000`) per `ec2-production-commands.md`.
-8. Remind: **git sync = whole repo on EC2 disk**; **mvn = JAR only**; **public FE = Netlify**.
-9. **`smoke-local` is once per feature** (after integrate on `_epic`) — not per product ticket. **No Dev/Stage/UAT until the human approves that smoke**. Never invent `human-authorized` for it.
-10. **After `qa-uat` OK:** count ready `feature/{}`, then **ASK** ship-alone vs **`next-release`**. Empty column 9 ≠ auto-ship. **No** Prod `main` push / EC2 until they answer (`next-release.mdc`).
-11. **After cutting `release/{MM.DD}`:** human **UAT smoke of the combined release** before Prod `main` / EC2. Local `main` only **after** Prod smoke OK — never at cut/land Prod.
-12. After epic **100% summarize**, Local `main` publish uses **`local-main-handoff`** (propose only; never run).
+5. **`Open this URL:` fence = bare URL only** (e.g. `https://contabilidad.tuprimernegocio.org/configuracion/ajustes`). Never put `→ Base de datos → Exportar` (or any click trail) inside the URL fence — those are later **`Click:`** messages.
+6. Wait for the human before the next instruction.
+7. **UI when the product can; console when it must** (Production DB export → `production-db-export-gui`).
+8. For Production / EC2 / RDS / `git reset --hard` / rebuild / restart: same paragraph must cover **Qué hace / Qué no hace / Riesgo o downtime**, invite questions if unclear, then the labeled fence. Explain restart+curl (`active` / `local:NNN` / `local:000`) per `ec2-production-commands.md`.
+9. Remind: **git sync = whole repo on EC2 disk**; **mvn = JAR only**; **public FE = Netlify**.
+10. **`smoke-local` is once per feature** (after integrate on `_epic`) — not per product ticket. **No Dev/Stage/UAT until the human approves that smoke**. Never invent `human-authorized` for it.
+11. **After `qa-uat` OK:** count ready `feature/{}`, then **ASK** ship-alone vs **`next-release`**. Empty column 9 ≠ auto-ship. **No** Prod `main` push / EC2 until they answer (`next-release.mdc`).
+12. **After cutting `release/{MM.DD}`:** human **UAT smoke of the combined release** before Prod `main` / EC2. Local `main` only **after** Prod smoke OK — never at cut/land Prod.
+13. After epic **100% summarize**, Local `main` publish uses **`local-main-handoff`** (propose only; never run).
 
 Canonical: `RodiejaContable_Deployment/.agents/specs/human-smoke-instructions.md` + `ec2-production-commands.md`.
