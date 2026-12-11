@@ -47,14 +47,32 @@ export function formatGmtOffset(d, timeZone) {
 }
 
 /**
- * Dual labels for Última importación (approved Option A):
- * UTC (file stamp / server) + viewer zone (IANA + GMT).
+ * PREFIX_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz → Date as UTC
+ * (export stamp on EC2/JVM is UTC).
  */
-export function formatImportedAtDual(iso) {
-  if (!iso) return null;
+export function parseDumpStampUtc(filename) {
+  if (!filename) return null;
+  const m = String(filename).match(/_(\d{8})_(\d{6})(?:\.sql)?(?:\.gz)?$/i);
+  if (!m) return null;
+  const ymd = m[1];
+  const hms = m[2];
+  const iso = `${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}T${hms.slice(0, 2)}:${hms.slice(2, 4)}:${hms.slice(4, 6)}.000Z`;
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) {
-    return { utcLine: String(iso), localLine: null };
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+/**
+ * Dual labels for Última importación (approved Option A):
+ * Prefer dump filename UTC stamp; else importedAt ISO.
+ */
+export function formatImportedAtDual(iso, filename) {
+  const fromFile = parseDumpStampUtc(filename);
+  const fromIso = iso ? new Date(iso) : null;
+  const d =
+    fromFile ||
+    (fromIso && !Number.isNaN(fromIso.getTime()) ? fromIso : null);
+  if (!d) {
+    return iso ? { utcLine: String(iso), localLine: null } : null;
   }
   const utcWall = formatWallInZone(d, 'UTC');
   const viewerTz =
@@ -70,8 +88,8 @@ export function formatImportedAtDual(iso) {
 }
 
 /** @deprecated use formatImportedAtDual — kept for any old imports/tests */
-export function formatImportedAtLocal(iso) {
-  const dual = formatImportedAtDual(iso);
+export function formatImportedAtLocal(iso, filename) {
+  const dual = formatImportedAtDual(iso, filename);
   return dual?.localLine || dual?.utcLine || null;
 }
 
@@ -130,7 +148,7 @@ const DatabaseImportExportTab = () => {
     : 'sin sincronizar';
 
   const last = status?.lastRefresh;
-  const whenDual = formatImportedAtDual(last?.importedAt);
+  const whenDual = formatImportedAtDual(last?.importedAt, last?.sourceFilename);
   const via = last?.importedVia ? `vía ${last.importedVia}` : null;
   const lastImportDescription = !last ? (
     'sin registro aún'
