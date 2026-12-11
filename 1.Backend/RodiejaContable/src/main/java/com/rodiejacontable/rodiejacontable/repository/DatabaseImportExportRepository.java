@@ -15,6 +15,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -70,12 +71,24 @@ public class DatabaseImportExportRepository implements IDatabaseImportExportRepo
         Path exports = baseDir.resolve("exports");
         try {
             if (Files.isDirectory(exports)) {
+                String prefixToken = exportPrefix + "_sistema_vehicular_";
                 try (var stream = Files.list(exports)) {
+                    // Prefer PREFIX_sistema_vehicular_*.sql.gz by newest mtime.
+                    // Path.compareTo is lexicographic and prefers unprefixed
+                    // sistema_vehicular_* over PROD_/LOCAL_/… dumps.
                     stream.filter(p -> {
                                 String name = p.getFileName().toString();
-                                return name.startsWith("sistema_vehicular_") && name.endsWith(".sql.gz");
+                                return name.endsWith(".sql.gz")
+                                        && name.startsWith(prefixToken)
+                                        && !name.contains("_full_");
                             })
-                            .max(Path::compareTo)
+                            .max(Comparator.comparingLong(p -> {
+                                try {
+                                    return Files.getLastModifiedTime(p).toMillis();
+                                } catch (IOException e) {
+                                    return 0L;
+                                }
+                            }))
                             .ifPresent(p -> result.put("full", p.toString()));
                 }
             }

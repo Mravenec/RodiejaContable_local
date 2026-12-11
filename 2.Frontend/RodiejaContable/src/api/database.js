@@ -60,8 +60,14 @@ const databaseService = {
     }
     const blob = await response.blob();
     const disposition = response.headers.get('Content-Disposition') || '';
+    const prefix = String(exportPrefix || 'LOCAL').trim().toUpperCase() || 'LOCAL';
+    const fromHeader = parseContentDispositionFilename(disposition);
+    // Trust header only when it already carries this env prefix; otherwise stamp.
+    // Old unprefixed dumps (sistema_vehicular_…) must not win over PROD_/LOCAL_/…
     const filename =
-      parseContentDispositionFilename(disposition) || stampedDumpFilename();
+      fromHeader && fromHeader.toUpperCase().startsWith(`${prefix}_`)
+        ? fromHeader
+        : stampedDumpFilename(prefix);
     return { blob, filename };
   },
 
