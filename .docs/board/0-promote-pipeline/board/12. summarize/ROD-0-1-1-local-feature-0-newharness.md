@@ -9,6 +9,7 @@ blocks:
   - ROD-0-2
 agent: orchestrator-1
 claimed_at: "2026-12-10T18:44:46.292Z"
+summary_html: summaries/0-promote-pipeline-beginner.html
 ---
 ## Objetivo
 
@@ -111,6 +112,8 @@ Result:
 
 ## History
 
+- 2026-12-11T00:46:00.739Z epic summary HTML → summaries/0-promote-pipeline-beginner.html
+- 2026-12-11T00:46:00.704Z moved done → summarize (Epic 0 pipeline complete; close all tickets in summarize for 100%)
 - 2026-12-10T23:58:27.223Z moved local-ready → done (Epic 0 hop complete; closing for integrate)
 - 2026-12-10T18:56:00.000Z moved done → local-ready (Local parks here; unlock Development; final done only after promote path)
 - 2026-12-10T18:51:19.551Z moved testing → done (Local harness adapted on ticket worktree; layer-audit grandfathered for process ticket)

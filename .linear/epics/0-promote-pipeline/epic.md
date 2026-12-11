@@ -5,14 +5,14 @@
 | Id | 0 |
 | Slug | promote-pipeline |
 | Status | in_progress |
-| Progress | **87%** (0/5 in summarize · column + checklist) |
+| Progress | **100%** (5/5 in summarize · column + checklist) |
 | Color | #b45309 |
 
 ## Board
 
 Issues under `board/` **are the tickets**. Agents move `.md` files:
 
-`0. backlog` → `1. doing` → `2. testing` → `3. smoke-local` (human, per ticket) → `4. local-ready` → `5. qa-development` → `6. qa-stage` → `7. qa-uat` → `8. next-release` → `9. production` → `10. done` → `11. summarize`
+`0. backlog` → `1. doing` → `2. testing` → `3. smoke-local` (human, per ticket) → `4. local-ready` → `5. qa-development` → `6. qa-stage` → `7. qa-uat` → `8. done` (tickets) → `9. next-release` (`feature/{}`) → `10. production` → `11. completed` → `12. summarize`
 
 ## Narrative (host project)
 
@@ -53,23 +53,27 @@ _empty_
 
 _empty_
 
-### 8. next-release
+### 8. done
 
 _empty_
 
-### 9. production
+### 9. next-release
 
 _empty_
 
-### 10. done
+### 10. production
+
+_empty_
+
+### 11. completed
+
+_empty_
+
+### 12. summarize
 
 - `ROD-0-1` 1. Local — feature/0-promote-pipeline _(role:orchestrator)_
 - `ROD-0-2` 2. Development — features/development _(role:orchestrator)_
 - `ROD-0-3` 3. Stage — features/stage _(role:orchestrator)_
 - `ROD-0-4` 4. UAT — features/UAT _(role:orchestrator)_
-- `ROD-0-5` 5. Produccion — main _(role:orchestrator)_
-
-### 11. summarize
-
-_empty_
+- `ROD-0-5` feature/0-promote-pipeline _(role:orchestrator)_
 

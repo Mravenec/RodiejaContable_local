@@ -27,15 +27,21 @@ board:
     - id: qa-uat
       folder: "7. qa-uat"
       order: 7
-    - id: production
-      folder: "8. production"
-      order: 8
     - id: done
-      folder: "9. done"
+      folder: "8. done"
+      order: 8
+    - id: next-release
+      folder: "9. next-release"
       order: 9
-    - id: summarize
-      folder: "10. summarize"
+    - id: production
+      folder: "10. production"
       order: 10
+    - id: completed
+      folder: "11. completed"
+      order: 11
+    - id: summarize
+      folder: "12. summarize"
+      order: 12
 roles:
   - database
   - backend

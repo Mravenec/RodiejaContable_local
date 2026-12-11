@@ -2,16 +2,15 @@
  * Harness: Rodieja promote pipeline
  *
  * Columns:
- *   backlog → doing → testing (AI test)
- *     → smoke-local (human smoke on Local, one instruction at a time)
- *     → local-ready (human accepted Local — unlocks Development; NOT final done)
- *     → qa-development (agent smoke on features/development)
- *     → qa-stage (agent smoke on features/stage)
- *     → qa-uat (human smoke on features/UAT)
- *     → production (main only after UAT passes)
- *     → done → summarize
+ *   backlog → doing → testing (AI)
+ *     → smoke-local (human, per ticket)
+ *     → local-ready → qa-development → qa-stage → qa-uat
+ *     → done (env tickets park, per epic)
+ *     → next-release (feature/{n}-{slug} cards only)
+ *     → production → completed → summarize
  *
- * If UAT fails: fix in Local first, then Development → Stage → UAT again.
+ * Steady state: smoke ticket/* only on Local; Dev/Stage/UAT smoke feature/{n}-{slug}.
+ * Epic 0 was the one-time pipeline-build exception.
  */
 
 import {
@@ -27,8 +26,10 @@ const PRE_DONE = new Set([
   "local-ready",
   "testing",
   ...QA_COLUMNS,
-  "production",
   "done",
+  "next-release",
+  "production",
+  "completed",
 ]);
 
 export async function canMoveToTesting(ctx) {
@@ -40,11 +41,11 @@ export async function canMoveToDone(ctx) {
 
   const role = ctx.meta?.role;
   if (role === "orchestrator") {
-    if (!PRE_DONE.has(ctx.column)) {
+    if (!PRE_DONE.has(ctx.column) && ctx.column !== "done") {
       return {
         ok: false,
         reason:
-          `rodieja-pipeline: orchestrator reaches final done after local-ready / qa-* / production (now in ${ctx.column}). Use --force to skip.`,
+          `rodieja-pipeline: orchestrator parks env tickets in done after qa-uat (now in ${ctx.column}). Use --force to skip.`,
       };
     }
     const { checklistSummary } = await import("../scripts/lib/checklist.mjs");
@@ -69,16 +70,15 @@ export function testingHints(role) {
   if (role === "orchestrator") {
     return [
       "doing = implement on the ticket branch",
-      "testing = AI test on that branch",
-      "smoke-local = human smoke on Local, one paragraph per instruction, before local-ready",
-      "Epic 0 only: human waived smoke-local for this deployment build. Repair tickets after it: guide smoke-local; one ticket does not approve another",
-      "local-ready = human accepted Local (unlocks the next environment) — not final done",
-      "qa-development = agent smoke on features/development in 2. development",
-      "qa-stage = agent smoke on features/stage in 3. stage",
-      "qa-uat = human smoke on features/UAT, one paragraph per instruction. First the human creates RDS database sistema_vehicular_uat. Agents do not SSH. Do not use production sistema_vehicular",
-      "production = main of 5. Produccion only after UAT passes",
-      "done / summarize = only after the promote path for that ticket is complete",
-      "If UAT fails: fix in Local, then Development → Stage → UAT again",
+      "testing = AI test on that ticket",
+      "smoke-local = human smoke PER TICKET on Local; one approval does not approve another",
+      "qa-* = smoke unified feature/{n}-{slug} on features/{development,stage,UAT} — not ticket/*",
+      "done = env tickets park here after UAT (per epic)",
+      "next-release = feature/{n}-{slug} cards only; ask human to cut release/{MM.DD}",
+      "production = human Production smoke; land release/{MM.DD} → main; refresh local DBs",
+      "completed = features confirmed in Production",
+      "summarize = epic wrap-up",
+      "Epic 0 was pipeline-build exception; steady state follows promote-unified-feature spec",
     ];
   }
   return stackHints(role);
@@ -91,32 +91,28 @@ export function summaryProfile() {
     id: "rodieja-pipeline",
     label: "Rodieja · Local → Production",
     tagline:
-      "AI tests in testing. Human smoke sits in smoke-local. After it passes, local-ready, then qa-development → qa-stage → qa-uat → production → done → summarize.",
+      "Tickets → done after UAT. feature/{n}-{slug} waits in next-release → production → completed → summarize.",
     concepts: [
       ...(base.concepts || []),
       {
         term: "smoke-local",
-        def: "Human smoke on Local before local-ready. One paragraph per instruction. Several tickets wait here until each one is approved. Epic 0 (this deployment build) waived that guide once. Repair tickets do not.",
+        def: "Human smoke on Local PER TICKET. Approving one ticket does not approve another.",
       },
       {
-        term: "local-ready",
-        def: "Human accepted the Local smoke. Unlocks the next environment. Not the final done.",
+        term: "done",
+        def: "Env/product tickets park here after UAT (per epic). Integrate runs when tickets are done; then the feature card enters next-release.",
       },
       {
-        term: "qa-development",
-        def: "Agent smoke on features/development. Fix on that branch if it fails.",
-      },
-      {
-        term: "qa-stage",
-        def: "Agent smoke on features/stage. Fix on that branch if it fails.",
-      },
-      {
-        term: "qa-uat",
-        def: "Human smoke on features/UAT. One paragraph per instruction. The human first creates RDS database sistema_vehicular_uat on the production host, separate from sistema_vehicular. Agents do not SSH. Failures return to Local first.",
+        term: "next-release",
+        def: "Queue of feature/{n}-{slug} cards only — not env tickets. Ask human to cut release/{MM.DD}.",
       },
       {
         term: "production",
-        def: "Land on production main only after UAT passes. Keep environment credentials.",
+        def: "Human Production smoke and land of release/{MM.DD} onto main. Refresh local Docker DBs from Production dump.",
+      },
+      {
+        term: "completed",
+        def: "Features confirmed landed in Production. Then summarize.",
       },
     ],
   };

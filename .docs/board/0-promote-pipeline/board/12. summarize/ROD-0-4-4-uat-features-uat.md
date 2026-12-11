@@ -10,6 +10,7 @@ blocks:
   - ROD-0-5
 agent: orchestrator-1
 claimed_at: "2026-12-10T19:45:57.860Z"
+summary_html: summaries/0-promote-pipeline-beginner.html
 ---
 ## Objetivo
 
@@ -86,6 +87,8 @@ Known follow-up: jOOQ SQL still qualifies schema as sistema_vehicular (not siste
 
 ## History
 
+- 2026-12-11T00:46:01.308Z epic summary HTML → summaries/0-promote-pipeline-beginner.html
+- 2026-12-11T00:46:01.270Z moved done → summarize (Epic 0 pipeline complete; close all tickets in summarize for 100%)
 - 2026-12-10T23:58:28.038Z moved qa-uat → done (Epic 0 hop complete; closing for integrate)
 - 2026-12-10T22:35:33.361Z checklist item 4 marked
 - 2026-12-10T22:35:33.117Z checklist item 3 marked

@@ -10,6 +10,7 @@ blocks:
   - ROD-0-3
 agent: orchestrator-1
 claimed_at: "2026-12-10T19:14:37.946Z"
+summary_html: summaries/0-promote-pipeline-beginner.html
 ---
 ## Objetivo
 
@@ -73,6 +74,8 @@ features/development Production worktree; backend 8084 Started OK; DB sistema_ve
 
 ## History
 
+- 2026-12-11T00:46:00.941Z epic summary HTML → summaries/0-promote-pipeline-beginner.html
+- 2026-12-11T00:46:00.900Z moved done → summarize (Epic 0 pipeline complete; close all tickets in summarize for 100%)
 - 2026-12-10T23:58:27.459Z moved qa-development → done (Epic 0 hop complete; closing for integrate)
 - 2026-12-10T22:16:10.761Z checklist item 5 marked
 - 2026-12-10T22:16:07.671Z checklist item 4 marked

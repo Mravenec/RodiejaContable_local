@@ -1,0 +1,24 @@
+---
+description: Human smoke steps must say Open this URL / Run this command before fences
+globs:
+alwaysApply: true
+---
+
+# Human smoke instructions
+
+For `smoke-local`, `qa-uat`, and Production:
+
+1. **One** short paragraph per message.
+2. Start with an explicit action: **Open this URL:**, **Click:**, or **Run this command:**
+3. Put the URL, click target, or command in a fenced block immediately after.
+4. Never send a bare URL/command with no lead-in sentence.
+5. **UI when the product can; console when it must.** Prefer admin UI over EC2 shell when both work (especially Production DB export — see `production-db-export-gui`).
+6. After epic **100% summarize**, Local `main` publish uses **`local-main-handoff`** (propose `git add . && git commit -m "…" && git push origin main` — never run it).
+
+Example:
+
+Open this URL and confirm you see the `release/12.10` branch:
+
+```text
+https://github.com/Mravenec/RodiejaContable/tree/release/12.10
+```

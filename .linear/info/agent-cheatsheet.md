@@ -1,5 +1,8 @@
 # Agent cheatsheet
 
+**Steady state:** human **`smoke-local` per ticket** → env QA of **`feature/{n}-{slug}`** → tickets to **`done`** → feature card in **`next-release`** → `production` → **`completed`** → `summarize`. Epic 0 was the pipeline-build exception.  
+**Never delete** `features/development|stage|UAT`. Ask human for `release/{MM.DD}`; refresh local DBs after land; then delete ephemeral `feature/…`.
+
 ```bash
 node scripts/board.mjs epic create <n> <slug> --title "…"
 node scripts/board.mjs issue create <epic> --title "…" --role database

@@ -50,3 +50,14 @@
 {"at":"2026-12-10T23:58:47.350Z","type":"claim","issueId":"ROD-0-5","agent":"orchestrator-1"}
 {"at":"2026-12-10T23:58:47.589Z","type":"move","issueId":"ROD-0-5","from":"doing","to":"next-release","reason":"UAT passed; waiting release cut"}
 {"at":"2026-12-10T23:59:03.565Z","type":"move","issueId":"ROD-0-5","from":"next-release","to":"done","reason":"Temporarily park for worktree-integrate; reopen next-release after feature branch exists"}
+{"at":"2026-12-10T23:59:33.825Z","type":"move","issueId":"ROD-0-5","from":"done","to":"next-release","reason":"feature/0-promote-pipeline integrated; waiting human release cut"}
+{"at":"2026-12-11T00:17:17.085Z","type":"move","issueId":"ROD-0-5","from":"next-release","to":"production","reason":"release/12.10 cut; waiting Production smoke"}
+{"at":"2026-12-11T00:36:06.094Z","type":"move","issueId":"ROD-0-5","from":"production","to":"completed","reason":"Production smoke OK: login + dashboard on contabilidad.tuprimernegocio.org after b75299d land"}
+{"at":"2026-12-11T00:42:36.603Z","type":"move","issueId":"ROD-0-5","from":"completed","to":"summarize","reason":"release/12.10 landed b75299d; prod smoke OK; four Docker DBs 39 tables; feature/0-promote-pipeline deleted","summary_html":"summaries/0-promote-pipeline-beginner.html"}
+{"at":"2026-12-11T00:45:59.888Z","type":"checklist","issueId":"ROD-0-5","item":"3"}
+{"at":"2026-12-11T00:46:00.110Z","type":"checklist","issueId":"ROD-0-5","item":"4"}
+{"at":"2026-12-11T00:46:00.465Z","type":"checklist","issueId":"ROD-0-5","item":"5"}
+{"at":"2026-12-11T00:46:00.741Z","type":"move","issueId":"ROD-0-1","from":"done","to":"summarize","reason":"Epic 0 pipeline complete; close all tickets in summarize for 100%","summary_html":"summaries/0-promote-pipeline-beginner.html"}
+{"at":"2026-12-11T00:46:00.945Z","type":"move","issueId":"ROD-0-2","from":"done","to":"summarize","reason":"Epic 0 pipeline complete; close all tickets in summarize for 100%","summary_html":"summaries/0-promote-pipeline-beginner.html"}
+{"at":"2026-12-11T00:46:01.131Z","type":"move","issueId":"ROD-0-3","from":"done","to":"summarize","reason":"Epic 0 pipeline complete; close all tickets in summarize for 100%","summary_html":"summaries/0-promote-pipeline-beginner.html"}
+{"at":"2026-12-11T00:46:01.313Z","type":"move","issueId":"ROD-0-4","from":"done","to":"summarize","reason":"Epic 0 pipeline complete; close all tickets in summarize for 100%","summary_html":"summaries/0-promote-pipeline-beginner.html"}

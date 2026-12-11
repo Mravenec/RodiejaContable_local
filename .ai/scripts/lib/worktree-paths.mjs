@@ -120,8 +120,10 @@ export const PARKED_COLUMNS = new Set([
   "qa-development",
   "qa-stage",
   "qa-uat",
-  "production",
   "done",
+  "next-release",
+  "production",
+  "completed",
   "summarize",
 ]);
 

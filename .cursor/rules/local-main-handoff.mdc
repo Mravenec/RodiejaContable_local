@@ -1,0 +1,22 @@
+---
+description: After epic 100% summarize, propose KEBOCA Local main git one-liner — never run add/commit/push
+globs:
+alwaysApply: true
+---
+
+# Local `main` handoff (epic complete)
+
+When the epic is **100%** in `summarize` and Local `main` still has uncommitted board/harness/docs:
+
+1. Show full **`git status`** (read-only).
+2. Propose **one** copy-paste line for the human — do **not** run it:
+
+```bash
+git add . && git commit -m "#ROD-n: <short why>" && git push origin main
+```
+
+3. Then manager smoke fence + GitHub Description fence (Summary, File|Why for every path, Test plan).
+4. Never stage `_linear/` (gitignore it).
+5. Mid-epic `feature/{n}` publish still follows `.ai/rules/git-user-handoff.md` / `worktree-push`. This rule is for **Local main after summarize only**.
+
+Canonical: deployment `.agents/specs/local-main-handoff.md` + skill `local_main_handoff`.

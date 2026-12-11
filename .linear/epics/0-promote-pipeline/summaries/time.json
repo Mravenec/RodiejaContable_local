@@ -35,6 +35,13 @@
           "ms": 0,
           "close": "done",
           "agent": "orchestrator-1"
+        },
+        {
+          "start": "2026-12-11T00:46:00.709Z",
+          "end": "2026-12-11T00:46:00.709Z",
+          "ms": 0,
+          "close": "summarize",
+          "agent": "orchestrator-1"
         }
       ]
     },
@@ -69,6 +76,13 @@
           "end": "2026-12-10T23:58:27.470Z",
           "ms": 0,
           "close": "done",
+          "agent": "orchestrator-1"
+        },
+        {
+          "start": "2026-12-11T00:46:00.905Z",
+          "end": "2026-12-11T00:46:00.905Z",
+          "ms": 0,
+          "close": "summarize",
           "agent": "orchestrator-1"
         }
       ]
@@ -105,6 +119,13 @@
           "ms": 0,
           "close": "done",
           "agent": "orchestrator-1"
+        },
+        {
+          "start": "2026-12-11T00:46:01.097Z",
+          "end": "2026-12-11T00:46:01.097Z",
+          "ms": 0,
+          "close": "summarize",
+          "agent": "orchestrator-1"
         }
       ]
     },
@@ -140,19 +161,59 @@
           "ms": 0,
           "close": "done",
           "agent": "orchestrator-1"
+        },
+        {
+          "start": "2026-12-11T00:46:01.277Z",
+          "end": "2026-12-11T00:46:01.277Z",
+          "ms": 0,
+          "close": "summarize",
+          "agent": "orchestrator-1"
         }
       ]
     },
     "ROD-0-5": {
       "active_ms": 16218,
       "paused": false,
-      "open": null,
+      "open": {
+        "start": "2026-12-11T00:45:59.890Z",
+        "last": "2026-12-11T00:46:00.468Z",
+        "agent": "orchestrator-1",
+        "event": "checklist"
+      },
       "segments": [
         {
           "start": "2026-12-10T23:58:47.351Z",
           "end": "2026-12-10T23:59:03.569Z",
           "ms": 16218,
           "close": "done",
+          "agent": "orchestrator-1"
+        },
+        {
+          "start": "2026-12-10T23:59:33.828Z",
+          "end": "2026-12-10T23:59:33.828Z",
+          "ms": 0,
+          "close": "idle",
+          "agent": "orchestrator-1"
+        },
+        {
+          "start": "2026-12-11T00:17:17.087Z",
+          "end": "2026-12-11T00:17:17.087Z",
+          "ms": 0,
+          "close": "idle",
+          "agent": "orchestrator-1"
+        },
+        {
+          "start": "2026-12-11T00:36:06.096Z",
+          "end": "2026-12-11T00:36:06.096Z",
+          "ms": 0,
+          "close": "idle",
+          "agent": "orchestrator-1"
+        },
+        {
+          "start": "2026-12-11T00:42:36.572Z",
+          "end": "2026-12-11T00:42:36.572Z",
+          "ms": 0,
+          "close": "summarize",
           "agent": "orchestrator-1"
         }
       ]

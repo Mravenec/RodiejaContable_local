@@ -1,56 +1,59 @@
 ---
 name: promote-pipeline
 description: >-
-  Promote Rodieja work Local → Development → Stage → UAT → Production using
-  private.board columns and git worktrees. Use when moving a feature across
-  environment folders under RodiejaContable_Deployment.
+  Promote Rodieja work Local → envs → done (tickets) → next-release (feature/{})
+  → production → completed → summarize. Environment QA smokes unified
+  feature/{n}-{slug} only. Use across RodiejaContable_Deployment.
 ---
 
 # Promote pipeline (Local → Production)
 
-Works with `.linear` private.board on **1. Local/RodiejaContable_local**.  
-Deployment folders: `1. Local` · `2. development` · `3. stage` · `4. UAT` · `5. Produccion`.
+Works with `.linear` private.board on **1. Local/RodiejaContable_local**.
 
-## Identical to harness worktrees
+## Board order (tail)
+
+`qa-uat` → **`done`** (tickets, per epic) → **`next-release`** (`feature/{n}-{slug}` only) → **`production`** → **`completed`** → **`summarize`**
+
+## Steady state
 
 ```text
-claim → worktree-add → implement in .worktrees/{n}-{slug}/{ID}
-→ testing (AI) → smoke-local (human) → local-ready
-→ qa-development → qa-stage → qa-uat → production → done → summarize
-→ (all tickets done) worktree-integrate → handoff → worktree-push
+claim → worktree-add → implement ticket/* on Local
+→ testing (AI) → smoke-local (human, PER TICKET) → …
+→ merge feature/{n}-{slug} into features/development → qa-development
+→ features/stage → qa-stage → features/UAT → qa-uat
+→ move env tickets to done (per epic)
+→ worktree-integrate → feature/{n}-{slug} → worktree-push
+→ feature card waits in next-release (NOT env tickets)
+→ ask human → release/{MM.DD} → production smoke → main
+→ completed → summarize; refresh local DBs from Production dump
+→ delete feature/{n}-{slug} only after Production OK
 ```
 
-Never implement on the primary checkout. Never auto-promote the first time — walk the board with the human.
+**Do not** smoke `ticket/…` on Dev/Stage/UAT.  
+Spec: `RodiejaContable_Deployment/.agents/specs/promote-unified-feature.md`  
+After UAT tickets are in `done`: skill **`cut_next_release`** for the feature in `next-release`.
 
-## smoke-local
+## Epic 0 exception
 
-Guide the human one paragraph per instruction. Several tickets may wait in this column. Approving one does not approve another.
+Pipeline-build walked tickets per environment once. Do not repeat for product epics.
 
-**Once, epic 0 only:** the human waived this guided Local smoke while the deployment pipeline itself is being built. Repair tickets after epic 0 do not get that waiver.
+## smoke-local (human, per ticket)
 
-## Environment hops
+Mandatory on Local for each ticket. Approving one does not approve another. Each step: one short paragraph starting with **“Open this URL:”** or **“Run this command:”**, then a fenced block (same rule for `qa-uat` and Production).
 
-| Column | Branch / folder | QA |
-|--------|-----------------|----|
-| testing | Ticket worktree | AI test |
-| smoke-local | Local checkout | Human, one paragraph per instruction |
-| local-ready | Local accepted | Unlocks the next environment |
-| qa-development | `features/development` in `2. development/RodiejaContable_development` | Agent smoke; fix on that branch |
-| qa-stage | `features/stage` in `3. stage/RodiejaContable_stage` | Agent smoke; fix on that branch |
-| qa-uat | `features/UAT` in `4. UAT/RodiejaContable_UAT` (prod repo) | **Human** smoke — one paragraph per instruction. First: create RDS database `sistema_vehicular_uat` (same host, never production `sistema_vehicular`). Agents do not SSH |
-| production | `main` in `5. Produccion/RodiejaContable` | Only after UAT passes |
+## What is under test
 
-Development and Stage **never** park on `main`.  
-If UAT fails: fix in Local → Development → Stage → UAT again.  
-End state: app code equal on Local `main`, `features/{development,stage,UAT}`, production `main`. Keep each environment's credentials (protected files).
+| Column | Unit | Who |
+|--------|------|-----|
+| testing | `ticket/…` | AI |
+| smoke-local | that ticket | Human |
+| qa-development / qa-stage / qa-uat | **`feature/{n}-{slug}`** on `features/{…}` | Agent / human |
+| done | env tickets parked (per epic) | — |
+| next-release | **`feature/{n}-{slug}`** cards only | Ask human for `release/{MM.DD}` |
+| production | `release/{MM.DD}` → `main` | Human |
+| completed | features landed in Production | — |
+| summarize | epic wrap-up | — |
 
 ## Protected files (keep destination HEAD)
 
-- `1.Backend/RodiejaContable/src/main/resources/application.properties`
-- `1.Backend/.../security/SecurityConfig.java`
-- `2.Frontend/RodiejaContable/src/api/config.js`
-
-## Product skills that stay
-
-- `database-workflow` — BD → JOOQ → HTTP  
-- `database-import-export` — Local Docker vs prod `mode=direct`
+- `application.properties` · `SecurityConfig.java` · `config.js`

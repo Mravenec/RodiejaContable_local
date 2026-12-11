@@ -1,0 +1,18 @@
+---
+description: Prefer Production DB export via admin UI; one click per message; no EC2 dump by default
+globs:
+alwaysApply: true
+---
+
+# Production DB export — GUI first
+
+**UI when the product can; console when it must** (git, rebuild, systemctl, local Docker import).
+
+When refreshing local Docker DBs from Production (post-land or bootstrap):
+
+1. Prefer **admin UI**, not EC2 `mariadb-dump` (avoids OOM on `t3.small`).
+2. Path: **Configuración → Ajustes → Base de datos → Exportar**  
+   Start URL: `https://contabilidad.tuprimernegocio.org/configuracion/ajustes`
+3. **One** short paragraph per message; one click or one URL; wait for the human.
+4. Typical download: `C:\Users\kcamp\Downloads\sistema_vehicular.sql.gz` — confirm size > 0 before import.
+5. Never import that file into RDS. Full sequence: deployment `.agents/skills/production_db_export_gui` + `.agents/specs/production-db-export-gui.md`.

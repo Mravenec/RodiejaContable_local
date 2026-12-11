@@ -1,0 +1,14 @@
+---
+description: Tickets end in done; feature/{} goes next-release → production → completed
+globs:
+alwaysApply: true
+---
+
+# Promote unified feature only
+
+1. `ticket/…` = Local → AI testing → **human smoke-local per ticket** → env QA of the unified feature → park in **`done`**.
+2. Integrate → **`feature/{n}-{slug}`** card in **`next-release`** (not env tickets).
+3. `production` → **`completed`** → `summarize`.
+4. Never smoke `ticket/…` on Dev/Stage/UAT.
+
+Epic 0 was the one-time pipeline-build exception. Spec: `RodiejaContable_Deployment/.agents/specs/promote-unified-feature.md`.

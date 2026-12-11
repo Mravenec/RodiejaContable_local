@@ -1,0 +1,15 @@
+---
+description: next-release holds feature/{} cards; done holds tickets after UAT
+globs:
+alwaysApply: true
+---
+
+# Next release / completed
+
+Board tail: `qa-uat` → **`done`** (tickets, per epic) → **`next-release`** (`feature/{n}-{slug}` only) → **`production`** → **`completed`** → **`summarize`**.
+
+- Do **not** park env tickets in `next-release`.
+- Ask the human before cutting `release/{MM.DD}`.
+- After Production smoke OK → `completed`, refresh local DBs from Production dump, then delete ephemeral `feature/*`.
+
+Skill: `cut_next_release`. Spec: `promote-unified-feature.md`.

@@ -138,11 +138,11 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
     <span class="badge">Epic 0</span>
     <span class="badge">0-promote-pipeline</span>
     <span class="badge">Rodieja · Local → Production</span>
-    <span class="badge">living summary</span>
+    <span class="badge">summarize · handoff pending</span>
   </div>
   <h1>Rodieja · de Local a Produccion</h1>
   <p>This page is a study guide for the epic. Tickets must show <strong>this work’s</strong> compact code, commands, and results — not the same glossary copied from every other summary. Dark windows are artifacts to study.</p>
-  <p class="small" style="opacity:.85;">Slug <code>promote-pipeline</code> · 0/5 in summarize · Generated 2026-12-10T23:59:03.628Z · active work <strong>6m 33s</strong> (elapsed 5h 14m)</p>
+  <p class="small" style="opacity:.85;">Slug <code>promote-pipeline</code> · 5/5 in summarize · Generated 2026-12-11T00:46:01.303Z · active work <strong>6m 33s</strong> (elapsed 6h 1m)</p>
 </header>
 
 <div class="card ok" id="time">
@@ -151,7 +151,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <ul>
     <li>Active (calendar of working windows): <strong>6m 33s</strong></li>
     <li>Agent effort (sum of tickets): <strong>6m 33s</strong></li>
-    <li>Elapsed wall (first work → last event): <strong>5h 14m</strong></li>
+    <li>Elapsed wall (first work → last event): <strong>6h 1m</strong></li>
   </ul>
   <p class="small">Started 2026-12-10T18:44:46.303Z · idle gap 3 min</p>
 </div>
@@ -180,11 +180,11 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
     <a href="#time">Active time</a>
     <a href="#log">Epic work log</a>
     <a href="#tickets">Tickets (sections)</a>
-    <a href="#ROD-0-1">ROD-0-1 — 1. Local — feature/0-promote-pipeline <span class="small">(done)</span></a>
-<a href="#ROD-0-2">ROD-0-2 — 2. Development — features/development <span class="small">(done)</span></a>
-<a href="#ROD-0-3">ROD-0-3 — 3. Stage — features/stage <span class="small">(done)</span></a>
-<a href="#ROD-0-4">ROD-0-4 — 4. UAT — features/UAT <span class="small">(done)</span></a>
-<a href="#ROD-0-5">ROD-0-5 — 5. Produccion — main <span class="small">(done)</span></a>
+    <a href="#ROD-0-1">ROD-0-1 — 1. Local — feature/0-promote-pipeline <span class="small">(summarize)</span></a>
+<a href="#ROD-0-2">ROD-0-2 — 2. Development — features/development <span class="small">(summarize)</span></a>
+<a href="#ROD-0-3">ROD-0-3 — 3. Stage — features/stage <span class="small">(summarize)</span></a>
+<a href="#ROD-0-4">ROD-0-4 — 4. UAT — features/UAT <span class="small">(summarize)</span></a>
+<a href="#ROD-0-5">ROD-0-5 — feature/0-promote-pipeline <span class="small">(summarize)</span></a>
     <a href="#handoff">Git command + Supervisor / Manager</a>
     <a href="#faq">FAQ for beginners</a>
     <a href="#file">Where this file lives</a>
@@ -200,13 +200,11 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <p><strong>React path</strong> — Frontend order is services (HTTP clients) → hooks → pages. Pages should not call raw HTTP helpers directly.</p>
 <p><strong>Summarize</strong> — Final wrap-up column. The living HTML grew from the first claim/move (all tickets, including testing → doing). After every ticket is in done, this column plus handoff store the git command and Supervisor / Manager note.</p>
 <p><strong>Evidence</strong> — Compact fenced snippets on the ticket (## Evidence): SQL, JOOQ, IRepository/Repository, .http request+status, Axios/hook/page, HTML preview. Without them every epic summary looks the same.</p>
-<p><strong>smoke-local</strong> — Human smoke on Local PER TICKET before that ticket advances. One paragraph per instruction. Approving one ticket does not approve another. Epic 0 waived that guide once while building the pipeline; later work does not.</p>
-<p><strong>local-ready</strong> — Human accepted the Local smoke. Unlocks the next environment. Not the final done.</p>
-<p><strong>qa-development</strong> — Agent smoke of unified feature/{n}-{slug} on features/development. Not ticket/*. Fix on the env line if it fails.</p>
-<p><strong>qa-stage</strong> — Agent smoke of the same feature/{n}-{slug} on features/stage. Not ticket/*.</p>
-<p><strong>qa-uat</strong> — Human smoke of the same feature/{n}-{slug} on features/UAT. One paragraph per instruction. Docker sistema_vehicular_uat, 8086/3003. Not on EC2. Failures return to Local first.</p>
-<p><strong>next-release</strong> — Queue after UAT. Waiting units are feature/{n}-{slug} (integrated), never ticket/*. Ask human to cut release/{MM.DD}. Keep feature branches until Production smoke OK. Update RELEASE.NOTES. Refresh local DBs from Production dump after land.</p>
-<p><strong>production</strong> — Human Production smoke, then land release/{MM.DD} on production main. Keep environment credentials. Sync Local main and import Production dump into local DBs.</p>
+<p><strong>smoke-local</strong> — Human smoke on Local PER TICKET. Approving one ticket does not approve another.</p>
+<p><strong>done</strong> — Env/product tickets park here after UAT (per epic). Integrate runs when tickets are done; then the feature card enters next-release.</p>
+<p><strong>next-release</strong> — Queue of feature/{n}-{slug} cards only — not env tickets. Ask human to cut release/{MM.DD}.</p>
+<p><strong>production</strong> — Human Production smoke and land of release/{MM.DD} onto main. Refresh local Docker DBs from Production dump.</p>
+<p><strong>completed</strong> — Features confirmed landed in Production. Then summarize.</p>
 </div>
 
 <h2 id="board">Board flow</h2>
@@ -288,6 +286,16 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <li class=""><code>2026-12-10T23:58:47.350Z</code> ROD-0-5 claimed by orchestrator-1</li>
 <li class="hist-bounce"><code>2026-12-10T23:58:47.589Z</code> ROD-0-5 doing → next-release (UAT passed; waiting release cut)</li>
 <li class=""><code>2026-12-10T23:59:03.565Z</code> ROD-0-5 next-release → done (Temporarily park for worktree-integrate; reopen next-release after feature branch exists)</li>
+<li class="hist-bounce"><code>2026-12-10T23:59:33.825Z</code> ROD-0-5 done → next-release (feature/0-promote-pipeline integrated; waiting human release cut)</li>
+<li class=""><code>2026-12-11T00:17:17.085Z</code> ROD-0-5 next-release → production (release/12.10 cut; waiting Production smoke)</li>
+<li class=""><code>2026-12-11T00:36:06.094Z</code> ROD-0-5 production → completed (Production smoke OK: login + dashboard on contabilidad.tuprimernegocio.org after b75299d land)</li>
+<li class=""><code>2026-12-11T00:42:36.603Z</code> ROD-0-5 completed → summarize (release/12.10 landed b75299d; prod smoke OK; four Docker DBs 39 tables; feature/0-promote-pipeline deleted)</li>
+<li class=""><code>2026-12-11T00:45:59.888Z</code> checklist ROD-0-5</li>
+<li class=""><code>2026-12-11T00:46:00.110Z</code> checklist ROD-0-5</li>
+<li class=""><code>2026-12-11T00:46:00.465Z</code> checklist ROD-0-5</li>
+<li class=""><code>2026-12-11T00:46:00.741Z</code> ROD-0-1 done → summarize (Epic 0 pipeline complete; close all tickets in summarize for 100%)</li>
+<li class=""><code>2026-12-11T00:46:00.945Z</code> ROD-0-2 done → summarize (Epic 0 pipeline complete; close all tickets in summarize for 100%)</li>
+<li class=""><code>2026-12-11T00:46:01.131Z</code> ROD-0-3 done → summarize (Epic 0 pipeline complete; close all tickets in summarize for 100%)</li>
   </ul>
 </div>
 
@@ -298,7 +306,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 
 <section class="ticket" id="ROD-0-1">
   <h2>ROD-0-1 — 1. Local — feature/0-promote-pipeline</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:done</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>orchestrator-1</code> · active <strong>1m 46s</strong></p>
+  <p><span class="pill">summarize</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>orchestrator-1</code> · active <strong>1m 46s</strong></p>
   <p class="small">Work folder (required after claim): <code>.worktrees/0-promote-pipeline/ROD-0-1</code> · ticket branch <code>ticket/0-promote-pipeline/ROD-0-1</code> · ships on <code>feature/0-promote-pipeline</code> after integrate (one push).</p>
 
   <h3>Goal</h3>
@@ -380,6 +388,8 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class=""><code>2026-12-11T00:46:00.739Z epic summary HTML → summaries/0-promote-pipeline-beginner.html</code></li>
+<li class=""><code>2026-12-11T00:46:00.704Z moved done → summarize (Epic 0 pipeline complete; close all tickets in summarize for 100%)</code></li>
 <li class=""><code>2026-12-10T23:58:27.223Z moved local-ready → done (Epic 0 hop complete; closing for integrate)</code></li>
 <li class="hist-bounce"><code>2026-12-10T18:56:00.000Z moved done → local-ready (Local parks here; unlock Development; final done only after promote path)</code> <span class="pill pill-bounce">returned</span></li>
 <li class=""><code>2026-12-10T18:51:19.551Z moved testing → done (Local harness adapted on ticket worktree; layer-audit grandfathered for process ticket)</code></li>
@@ -406,7 +416,7 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></
 
 <section class="ticket" id="ROD-0-2">
   <h2>ROD-0-2 — 2. Development — features/development</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:done</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>orchestrator-1</code> · active <strong>2m 29s</strong></p>
+  <p><span class="pill">summarize</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>orchestrator-1</code> · active <strong>2m 29s</strong></p>
   <p class="small">Work folder (required after claim): <code>.worktrees/0-promote-pipeline/ROD-0-2</code> · ticket branch <code>ticket/0-promote-pipeline/ROD-0-2</code> · ships on <code>feature/0-promote-pipeline</code> after integrate (one push).</p>
 
   <h3>Goal</h3>
@@ -457,6 +467,8 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class=""><code>2026-12-11T00:46:00.941Z epic summary HTML → summaries/0-promote-pipeline-beginner.html</code></li>
+<li class=""><code>2026-12-11T00:46:00.900Z moved done → summarize (Epic 0 pipeline complete; close all tickets in summarize for 100%)</code></li>
 <li class=""><code>2026-12-10T23:58:27.459Z moved qa-development → done (Epic 0 hop complete; closing for integrate)</code></li>
 <li class=""><code>2026-12-10T22:16:10.761Z checklist item 5 marked</code></li>
 <li class=""><code>2026-12-10T22:16:07.671Z checklist item 4 marked</code></li>
@@ -481,7 +493,7 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></
 
 <section class="ticket" id="ROD-0-3">
   <h2>ROD-0-3 — 3. Stage — features/stage</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:done</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>orchestrator-1</code> · active <strong>59s</strong></p>
+  <p><span class="pill">summarize</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>orchestrator-1</code> · active <strong>59s</strong></p>
   <p class="small">Work folder (required after claim): <code>.worktrees/0-promote-pipeline/ROD-0-3</code> · ticket branch <code>ticket/0-promote-pipeline/ROD-0-3</code> · ships on <code>feature/0-promote-pipeline</code> after integrate (one push).</p>
 
   <h3>Goal</h3>
@@ -532,6 +544,8 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class=""><code>2026-12-11T00:46:01.126Z epic summary HTML → summaries/0-promote-pipeline-beginner.html</code></li>
+<li class=""><code>2026-12-11T00:46:01.091Z moved done → summarize (Epic 0 pipeline complete; close all tickets in summarize for 100%)</code></li>
 <li class=""><code>2026-12-10T23:58:27.784Z moved qa-stage → done (Epic 0 hop complete; closing for integrate)</code></li>
 <li class=""><code>2026-12-10T22:17:15.026Z checklist item 5 marked</code></li>
 <li class=""><code>2026-12-10T22:17:14.794Z checklist item 4 marked</code></li>
@@ -556,7 +570,7 @@ Ticket ROD-0-1 in doing; remaining tickets backlog until Local finishes</code></
 
 <section class="ticket" id="ROD-0-4">
   <h2>ROD-0-4 — 4. UAT — features/UAT</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:done</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>orchestrator-1</code> · active <strong>1m 2s</strong></p>
+  <p><span class="pill">summarize</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>orchestrator-1</code> · active <strong>1m 2s</strong></p>
   <p class="small">Work folder (required after claim): <code>.worktrees/0-promote-pipeline/ROD-0-4</code> · ticket branch <code>ticket/0-promote-pipeline/ROD-0-4</code> · ships on <code>feature/0-promote-pipeline</code> after integrate (one push).</p>
 
   <h3>Goal</h3>
@@ -620,6 +634,7 @@ Known follow-up: jOOQ SQL still qualifies schema as sistema_vehicular (not siste
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class=""><code>2026-12-11T00:46:01.270Z moved done → summarize (Epic 0 pipeline complete; close all tickets in summarize for 100%)</code></li>
 <li class=""><code>2026-12-10T23:58:28.038Z moved qa-uat → done (Epic 0 hop complete; closing for integrate)</code></li>
 <li class=""><code>2026-12-10T22:35:33.361Z checklist item 4 marked</code></li>
 <li class=""><code>2026-12-10T22:35:33.117Z checklist item 3 marked</code></li>
@@ -642,14 +657,15 @@ Known follow-up: jOOQ SQL still qualifies schema as sistema_vehicular (not siste
 </section>
 
 <section class="ticket" id="ROD-0-5">
-  <h2>ROD-0-5 — 5. Produccion — main</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:done</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>orchestrator-1</code> · active <strong>16s</strong></p>
+  <h2>ROD-0-5 — feature/0-promote-pipeline</h2>
+  <p><span class="pill">summarize</span> <span class="pill pill-bounce">2 returns</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>orchestrator-1</code> · active <strong>16s</strong></p>
   <p class="small">Work folder (required after claim): <code>.worktrees/0-promote-pipeline/ROD-0-5</code> · ticket branch <code>ticket/0-promote-pipeline/ROD-0-5</code> · ships on <code>feature/0-promote-pipeline</code> after integrate (one push).</p>
 
   <h3>Goal</h3>
   <div class="card ok">
-    <p>Columnas: `next-release` → `production` → `done` → `summarize`. Tras `qa-uat`, este ticket espera el corte `release/{MM.DD}` (preguntar al humano). Smoke humano en Producción; si OK, land a `main`, sync Local, export DB Producción → Docker local. Credenciales por entorno. El resumen cubre hasta este cierre.</p>
-    <p class="small">Checklist progress: <strong>0/5</strong>.</p>
+    <p>Esta tarjeta representa el **`feature/0-promote-pipeline` unificado** en la cola **`next-release`** (no un ticket de ambiente). Los tickets `ROD-0-1`…`ROD-0-4` ya están en **`done`** (por epic). Flujo: `next-release` → `production` → `completed` → `summarize`.</p>
+<p>Preguntar al humano si corta `release/{MM.DD}`; smoke en Producción; land a `main`; sync Local; export DB Producción → Docker local.</p>
+    <p class="small">Checklist progress: <strong>5/5</strong>.</p>
   </div>
 
   <h3>Role</h3>
@@ -660,11 +676,11 @@ Known follow-up: jOOQ SQL still qualifies schema as sistema_vehicular (not siste
   <h3>Checklist</h3>
   <div class="card">
     <ul class="checklist">
-<li class="pending"><strong>Step 1.</strong> Confirmar el smoke de `qa-uat` y mover a `next-release` <span class="pill">pending</span></li>
-<li class="pending"><strong>Step 2.</strong> Preguntar al humano si corta `release/{MM.DD}`; actualizar `RELEASE.NOTES`; no borrar `feature/*` aún <span class="pill">pending</span></li>
-<li class="pending"><strong>Step 3.</strong> Smoke humano en Producción; land `release/{MM.DD}` → `main`; igualar código Local / env / Producción <span class="pill">pending</span></li>
-<li class="pending"><strong>Step 4.</strong> Importar dump de Producción en las cuatro DBs Docker locales; luego limpiar `feature/*` efímeras <span class="pill">pending</span></li>
-<li class="pending"><strong>Step 5.</strong> Cerrar en `done` / `summarize` y registrar el handoff en el resumen <span class="pill">pending</span></li>
+<li class=""><strong>Step 1.</strong> Confirmar UAT y tickets de ambiente en `done`; `feature/0-promote-pipeline` integrado</li>
+<li class=""><strong>Step 2.</strong> Preguntar al humano si corta `release/{MM.DD}`; actualizar `RELEASE.NOTES`; no borrar `feature/*` aún</li>
+<li class=""><strong>Step 3.</strong> Smoke humano en Producción; land `release/{MM.DD}` → `main`; igualar código Local / env / Producción</li>
+<li class=""><strong>Step 4.</strong> Importar dump de Producción en las cuatro DBs Docker locales; luego limpiar `feature/*` efímeras</li>
+<li class=""><strong>Step 5.</strong> Mover a `completed`, luego `summarize` / handoff</li>
     </ul>
   </div>
 
@@ -679,6 +695,15 @@ Known follow-up: jOOQ SQL still qualifies schema as sistema_vehicular (not siste
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class=""><code>2026-12-11T00:46:00.462Z checklist item 5 marked</code></li>
+<li class=""><code>2026-12-11T00:46:00.104Z checklist item 4 marked</code></li>
+<li class=""><code>2026-12-11T00:45:59.886Z checklist item 3 marked</code></li>
+<li class=""><code>2026-12-11T00:42:36.601Z epic summary HTML → summaries/0-promote-pipeline-beginner.html</code></li>
+<li class=""><code>2026-12-11T00:42:36.568Z moved completed → summarize (release/12.10 landed b75299d; prod smoke OK; four Docker DBs 39 tables; feature/0-promote-pipeline deleted)</code></li>
+<li class=""><code>2026-12-11T00:36:06.085Z moved production → completed (Production smoke OK: login + dashboard on contabilidad.tuprimernegocio.org after b75299d land)</code></li>
+<li class=""><code>2026-12-11T00:17:17.077Z moved next-release → production (release/12.10 cut; waiting Production smoke)</code></li>
+<li class=""><code>2026-12-11T00:05:00.000Z retitled as feature/0-promote-pipeline release cut (next-release holds feature/{} not env tickets)</code></li>
+<li class="hist-bounce"><code>2026-12-10T23:59:33.816Z moved done → next-release (feature/0-promote-pipeline integrated; waiting human release cut)</code> <span class="pill pill-bounce">returned</span></li>
 <li class=""><code>2026-12-10T23:59:03.557Z moved next-release → done (Temporarily park for worktree-integrate; reopen next-release after feature branch exists)</code></li>
 <li class="hist-bounce"><code>2026-12-10T23:58:47.583Z moved doing → next-release (UAT passed; waiting release cut)</code> <span class="pill pill-bounce">returned</span></li>
 <li class=""><code>2026-12-10T23:58:47.346Z claimed by orchestrator-1 → doing</code></li>
