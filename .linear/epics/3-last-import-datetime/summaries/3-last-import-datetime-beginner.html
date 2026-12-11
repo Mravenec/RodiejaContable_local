@@ -138,20 +138,20 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
     <span class="badge">Epic 3</span>
     <span class="badge">3-last-import-datetime</span>
     <span class="badge">Rodieja · Local → Production</span>
-    <span class="badge">living summary</span>
+    <span class="badge">summarize · handoff pending</span>
   </div>
   <h1>Friendly last-import datetime in Ajustes Base de datos</h1>
   <p>This page is a study guide for the epic. Tickets must show <strong>this work’s</strong> compact code, commands, and results — not the same glossary copied from every other summary. Dark windows are artifacts to study.</p>
-  <p class="small" style="opacity:.85;">Slug <code>last-import-datetime</code> · 2/3 in summarize · Generated 2026-12-11T05:04:19.754Z · active work <strong>43s</strong> (elapsed 17m 28s)</p>
+  <p class="small" style="opacity:.85;">Slug <code>last-import-datetime</code> · 2/2 in summarize · Generated 2026-12-11T05:07:04.271Z · active work <strong>44s</strong> (elapsed 20m 12s)</p>
 </header>
 
 <div class="card ok" id="time">
   <strong>Active work time</strong>
   <p>Counted only while the board sees work. Waiting for a Run / Approve click, overnight, or parked-in-done time is not included.</p>
   <ul>
-    <li>Active (calendar of working windows): <strong>43s</strong></li>
-    <li>Agent effort (sum of tickets): <strong>43s</strong></li>
-    <li>Elapsed wall (first work → last event): <strong>17m 28s</strong></li>
+    <li>Active (calendar of working windows): <strong>44s</strong></li>
+    <li>Agent effort (sum of tickets): <strong>44s</strong></li>
+    <li>Elapsed wall (first work → last event): <strong>20m 12s</strong></li>
   </ul>
   <p class="small">Started 2026-12-11T04:46:50.918Z · idle gap 3 min</p>
 </div>
@@ -180,8 +180,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
     <a href="#time">Active time</a>
     <a href="#log">Epic work log</a>
     <a href="#tickets">Tickets (sections)</a>
-    <a href="#ROD-3-1">ROD-3-1 — Frontend: format lastRefresh.importedAt for humans (local TZ, Spanish) <span class="small">(done)</span></a>
-<a href="#ROD-3-1">ROD-3-1 — Frontend: format lastRefresh.importedAt for humans (local TZ, Spanish) <span class="small">(summarize)</span></a>
+    <a href="#ROD-3-1">ROD-3-1 — Frontend: format lastRefresh.importedAt for humans (local TZ, Spanish) <span class="small">(summarize)</span></a>
 <a href="#ROD-3-2">ROD-3-2 — feature/3-last-import-datetime <span class="small">(summarize)</span></a>
     <a href="#handoff">Git command + Supervisor / Manager</a>
     <a href="#faq">FAQ for beginners</a>
@@ -240,6 +239,9 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <li class=""><code>2026-12-11T04:47:06.451Z</code> checklist ROD-3-1</li>
 <li class="hist-bounce"><code>2026-12-11T04:47:34.673Z</code> ROD-3-1 testing → local-ready (AI testing passed; product ticket parks local-ready (skip smoke-local))</li>
 <li class=""><code>2026-12-11T05:04:19.500Z</code> ROD-3-1 local-ready → summarize (human-authorized: Prod smoke OK; epic closing)</li>
+<li class=""><code>2026-12-11T05:04:19.768Z</code> ROD-3-2 completed → summarize (human-authorized: Prod smoke OK; Local merge a652c25; epic closing)</li>
+<li class=""><code>2026-12-11T05:07:03.224Z</code> checklist ROD-3-2</li>
+<li class=""><code>2026-12-11T05:07:03.647Z</code> checklist ROD-3-2</li>
   </ul>
 </div>
 
@@ -247,68 +249,6 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 
 <h2 id="tickets">Tickets (sections)</h2>
 <p class="small">Every ticket in this epic — not only those already in <code>summarize</code>.</p>
-
-<section class="ticket" id="ROD-3-1">
-  <h2>ROD-3-1 — Frontend: format lastRefresh.importedAt for humans (local TZ, Spanish)</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:done</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:frontend</span> · agent <code>Auto</code> · active <strong>43s</strong></p>
-  <p class="small">Work folder (required after claim): <code>.worktrees/3-last-import-datetime/ROD-3-1</code> · ticket branch <code>ticket/3-last-import-datetime/ROD-3-1</code> · ships on <code>feature/3-last-import-datetime</code> after integrate (one push).</p>
-
-  <h3>Goal</h3>
-  <div class="card ok">
-    <p>Frontend: format lastRefresh.importedAt for humans (local TZ, Spanish)</p>
-    <p class="small">Checklist progress: <strong>2/2</strong>.</p>
-  </div>
-
-  <h3>Role</h3>
-  <div class="card note">
-    <p>Owns React under 2.frontend/&lt;module_name&gt;/. Starts only after GATE_HTTP; ends with build_ok.</p>
-  </div>
-
-  <h3>Checklist</h3>
-  <div class="card">
-    <ul class="checklist">
-<li class=""><strong>Step 1.</strong> Implement</li>
-<li class=""><strong>Step 2.</strong> Verify locally (in testing — after `move testing`)</li>
-    </ul>
-  </div>
-
-  <h3>What was built (this ticket)</h3>
-  <div class="card warn">
-  <p><strong>No layer evidence yet.</strong> This ticket has board history but no compact code/command/result windows. A beginner cannot see what changed; a senior cannot audit the layer. After each checklist item record evidence:</p>
-  <pre><code>node scripts/board.mjs evidence ROD-3-1 --title "…" --path "file" --lang sql --code-file … --command "…" --result-file …</code></pre>
-  <p class="small">Expected windows for role <code>frontend</code>:</p><ul><li>API service (Axios / interceptor)</li>
-<li>Hook</li>
-<li>Page / JSX</li>
-<li>Compact HTML preview of the screen</li>
-<li>Mermaid twin if the tree changed</li></ul>
-</div>
-
-  <h3>Board history</h3>
-  <div class="card">
-    <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
-    <ul>
-<li class=""><code>2026-12-11T04:59:27.806Z moved local-ready → done (human-authorized: feature qa-uat OK — Última importación 11 dic 2026, 4:40 a. m. (hora local))</code></li>
-<li class="hist-bounce"><code>2026-12-11T04:47:34.662Z moved testing → local-ready (AI testing passed; product ticket parks local-ready (skip smoke-local))</code> <span class="pill pill-bounce">returned</span></li>
-<li class=""><code>2026-12-11T04:47:06.443Z checklist item 2 marked</code></li>
-<li class=""><code>2026-12-11T04:47:06.059Z moved doing → testing (FE format helper + Alert description)</code></li>
-<li class=""><code>2026-12-11T04:47:05.658Z checklist item 1 marked</code></li>
-<li class=""><code>2026-12-11T04:46:50.911Z claimed by Auto → doing</code></li>
-<li class=""><code>2026-12-11T04:46:50.038Z created → backlog</code></li>
-    </ul>
-  </div>
-
-  <h3>How you can verify this ticket</h3>
-  <div class="card step">
-    <ul>
-<li>Confirm GATE_HTTP was satisfied before UI work started.</li>
-<li>Check services → hooks → pages structure.</li>
-<li>Run the frontend build; frontmatter should show build_ok: true.</li>
-    </ul>
-    <span class="filepath">copy-paste</span><pre><code>cd 2.frontend/&lt;module_name&gt;</code></pre>
-<span class="filepath">copy-paste</span><pre><code>npm install</code></pre>
-<span class="filepath">copy-paste</span><pre><code>npm run build</code></pre>
-  </div>
-</section>
 
 <section class="ticket" id="ROD-3-1">
   <h2>ROD-3-1 — Frontend: format lastRefresh.importedAt for humans (local TZ, Spanish)</h2>
@@ -381,7 +321,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <h3>Goal</h3>
   <div class="card ok">
     <p>feature/3-last-import-datetime</p>
-    <p class="small">Checklist progress: <strong>0/2</strong>.</p>
+    <p class="small">Checklist progress: <strong>2/2</strong>.</p>
   </div>
 
   <h3>Role</h3>
@@ -392,8 +332,8 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <h3>Checklist</h3>
   <div class="card">
     <ul class="checklist">
-<li class="pending"><strong>Step 1.</strong> Implement <span class="pill">pending</span></li>
-<li class="pending"><strong>Step 2.</strong> Verify locally (in testing — after `move testing`) <span class="pill">pending</span></li>
+<li class=""><strong>Step 1.</strong> Implement</li>
+<li class=""><strong>Step 2.</strong> Verify locally (in testing — after `move testing`)</li>
     </ul>
   </div>
 
@@ -408,6 +348,9 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class=""><code>2026-12-11T05:07:03.634Z checklist item 2 marked</code></li>
+<li class=""><code>2026-12-11T05:07:03.219Z checklist item 1 marked</code></li>
+<li class=""><code>2026-12-11T05:04:19.766Z epic summary HTML → summaries/3-last-import-datetime-beginner.html</code></li>
 <li class=""><code>2026-12-11T05:04:19.711Z moved completed → summarize (human-authorized: Prod smoke OK; Local merge a652c25; epic closing)</code></li>
 <li class=""><code>2026-12-11T05:03:51.338Z moved production → completed (human-authorized: Prod smoke OK — Ajustes Base de datos shows Última importación (sin registro aún expected on Prod))</code></li>
 <li class=""><code>2026-12-11T04:59:01.193Z moved qa-uat → production (UAT OK; single-feature land to Prod main (skip next-release))</code></li>

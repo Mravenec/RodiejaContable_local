@@ -5,7 +5,7 @@
 | Id | 3 |
 | Slug | last-import-datetime |
 | Status | in_progress |
-| Progress | **42%** (0/1 in summarize · column + checklist) |
+| Progress | **100%** (2/2 in summarize · column + checklist) |
 | Color | #b45309 |
 
 ## Board
@@ -39,7 +39,7 @@ _empty_
 
 ### 4. local-ready
 
-- `ROD-3-1` Frontend: format lastRefresh.importedAt for humans (local TZ, Spanish) _(role:frontend)_
+_empty_
 
 ### 5. qa-development
 
@@ -71,5 +71,6 @@ _empty_
 
 ### 12. summarize
 
-_empty_
+- `ROD-3-1` Frontend: format lastRefresh.importedAt for humans (local TZ, Spanish) _(role:frontend)_
+- `ROD-3-2` feature/3-last-import-datetime _(role:orchestrator)_
 

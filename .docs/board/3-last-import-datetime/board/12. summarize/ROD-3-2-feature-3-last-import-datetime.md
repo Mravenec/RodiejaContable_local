@@ -8,6 +8,7 @@ blocked_by: []
 blocks: []
 agent: Auto
 claimed_at: "2026-12-11T04:48:02.807Z"
+summary_html: summaries/3-last-import-datetime-beginner.html
 ---
 ## Objetivo
 
@@ -17,8 +18,8 @@ feature/3-last-import-datetime
 
 Mark in order, one `checklist <id> n` command per item, immediately after that step is finished.
 
-- [ ] Implement
-- [ ] Verify locally (in testing — after `move testing`)
+- [x] Implement
+- [x] Verify locally (in testing — after `move testing`)
 
 ## Evidence
 
@@ -26,6 +27,10 @@ Layer artifacts for the living HTML (code, commands, results). Compact windows �
 
 ## History
 
+- 2026-12-11T05:07:03.634Z checklist item 2 marked
+- 2026-12-11T05:07:03.219Z checklist item 1 marked
+- 2026-12-11T05:04:19.766Z epic summary HTML → summaries/3-last-import-datetime-beginner.html
+- 2026-12-11T05:04:19.711Z moved completed → summarize (human-authorized: Prod smoke OK; Local merge a652c25; epic closing)
 - 2026-12-11T05:03:51.338Z moved production → completed (human-authorized: Prod smoke OK — Ajustes Base de datos shows Última importación (sin registro aún expected on Prod))
 - 2026-12-11T04:59:01.193Z moved qa-uat → production (UAT OK; single-feature land to Prod main (skip next-release))
 - 2026-12-11T04:57:14.887Z moved qa-stage → qa-uat (Stage agent QA OK: features/stage@86186e8 formatImportedAtLocal; FE3002 compiled; BE8085 up)

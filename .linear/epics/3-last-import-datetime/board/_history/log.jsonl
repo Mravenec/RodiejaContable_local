@@ -6,3 +6,5 @@
 {"at":"2026-12-11T04:47:34.673Z","type":"move","issueId":"ROD-3-1","from":"testing","to":"local-ready","reason":"AI testing passed; product ticket parks local-ready (skip smoke-local)"}
 {"at":"2026-12-11T05:04:19.500Z","type":"move","issueId":"ROD-3-1","from":"local-ready","to":"summarize","reason":"human-authorized: Prod smoke OK; epic closing","summary_html":"summaries/3-last-import-datetime-beginner.html"}
 {"at":"2026-12-11T05:04:19.768Z","type":"move","issueId":"ROD-3-2","from":"completed","to":"summarize","reason":"human-authorized: Prod smoke OK; Local merge a652c25; epic closing","summary_html":"summaries/3-last-import-datetime-beginner.html"}
+{"at":"2026-12-11T05:07:03.224Z","type":"checklist","issueId":"ROD-3-2","item":"1"}
+{"at":"2026-12-11T05:07:03.647Z","type":"checklist","issueId":"ROD-3-2","item":"2"}

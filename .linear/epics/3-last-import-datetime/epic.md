@@ -5,7 +5,7 @@
 | Id | 3 |
 | Slug | last-import-datetime |
 | Status | in_progress |
-| Progress | **85%** (2/3 in summarize · column + checklist) |
+| Progress | **100%** (2/2 in summarize · column + checklist) |
 | Color | #b45309 |
 
 ## Board
@@ -55,7 +55,7 @@ _empty_
 
 ### 8. done
 
-- `ROD-3-1` Frontend: format lastRefresh.importedAt for humans (local TZ, Spanish) _(role:frontend)_
+_empty_
 
 ### 9. next-release
 

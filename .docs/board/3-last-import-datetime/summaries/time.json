@@ -4,15 +4,44 @@
   "finished_at": null,
   "issues": {
     "ROD-3-1": {
+      "active_ms": 43759,
+      "paused": false,
+      "open": null,
+      "segments": [
+        {
+          "start": "2026-12-11T04:46:50.918Z",
+          "end": "2026-12-11T04:47:34.677Z",
+          "ms": 43759,
+          "close": "idle",
+          "agent": "Auto"
+        },
+        {
+          "start": "2026-12-11T05:04:19.468Z",
+          "end": "2026-12-11T05:04:19.468Z",
+          "ms": 0,
+          "close": "summarize",
+          "agent": "Auto"
+        }
+      ]
+    },
+    "ROD-3-2": {
       "active_ms": 0,
       "paused": false,
       "open": {
-        "start": "2026-12-11T04:46:50.918Z",
-        "last": "2026-12-11T04:47:34.677Z",
+        "start": "2026-12-11T05:07:03.228Z",
+        "last": "2026-12-11T05:07:03.656Z",
         "agent": "Auto",
-        "event": "move"
+        "event": "checklist"
       },
-      "segments": []
+      "segments": [
+        {
+          "start": "2026-12-11T05:04:19.718Z",
+          "end": "2026-12-11T05:04:19.718Z",
+          "ms": 0,
+          "close": "summarize",
+          "agent": "Auto"
+        }
+      ]
     }
   },
   "land": {
