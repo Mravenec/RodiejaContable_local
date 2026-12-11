@@ -5,7 +5,7 @@
 | Id | 2 |
 | Slug | env-export-prefix |
 | Status | in_progress |
-| Progress | **28%** (0/3 in summarize · column + checklist) |
+| Progress | **33%** (0/3 in summarize · column + checklist) |
 | Color | #b45309 |
 
 ## Board
@@ -27,11 +27,11 @@ _empty_
 
 ### 1. doing
 
-- `ROD-2-3` Frontend: fallback stamp + Ajustes copy use env prefix from status _(role:frontend)_
+_empty_
 
 ### 2. testing
 
-_empty_
+- `ROD-2-3` Frontend: fallback stamp + Ajustes copy use env prefix from status _(role:frontend)_
 
 ### 3. smoke-local
 
