@@ -4,6 +4,39 @@ import { API_BASE_URL } from './config';
 /**
  * Database import/export API (ADMIN) — portable .sql.gz like ddev import-db.
  */
+
+function pad2(n) {
+  return String(n).padStart(2, '0');
+}
+
+/** Client-side stamp when CORS hides Content-Disposition — never undated. */
+export function stampedDumpFilename(date = new Date()) {
+  const y = date.getFullYear();
+  const m = pad2(date.getMonth() + 1);
+  const d = pad2(date.getDate());
+  const hh = pad2(date.getHours());
+  const mm = pad2(date.getMinutes());
+  const ss = pad2(date.getSeconds());
+  return `sistema_vehicular_${y}${m}${d}_${hh}${mm}${ss}.sql.gz`;
+}
+
+export function parseContentDispositionFilename(disposition) {
+  if (!disposition) return null;
+  const star = disposition.match(/filename\*=(?:UTF-8''|utf-8'')([^;\s]+)/i);
+  if (star) {
+    try {
+      return decodeURIComponent(star[1].trim());
+    } catch {
+      return star[1].trim();
+    }
+  }
+  const quoted = disposition.match(/filename="([^"]+)"/i);
+  if (quoted) return quoted[1].trim();
+  const bare = disposition.match(/filename=([^;\s]+)/i);
+  if (bare) return bare[1].trim().replace(/^["']|["']$/g, '');
+  return null;
+}
+
 const databaseService = {
   getStatus() {
     return api.get('/database/status');
@@ -27,8 +60,8 @@ const databaseService = {
     }
     const blob = await response.blob();
     const disposition = response.headers.get('Content-Disposition') || '';
-    const match = disposition.match(/filename="?([^"]+)"?/);
-    const filename = match ? match[1] : 'sistema_vehicular.sql.gz';
+    const filename =
+      parseContentDispositionFilename(disposition) || stampedDumpFilename();
     return { blob, filename };
   },
 
