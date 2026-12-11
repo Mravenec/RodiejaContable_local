@@ -1,16 +1,16 @@
 ---
-description: next-release holds feature/{} cards; done holds tickets after UAT
+description: next-release only for ≥2 features; single feature goes production as feature/{}
 globs:
 alwaysApply: true
 ---
 
 # Next release / completed
 
-Board tail: **`smoke-local` (human)** → … → **`qa-uat` (human)** → **`done`** (tickets) → **`next-release`** (`feature/{n}-{slug}` only) → **`production`** → **`completed`** → **`summarize`**.
+After **`qa-uat`**: tickets → **`done`**. Then:
 
-- Do **not** park tickets in `done` before `qa-uat`.
-- Do **not** park env tickets in `next-release`.
-- Ask the human before cutting `release/{MM.DD}`.
-- After Production smoke OK → `completed`, refresh local DBs from Production dump, then delete ephemeral `feature/*`.
+- **One** feature ready → card → **`production`** (land `feature/{n}-{slug}` on Prod + Local `main`). **Do not** park it in `next-release`.
+- **≥2** features ready → cards → **`next-release`** → human cuts `release/{MM.DD}` → land **that release** on both mains → **`completed`** → **`summarize`**.
 
-Skill: `cut_next_release`. Spec: `promote-unified-feature.md`. Harness blocks illegal skips.
+Never park tickets in `next-release`. Ask before cutting a batch release. Delete ephemeral `feature/*` only after both mains have the land unit.
+
+Canonical: deployment `.agents/specs/single-vs-batch-production-land.md` · skills `deploy_environment_feature` / `cut_next_release`.

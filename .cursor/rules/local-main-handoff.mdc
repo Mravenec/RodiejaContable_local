@@ -8,7 +8,7 @@ alwaysApply: true
 
 When the epic is **100%** in `summarize`:
 
-1. **Parity first** — Local `main` must include the feature product (merge `feature/{n}-{slug}`), then push. Do not claim Local↔Production aligned while the feature only lives on a `+ feature/…` worktree. Spec: deployment `.agents/specs/local-prod-product-parity.md`.
+1. **Parity first** — Local `main` gets the **same unit** as Production (`feature/{}` or batched `release/{MM.DD}`). Specs: `local-prod-product-parity.md`, `single-vs-batch-production-land.md`. `_linear/` is legacy junk on disk (gitignored); board is `.linear/`.
 2. Show full **`git status`** (read-only).
 3. Propose **one** copy-paste line — do **not** run it unless the human asks to publish/align:
 

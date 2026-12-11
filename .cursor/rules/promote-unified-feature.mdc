@@ -1,5 +1,5 @@
 ---
-description: local-ready forms feature/{}; only feature card walks qa-*; tickets stay out of qa-*
+description: local-ready forms feature/{}; qa-* on feature; single→production, batch→next-release
 globs:
 alwaysApply: true
 ---
@@ -10,22 +10,22 @@ alwaysApply: true
 
 `doing` → `testing` → **`smoke-local` (human, per ticket)** → **`local-ready`**.
 
-Do **not** move product tickets into `qa-development` / `qa-stage` / `qa-uat`.
+Do **not** move product tickets into `qa-*` or `next-release`.
 
 ## At local-ready (all product tickets ready)
 
-1. `worktree-integrate` → git **`feature/{n}-{slug}`** + **prune all `ticket/…` worktrees and branches**
-2. Board card titled **`feature/{n}-{slug}`** (this is the “+ feature/…” unit)
-3. Confirm `git branch` / `git worktree list` show **no** `ticket/…` — only `feature/{n}-{slug}` (`_epic`)
-4. **Human smoke-local of the feature on Local** (`_epic`, 8080/3000) — before any env
-5. Then feature card: `qa-development` → `qa-stage` → **`qa-uat` (human)**
-6. After UAT: tickets → **`done`**; feature → **`next-release`** → `production` → `completed` → `summarize`
+1. `worktree-integrate` → git **`feature/{n}-{slug}`** + **prune all `ticket/…`**
+2. Board card **`feature/{n}-{slug}`**
+3. No `ticket/…` left in `git branch` / `worktree list`
+4. Human smoke feature on Local (`_epic`, 8080/3000)
+5. Feature card: `qa-development` → `qa-stage` → **`qa-uat`** (env lines accumulate + resolve conflicts)
+6. Tickets → **`done`**. Then: **one** feature → **`production`**; **≥2** → **`next-release`** then `release/{MM.DD}`
 
 ## Forbidden
 
-- Env smoke of `ticket/…` or promoting while ticket worktrees/branches still exist
-- Dev smoke before feature card + integrate + ticket prune
-- `--force` past human gates without `human-authorized` in `--reason`
-- Treating new epics like epic 0
+- Env smoke of `ticket/…`
+- Forcing a lone feature through `next-release`
+- Landing separate features on both mains when a batch `release/{MM.DD}` was cut
+- `--force` past human gates without `human-authorized`
 
-Spec: `RodiejaContable_Deployment/.agents/specs/promote-unified-feature.md` · `board-column-order.md`
+Specs: `promote-unified-feature.md`, `single-vs-batch-production-land.md`, `board-column-order.md`.

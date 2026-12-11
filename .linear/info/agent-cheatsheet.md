@@ -1,7 +1,7 @@
 # Agent cheatsheet
 
-**Steady state (never skip):** tickets → human **`smoke-local`** → **`local-ready`** (integrate + board card **`feature/{n}-{slug}`** + **prune all `ticket/…`**) → human **Local smoke of the feature** (`_epic`) → **then** that feature walks `qa-development` → `qa-stage` → human **`qa-uat`** → tickets **`done`** / feature **`next-release`** → `production` → **`completed`** → `summarize`. Do **not** put product tickets in `qa-*`, promote while ticket branches remain, or skip Local feature smoke. Epic 0 was the only pipeline-build exception.  
-**Never delete** `features/development|stage|UAT`. Ask human for `release/{MM.DD}`; refresh local DBs after land; then delete ephemeral `feature/…`.
+**Steady state (never skip):** tickets → human **`smoke-local`** → **`local-ready`** (integrate + board card **`feature/{n}-{slug}`** + **prune all `ticket/…`**) → human **Local smoke of the feature** (`_epic`) → feature walks `qa-development` → `qa-stage` → human **`qa-uat`** (env lines accumulate) → tickets **`done`** → **one** feature → **`production`** as `feature/{}` **or** **≥2** → **`next-release`** → `release/{MM.DD}` → both **Local + Prod `main`** → **`completed`** → `summarize`. Do **not** force a lone feature through `next-release`, put tickets in `qa-*`, or skip Local feature smoke.  
+**Never delete** `features/development|stage|UAT`. Refresh local DBs after land; delete ephemeral `feature/…` after both mains have the land unit. `_linear/` on disk = legacy (safe to delete); board = `.linear/`.
 
 ```bash
 node scripts/board.mjs epic create <n> <slug> --title "…"
