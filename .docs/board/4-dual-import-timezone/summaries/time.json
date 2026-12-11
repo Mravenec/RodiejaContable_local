@@ -8,9 +8,9 @@
       "paused": false,
       "open": {
         "start": "2026-12-11T05:17:25.339Z",
-        "last": "2026-12-11T05:17:50.637Z",
+        "last": "2026-12-11T05:17:56.164Z",
         "agent": "Auto",
-        "event": "checklist"
+        "event": "move"
       },
       "segments": []
     }
