@@ -14,9 +14,10 @@ For `smoke-local`, `qa-uat`, **ship-vs-batch (after UAT)**, Production (EC2/DDL/
 4. One fenced block with the single URL / click target / command.
 5. Wait for the human before the next instruction.
 6. **UI when the product can; console when it must** (Production DB export → `production-db-export-gui`).
-7. For Production / EC2 / RDS / `git reset --hard` / rebuild / restart: same paragraph must cover **Qué hace / Qué no hace / Riesgo o downtime**, then the labeled fence.
-8. **`smoke-local` is once per feature** (after integrate on `_epic`) — not per product ticket. **No Dev/Stage/UAT until the human approves that smoke**. Never invent `human-authorized` for it.
-9. **After `qa-uat` OK:** count ready `feature/{}`, then **ASK** ship-alone vs **`next-release`**. Empty column 9 ≠ auto-ship. **No** Prod `main` push / EC2 until they answer (`next-release.mdc`).
-10. After epic **100% summarize**, Local `main` publish uses **`local-main-handoff`** (propose only; never run).
+7. For Production / EC2 / RDS / `git reset --hard` / rebuild / restart: same paragraph must cover **Qué hace / Qué no hace / Riesgo o downtime**, invite questions if unclear, then the labeled fence. Explain restart+curl (`active` / `local:NNN` / `local:000`) per `ec2-production-commands.md`.
+8. Remind: **git sync = whole repo on EC2 disk**; **mvn = JAR only**; **public FE = Netlify**.
+9. **`smoke-local` is once per feature** (after integrate on `_epic`) — not per product ticket. **No Dev/Stage/UAT until the human approves that smoke**. Never invent `human-authorized` for it.
+10. **After `qa-uat` OK:** count ready `feature/{}`, then **ASK** ship-alone vs **`next-release`**. Empty column 9 ≠ auto-ship. **No** Prod `main` push / EC2 until they answer (`next-release.mdc`).
+11. After epic **100% summarize**, Local `main` publish uses **`local-main-handoff`** (propose only; never run).
 
-Canonical: `RodiejaContable_Deployment/.agents/specs/human-smoke-instructions.md`.
+Canonical: `RodiejaContable_Deployment/.agents/specs/human-smoke-instructions.md` + `ec2-production-commands.md`.
