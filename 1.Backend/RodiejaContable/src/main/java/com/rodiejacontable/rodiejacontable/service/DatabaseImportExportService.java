@@ -16,8 +16,16 @@ import javax.sql.DataSource;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Timestamp;
+import java.time.Instant;
+import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -29,6 +37,23 @@ import java.util.Map;
 public class DatabaseImportExportService implements IDatabaseImportExportService {
 
     private static final Logger log = LoggerFactory.getLogger(DatabaseImportExportService.class);
+
+    private static final String ENSURE_REFRESH_DDL = """
+            CREATE TABLE IF NOT EXISTS rodieja_db_refresh (
+              id TINYINT NOT NULL PRIMARY KEY DEFAULT 1,
+              imported_at DATETIME(3) NOT NULL,
+              source_filename VARCHAR(512) NOT NULL,
+              source_bytes BIGINT NULL,
+              source_sha256 CHAR(64) NULL,
+              imported_via VARCHAR(32) NOT NULL
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            """;
+
+    private static final String UPSERT_REFRESH = """
+            REPLACE INTO rodieja_db_refresh
+              (id, imported_at, source_filename, source_bytes, source_sha256, imported_via)
+            VALUES (1, ?, ?, ?, ?, ?)
+            """;
 
     private final IDatabaseImportExportRepository repository;
     private final DataSource dataSource;
@@ -73,11 +98,13 @@ public class DatabaseImportExportService implements IDatabaseImportExportService
         repository.runImportFullSql(saved);
         // DROP DATABASE invalidates open pooled connections — refresh so screens see restored data
         refreshConnectionPool();
+        recordRefreshProvenance(name, bytes.length, sha256Hex(bytes), "ui");
         Map<String, String> result = new LinkedHashMap<>();
         result.put("mode", "full");
         result.put("uploaded", saved.toString());
         result.put("mensaje", "Import completed");
         result.put("poolRefreshed", "true");
+        result.put("sourceFilename", name);
         return result;
     }
 
@@ -92,6 +119,7 @@ public class DatabaseImportExportService implements IDatabaseImportExportService
         out.put("exportDbPy", Files.isRegularFile(base.resolve("export_db.py")));
         out.put("importDbPy", Files.isRegularFile(base.resolve("import_db.py")));
         out.put("loadDataPy", Files.isRegularFile(base.resolve("load_data.py")));
+        out.put("lastRefresh", readRefreshProvenance());
         return out;
     }
 
@@ -114,6 +142,58 @@ public class DatabaseImportExportService implements IDatabaseImportExportService
             c.createStatement().execute("SELECT 1");
         } catch (SQLException e) {
             log.warn("[DB ImportExport] Post-import connectivity check failed: {}", e.getMessage());
+        }
+    }
+
+    private void recordRefreshProvenance(String filename, long bytes, String sha256, String via) {
+        try (Connection c = dataSource.getConnection();
+             Statement ensure = c.createStatement();
+             PreparedStatement ps = c.prepareStatement(UPSERT_REFRESH)) {
+            ensure.execute(ENSURE_REFRESH_DDL);
+            ps.setTimestamp(1, Timestamp.from(Instant.now()));
+            ps.setString(2, filename);
+            ps.setLong(3, bytes);
+            ps.setString(4, sha256);
+            ps.setString(5, via);
+            ps.executeUpdate();
+            log.info("[DB ImportExport] Provenance recorded: file={} via={}", filename, via);
+        } catch (SQLException e) {
+            log.warn("[DB ImportExport] Could not record provenance: {}", e.getMessage());
+        }
+    }
+
+    private Map<String, Object> readRefreshProvenance() {
+        String sql = """
+                SELECT imported_at, source_filename, source_bytes, source_sha256, imported_via
+                FROM rodieja_db_refresh WHERE id = 1
+                """;
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            if (!rs.next()) {
+                return null;
+            }
+            Map<String, Object> row = new LinkedHashMap<>();
+            Timestamp at = rs.getTimestamp("imported_at");
+            row.put("importedAt", at != null ? at.toInstant().toString() : null);
+            row.put("sourceFilename", rs.getString("source_filename"));
+            long bytes = rs.getLong("source_bytes");
+            row.put("sourceBytes", rs.wasNull() ? null : bytes);
+            row.put("sourceSha256", rs.getString("source_sha256"));
+            row.put("importedVia", rs.getString("imported_via"));
+            return row;
+        } catch (SQLException e) {
+            log.debug("[DB ImportExport] No provenance yet: {}", e.getMessage());
+            return null;
+        }
+    }
+
+    private static String sha256Hex(byte[] bytes) {
+        try {
+            byte[] dig = MessageDigest.getInstance("SHA-256").digest(bytes);
+            return HexFormat.of().formatHex(dig);
+        } catch (NoSuchAlgorithmException e) {
+            return null;
         }
     }
 
