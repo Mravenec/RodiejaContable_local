@@ -5,7 +5,7 @@
 | Id | 2 |
 | Slug | env-export-prefix |
 | Status | in_progress |
-| Progress | **16%** (0/3 in summarize · column + checklist) |
+| Progress | **21%** (0/3 in summarize · column + checklist) |
 | Color | #b45309 |
 
 ## Board
@@ -27,11 +27,11 @@ This folder is the **operational** board (claims, checklist, %). There is no `.a
 
 ### 1. doing
 
-- `ROD-2-2` Backend/export_db: stamp PREFIX_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz _(role:backend)_
+_empty_
 
 ### 2. testing
 
-_empty_
+- `ROD-2-2` Backend/export_db: stamp PREFIX_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz _(role:backend)_
 
 ### 3. smoke-local
 

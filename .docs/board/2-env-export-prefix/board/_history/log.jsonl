@@ -20,3 +20,5 @@
 {"at":"2026-12-11T03:43:23.293Z","type":"move","issueId":"ROD-2-1","from":"testing","to":"smoke-local","reason":"AI testing passed; awaiting human smoke-local"}
 {"at":"2026-12-11T03:43:26.328Z","type":"claim","issueId":"ROD-2-2","agent":"Auto"}
 {"at":"2026-12-11T03:43:33.973Z","type":"checklist","issueId":"ROD-2-2","item":"1"}
+{"at":"2026-12-11T03:43:36.085Z","type":"move","issueId":"ROD-2-2","from":"doing","to":"testing","reason":"backend+export_db prefix stamp on ticket worktree"}
+{"at":"2026-12-11T03:43:36.376Z","type":"checklist","issueId":"ROD-2-2","item":"2"}
