@@ -49,8 +49,13 @@ function chainIndex(col) {
 }
 
 function cardKind(ctx) {
-  const title = String(ctx.title || ctx.issue?.title || "");
-  const role = String(ctx.role || ctx.issue?.role || "");
+  // board.mjs passes { meta: issue.meta, … } — not flat title/role
+  const title = String(
+    ctx.title || ctx.issue?.title || ctx.meta?.title || ""
+  );
+  const role = String(
+    ctx.role || ctx.issue?.role || ctx.meta?.role || ""
+  );
   const isFeatureCard = /^feature\//i.test(title);
   const isProductTicket =
     !isFeatureCard &&
@@ -230,7 +235,7 @@ export function testingHints(role) {
       "smoke-local = HUMAN once on feature/{n}-{slug} Local _epic — never per product ticket",
       "qa-* = ONLY the feature/{n}-{slug} card (never product tickets)",
       "done = product tickets park ONLY after feature qa-uat",
-      "next-release = feature/{n}-{slug} cards only when ≥2; else production",
+      "after qa-uat: count this feature + board 9 next-release + other UAT-green feature/{} → 1=production, ≥2=next-release then release/{MM.DD}",
       "NEVER put product tickets in smoke-local; NEVER jump testing → done",
       "Epic 0 was pipeline-build exception; steady state follows promote-unified-feature spec",
     ];
@@ -270,7 +275,7 @@ export function summaryProfile() {
       },
       {
         term: "next-release",
-        def: "Queue of feature/{n}-{slug} cards only when ≥2 features wait for release/{MM.DD}.",
+        def: "Board col 9: batch queue of feature/{n}-{slug} only. After qa-uat count this+queue+other UAT-green features; 1→production (skip), ≥2→park here until human cuts release/{MM.DD}. UI 0 = empty (normal for single land).",
       },
       {
         term: "production",
