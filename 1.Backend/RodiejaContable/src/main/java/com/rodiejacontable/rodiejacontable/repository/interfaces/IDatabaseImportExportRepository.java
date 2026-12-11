@@ -11,9 +11,6 @@ public interface IDatabaseImportExportRepository {
     /** Absolute path to {@code 0.BaseDeDatos}. */
     Path getBaseDir();
 
-    /** Env stamp for downloads: {@code LOCAL}|{@code DEV}|{@code STG}|{@code UAT}|{@code PROD}. */
-    String getExportPrefix();
-
     /**
      * Run {@code export_db.py}; returns paths of generated files.
      * Key {@code full} is the portable {@code .sql.gz}.
