@@ -666,12 +666,23 @@ async function cmdMove(config, argv) {
     issues: epicIssues,
   };
 
+  if (typeof harness.canAdvanceColumn === "function") {
+    const advance = await harness.canAdvanceColumn(
+      { ...ctx, reason },
+      target.id
+    );
+    if (!advance.ok) throw new Error(advance.reason);
+  }
   if (target.id === "testing") {
     const gate = await harness.canMoveToTesting(ctx);
     if (!gate.ok) throw new Error(gate.reason);
   }
   if (target.id === "done") {
-    const gate = await harness.canMoveToDone({ ...ctx, column: issue.column });
+    const gate = await harness.canMoveToDone({
+      ...ctx,
+      column: issue.column,
+      reason,
+    });
     if (!gate.ok) throw new Error(gate.reason);
     // Orchestrator promote tickets may park from qa-* without a ticket worktree.
     if (issue.meta?.role !== "orchestrator") {

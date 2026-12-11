@@ -1,6 +1,6 @@
 # Agent cheatsheet
 
-**Steady state:** human **`smoke-local` per ticket** → env QA of **`feature/{n}-{slug}`** → tickets to **`done`** → feature card in **`next-release`** → `production` → **`completed`** → `summarize`. Epic 0 was the pipeline-build exception.  
+**Steady state (never skip):** tickets → human **`smoke-local`** → **`local-ready`** (integrate + board card **`feature/{n}-{slug}`** + **prune all `ticket/…`**) → human **Local smoke of the feature** (`_epic`) → **then** that feature walks `qa-development` → `qa-stage` → human **`qa-uat`** → tickets **`done`** / feature **`next-release`** → `production` → **`completed`** → `summarize`. Do **not** put product tickets in `qa-*`, promote while ticket branches remain, or skip Local feature smoke. Epic 0 was the only pipeline-build exception.  
 **Never delete** `features/development|stage|UAT`. Ask human for `release/{MM.DD}`; refresh local DBs after land; then delete ephemeral `feature/…`.
 
 ```bash

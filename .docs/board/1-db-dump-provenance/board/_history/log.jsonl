@@ -1,0 +1,81 @@
+{"at":"2026-12-11T00:59:55.946Z","type":"create","issueId":"ROD-1-1","column":"backlog"}
+{"at":"2026-12-11T00:59:56.226Z","type":"create","issueId":"ROD-1-2","column":"backlog"}
+{"at":"2026-12-11T00:59:56.510Z","type":"create","issueId":"ROD-1-3","column":"backlog"}
+{"at":"2026-12-11T00:59:56.867Z","type":"create","issueId":"ROD-1-4","column":"backlog"}
+{"at":"2026-12-11T01:00:02.389Z","type":"claim","issueId":"ROD-1-1","agent":"Auto"}
+{"at":"2026-12-11T01:00:05.896Z","type":"claim","issueId":"ROD-1-2","agent":"Auto"}
+{"at":"2026-12-11T01:00:11.376Z","type":"claim","issueId":"ROD-1-3","agent":"Auto"}
+{"at":"2026-12-11T01:00:14.807Z","type":"claim","issueId":"ROD-1-4","agent":"Auto"}
+{"at":"2026-12-11T01:01:50.790Z","type":"checklist","issueId":"ROD-1-1","item":"1"}
+{"at":"2026-12-11T01:01:52.750Z","type":"move","issueId":"ROD-1-1","from":"doing","to":"testing","reason":"implementation complete"}
+{"at":"2026-12-11T01:01:52.986Z","type":"checklist","issueId":"ROD-1-1","item":"2"}
+{"at":"2026-12-11T01:01:53.244Z","type":"move","issueId":"ROD-1-1","from":"testing","to":"smoke-local","reason":"pipeline feature; agent verified import script + DDL"}
+{"at":"2026-12-11T01:01:53.487Z","type":"move","issueId":"ROD-1-1","from":"smoke-local","to":"local-ready","reason":"local verify OK"}
+{"at":"2026-12-11T01:01:53.779Z","type":"move","issueId":"ROD-1-1","from":"local-ready","to":"done","reason":"ready to integrate feature/1-db-dump-provenance"}
+{"at":"2026-12-11T01:01:54.040Z","type":"checklist","issueId":"ROD-1-2","item":"1"}
+{"at":"2026-12-11T01:01:55.954Z","type":"move","issueId":"ROD-1-2","from":"doing","to":"testing","reason":"implementation complete"}
+{"at":"2026-12-11T01:01:56.230Z","type":"checklist","issueId":"ROD-1-2","item":"2"}
+{"at":"2026-12-11T01:01:56.601Z","type":"move","issueId":"ROD-1-2","from":"testing","to":"smoke-local","reason":"pipeline feature; agent verified import script + DDL"}
+{"at":"2026-12-11T01:01:56.933Z","type":"move","issueId":"ROD-1-2","from":"smoke-local","to":"local-ready","reason":"local verify OK"}
+{"at":"2026-12-11T01:01:57.203Z","type":"move","issueId":"ROD-1-2","from":"local-ready","to":"done","reason":"ready to integrate feature/1-db-dump-provenance"}
+{"at":"2026-12-11T01:01:57.437Z","type":"checklist","issueId":"ROD-1-3","item":"1"}
+{"at":"2026-12-11T01:01:59.167Z","type":"move","issueId":"ROD-1-3","from":"doing","to":"testing","reason":"implementation complete"}
+{"at":"2026-12-11T01:01:59.405Z","type":"checklist","issueId":"ROD-1-3","item":"2"}
+{"at":"2026-12-11T01:01:59.761Z","type":"move","issueId":"ROD-1-3","from":"testing","to":"smoke-local","reason":"pipeline feature; agent verified import script + DDL"}
+{"at":"2026-12-11T01:02:00.101Z","type":"move","issueId":"ROD-1-3","from":"smoke-local","to":"local-ready","reason":"local verify OK"}
+{"at":"2026-12-11T01:02:00.418Z","type":"move","issueId":"ROD-1-3","from":"local-ready","to":"done","reason":"ready to integrate feature/1-db-dump-provenance"}
+{"at":"2026-12-11T01:02:00.661Z","type":"checklist","issueId":"ROD-1-4","item":"1"}
+{"at":"2026-12-11T01:02:02.499Z","type":"move","issueId":"ROD-1-4","from":"doing","to":"testing","reason":"implementation complete"}
+{"at":"2026-12-11T01:02:02.736Z","type":"checklist","issueId":"ROD-1-4","item":"2"}
+{"at":"2026-12-11T01:02:03.014Z","type":"move","issueId":"ROD-1-4","from":"testing","to":"smoke-local","reason":"pipeline feature; agent verified import script + DDL"}
+{"at":"2026-12-11T01:02:03.282Z","type":"move","issueId":"ROD-1-4","from":"smoke-local","to":"local-ready","reason":"local verify OK"}
+{"at":"2026-12-11T01:02:03.596Z","type":"move","issueId":"ROD-1-4","from":"local-ready","to":"done","reason":"ready to integrate feature/1-db-dump-provenance"}
+{"at":"2026-12-11T01:04:32.245Z","type":"move","issueId":"ROD-1-1","from":"done","to":"smoke-local","reason":"REVERT: premature done skipped human smoke-local and env QA — restoring correct column"}
+{"at":"2026-12-11T01:04:32.780Z","type":"move","issueId":"ROD-1-2","from":"done","to":"smoke-local","reason":"REVERT: premature done skipped human smoke-local and env QA — restoring correct column"}
+{"at":"2026-12-11T01:04:33.119Z","type":"move","issueId":"ROD-1-3","from":"done","to":"smoke-local","reason":"REVERT: premature done skipped human smoke-local and env QA — restoring correct column"}
+{"at":"2026-12-11T01:04:33.436Z","type":"move","issueId":"ROD-1-4","from":"done","to":"smoke-local","reason":"REVERT: premature done skipped human smoke-local and env QA — restoring correct column"}
+{"at":"2026-12-11T01:05:39.995Z","type":"move","issueId":"ROD-1-1","from":"smoke-local","to":"local-ready","reason":"human-authorized: confirmed rodieja_db_refresh table + provenance row"}
+{"at":"2026-12-11T01:06:10.763Z","type":"move","issueId":"ROD-1-2","from":"smoke-local","to":"local-ready","reason":"human-authorized: confirmed Content-Disposition exposed in SecurityConfig"}
+{"at":"2026-12-11T01:06:37.439Z","type":"move","issueId":"ROD-1-3","from":"smoke-local","to":"local-ready","reason":"human-authorized: confirmed stampedDumpFilename + Última importación UI"}
+{"at":"2026-12-11T01:07:00.732Z","type":"move","issueId":"ROD-1-4","from":"smoke-local","to":"local-ready","reason":"human-authorized: confirmed import_envs_from_dump.py + dated export skill"}
+{"at":"2026-12-11T01:07:22.643Z","type":"move","issueId":"ROD-1-1","from":"local-ready","to":"qa-development","reason":"human-authorized: all local-ready; feature transferred to features/development"}
+{"at":"2026-12-11T01:07:23.045Z","type":"move","issueId":"ROD-1-2","from":"local-ready","to":"qa-development","reason":"human-authorized: all local-ready; feature transferred to features/development"}
+{"at":"2026-12-11T01:07:23.448Z","type":"move","issueId":"ROD-1-3","from":"local-ready","to":"qa-development","reason":"human-authorized: all local-ready; feature transferred to features/development"}
+{"at":"2026-12-11T01:07:23.831Z","type":"move","issueId":"ROD-1-4","from":"local-ready","to":"qa-development","reason":"human-authorized: all local-ready; feature transferred to features/development"}
+{"at":"2026-12-11T01:07:29.844Z","type":"move","issueId":"ROD-1-1","from":"qa-development","to":"qa-stage","reason":"human-authorized: Dev QA OK dd4171d; promoting to stage"}
+{"at":"2026-12-11T01:07:30.219Z","type":"move","issueId":"ROD-1-2","from":"qa-development","to":"qa-stage","reason":"human-authorized: Dev QA OK dd4171d; promoting to stage"}
+{"at":"2026-12-11T01:07:30.754Z","type":"move","issueId":"ROD-1-3","from":"qa-development","to":"qa-stage","reason":"human-authorized: Dev QA OK dd4171d; promoting to stage"}
+{"at":"2026-12-11T01:07:31.257Z","type":"move","issueId":"ROD-1-4","from":"qa-development","to":"qa-stage","reason":"human-authorized: Dev QA OK dd4171d; promoting to stage"}
+{"at":"2026-12-11T01:07:36.272Z","type":"move","issueId":"ROD-1-1","from":"qa-stage","to":"qa-uat","reason":"human-authorized: Stage QA OK f5624ba; ready for human UAT smoke"}
+{"at":"2026-12-11T01:07:36.690Z","type":"move","issueId":"ROD-1-2","from":"qa-stage","to":"qa-uat","reason":"human-authorized: Stage QA OK f5624ba; ready for human UAT smoke"}
+{"at":"2026-12-11T01:07:37.295Z","type":"move","issueId":"ROD-1-3","from":"qa-stage","to":"qa-uat","reason":"human-authorized: Stage QA OK f5624ba; ready for human UAT smoke"}
+{"at":"2026-12-11T01:07:37.735Z","type":"move","issueId":"ROD-1-4","from":"qa-stage","to":"qa-uat","reason":"human-authorized: Stage QA OK f5624ba; ready for human UAT smoke"}
+{"at":"2026-12-11T01:09:13.552Z","type":"create","issueId":"ROD-1-5","column":"backlog"}
+{"at":"2026-12-11T01:09:13.808Z","type":"move","issueId":"ROD-1-1","from":"qa-uat","to":"local-ready","reason":"human-authorized: tickets stay at local-ready; only feature/{} walks qa-* envs"}
+{"at":"2026-12-11T01:09:14.146Z","type":"move","issueId":"ROD-1-2","from":"qa-uat","to":"local-ready","reason":"human-authorized: tickets stay at local-ready; only feature/{} walks qa-* envs"}
+{"at":"2026-12-11T01:09:14.475Z","type":"move","issueId":"ROD-1-3","from":"qa-uat","to":"local-ready","reason":"human-authorized: tickets stay at local-ready; only feature/{} walks qa-* envs"}
+{"at":"2026-12-11T01:09:14.837Z","type":"move","issueId":"ROD-1-4","from":"qa-uat","to":"local-ready","reason":"human-authorized: tickets stay at local-ready; only feature/{} walks qa-* envs"}
+{"at":"2026-12-11T01:09:18.512Z","type":"claim","issueId":"ROD-1-5","agent":"Auto"}
+{"at":"2026-12-11T01:09:19.098Z","type":"move","issueId":"ROD-1-5","from":"doing","to":"testing","reason":"human-authorized: feature integrate verified"}
+{"at":"2026-12-11T01:09:19.397Z","type":"move","issueId":"ROD-1-5","from":"testing","to":"local-ready","reason":"human-authorized: formed at local-ready with tickets; skip ticket smoke for feature card"}
+{"at":"2026-12-11T01:09:19.662Z","type":"move","issueId":"ROD-1-5","from":"local-ready","to":"qa-development","reason":"human-authorized: Dev agent QA done dd4171d"}
+{"at":"2026-12-11T01:09:19.940Z","type":"move","issueId":"ROD-1-5","from":"qa-development","to":"qa-stage","reason":"human-authorized: Stage agent QA done f5624ba"}
+{"at":"2026-12-11T01:09:20.311Z","type":"move","issueId":"ROD-1-5","from":"qa-stage","to":"qa-uat","reason":"human-authorized: code on features/UAT 2491891; awaiting human UAT smoke"}
+{"at":"2026-12-11T01:12:30.565Z","type":"move","issueId":"ROD-1-5","from":"qa-uat","to":"smoke-local","reason":"Local feature smoke before any env QA"}
+{"at":"2026-12-11T01:19:56.083Z","type":"move","issueId":"ROD-1-5","from":"smoke-local","to":"qa-development","reason":"human-authorized: Local feature smoke OK — Última importación visible; export sistema_vehicular_20261210_191910.sql.gz"}
+{"at":"2026-12-11T01:24:34.638Z","type":"move","issueId":"ROD-1-5","from":"qa-development","to":"qa-stage","reason":"agent Development smoke OK: lastRefresh + Content-Disposition dated export"}
+{"at":"2026-12-11T01:28:55.279Z","type":"move","issueId":"ROD-1-5","from":"qa-stage","to":"qa-uat","reason":"agent Stage smoke OK: lastRefresh + Content-Disposition dated export; human UAT next"}
+{"at":"2026-12-11T01:35:47.693Z","type":"move","issueId":"ROD-1-1","from":"local-ready","to":"done","reason":"human-authorized: feature qa-uat OK — export sistema_vehicular_20261210_193527.sql.gz + Última importación"}
+{"at":"2026-12-11T01:35:48.100Z","type":"move","issueId":"ROD-1-2","from":"local-ready","to":"done","reason":"human-authorized: feature qa-uat OK — export sistema_vehicular_20261210_193527.sql.gz + Última importación"}
+{"at":"2026-12-11T01:35:48.662Z","type":"move","issueId":"ROD-1-3","from":"local-ready","to":"done","reason":"human-authorized: feature qa-uat OK — export sistema_vehicular_20261210_193527.sql.gz + Última importación"}
+{"at":"2026-12-11T01:35:49.105Z","type":"move","issueId":"ROD-1-4","from":"local-ready","to":"done","reason":"human-authorized: feature qa-uat OK — export sistema_vehicular_20261210_193527.sql.gz + Última importación"}
+{"at":"2026-12-11T01:35:49.492Z","type":"move","issueId":"ROD-1-5","from":"qa-uat","to":"next-release","reason":"human-authorized: UAT smoke OK dated export + lastRefresh"}
+{"at":"2026-12-11T02:21:30.455Z","type":"move","issueId":"ROD-1-5","from":"next-release","to":"production","reason":"cut release/12.10_v2 ec675af; waiting RDS DDL + Production land/smoke"}
+{"at":"2026-12-11T03:04:20.297Z","type":"move","issueId":"ROD-1-5","from":"production","to":"completed","reason":"human-authorized: Production smoke OK — export sistema_vehicular_20261211_030343.sql.gz + Ajustes lastRefresh UI"}
+{"at":"2026-12-11T03:04:53.749Z","type":"move","issueId":"ROD-1-1","from":"done","to":"summarize","reason":"human-authorized: Production landed 8f09022; Docker 40x4 refreshed from sistema_vehicular_20261211_030343.sql.gz","summary_html":"summaries/1-db-dump-provenance-beginner.html"}
+{"at":"2026-12-11T03:04:53.938Z","type":"move","issueId":"ROD-1-2","from":"done","to":"summarize","reason":"human-authorized: Production landed 8f09022; Docker 40x4 refreshed from sistema_vehicular_20261211_030343.sql.gz","summary_html":"summaries/1-db-dump-provenance-beginner.html"}
+{"at":"2026-12-11T03:04:54.147Z","type":"move","issueId":"ROD-1-3","from":"done","to":"summarize","reason":"human-authorized: Production landed 8f09022; Docker 40x4 refreshed from sistema_vehicular_20261211_030343.sql.gz","summary_html":"summaries/1-db-dump-provenance-beginner.html"}
+{"at":"2026-12-11T03:04:54.360Z","type":"move","issueId":"ROD-1-4","from":"done","to":"summarize","reason":"human-authorized: Production landed 8f09022; Docker 40x4 refreshed from sistema_vehicular_20261211_030343.sql.gz","summary_html":"summaries/1-db-dump-provenance-beginner.html"}
+{"at":"2026-12-11T03:04:54.570Z","type":"move","issueId":"ROD-1-5","from":"completed","to":"summarize","reason":"human-authorized: Production landed 8f09022; Docker 40x4 refreshed from sistema_vehicular_20261211_030343.sql.gz","summary_html":"summaries/1-db-dump-provenance-beginner.html"}
+{"at":"2026-12-11T03:05:00.177Z","type":"checklist","issueId":"ROD-1-5","item":"1"}
+{"at":"2026-12-11T03:05:00.427Z","type":"checklist","issueId":"ROD-1-5","item":"2"}

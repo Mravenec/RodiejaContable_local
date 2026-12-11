@@ -1,14 +1,31 @@
 ---
-description: Tickets end in done; feature/{} goes next-release → production → completed
+description: local-ready forms feature/{}; only feature card walks qa-*; tickets stay out of qa-*
 globs:
 alwaysApply: true
 ---
 
 # Promote unified feature only
 
-1. `ticket/…` = Local → AI testing → **human smoke-local per ticket** → env QA of the unified feature → park in **`done`**.
-2. Integrate → **`feature/{n}-{slug}`** card in **`next-release`** (not env tickets).
-3. `production` → **`completed`** → `summarize`.
-4. Never smoke `ticket/…` on Dev/Stage/UAT.
+## Product tickets
 
-Epic 0 was the one-time pipeline-build exception. Spec: `RodiejaContable_Deployment/.agents/specs/promote-unified-feature.md`.
+`doing` → `testing` → **`smoke-local` (human, per ticket)** → **`local-ready`**.
+
+Do **not** move product tickets into `qa-development` / `qa-stage` / `qa-uat`.
+
+## At local-ready (all product tickets ready)
+
+1. `worktree-integrate` → git **`feature/{n}-{slug}`** + **prune all `ticket/…` worktrees and branches**
+2. Board card titled **`feature/{n}-{slug}`** (this is the “+ feature/…” unit)
+3. Confirm `git branch` / `git worktree list` show **no** `ticket/…` — only `feature/{n}-{slug}` (`_epic`)
+4. **Human smoke-local of the feature on Local** (`_epic`, 8080/3000) — before any env
+5. Then feature card: `qa-development` → `qa-stage` → **`qa-uat` (human)**
+6. After UAT: tickets → **`done`**; feature → **`next-release`** → `production` → `completed` → `summarize`
+
+## Forbidden
+
+- Env smoke of `ticket/…` or promoting while ticket worktrees/branches still exist
+- Dev smoke before feature card + integrate + ticket prune
+- `--force` past human gates without `human-authorized` in `--reason`
+- Treating new epics like epic 0
+
+Spec: `RodiejaContable_Deployment/.agents/specs/promote-unified-feature.md` · `board-column-order.md`

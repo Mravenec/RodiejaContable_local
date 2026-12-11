@@ -1,24 +1,21 @@
 ---
-description: Human smoke steps must say Open this URL / Run this command before fences
+description: Human smoke/gates — one action, one paragraph, explain Production risk
 globs:
 alwaysApply: true
 ---
 
 # Human smoke instructions
 
-For `smoke-local`, `qa-uat`, and Production:
+For `smoke-local`, `qa-uat`, Production (EC2/DDL/smoke), and Production DB export:
 
-1. **One** short paragraph per message.
-2. Start with an explicit action: **Open this URL:**, **Click:**, or **Run this command:**
-3. Put the URL, click target, or command in a fenced block immediately after.
-4. Never send a bare URL/command with no lead-in sentence.
-5. **UI when the product can; console when it must.** Prefer admin UI over EC2 shell when both work (especially Production DB export — see `production-db-export-gui`).
-6. After epic **100% summarize**, Local `main` publish uses **`local-main-handoff`** (propose `git add . && git commit -m "…" && git push origin main` — never run it).
+1. **Exactly one** human action per message — never stack pull + DDL + rebuild + smoke.
+2. **At most one short paragraph** of prose (no multi-step lists for the human).
+3. Start with **Open this URL:**, **Click:**, or **Run this command:** (or a single yes/no).
+4. One fenced block with the single URL / click target / command.
+5. Wait for the human before the next instruction.
+6. **UI when the product can; console when it must** (Production DB export → `production-db-export-gui`).
+7. For Production / EC2 / RDS / `git reset --hard` / rebuild / restart: same paragraph must cover **Qué hace / Qué no hace / Riesgo o downtime**, then the labeled fence (see deployment spec `human-smoke-instructions.md`).
+8. Never skip `smoke-local` / `qa-uat` / `production` without `human-authorized`. See `promote-unified-feature`.
+9. After epic **100% summarize**, Local `main` publish uses **`local-main-handoff`** (propose only; never run).
 
-Example:
-
-Open this URL and confirm you see the `release/12.10` branch:
-
-```text
-https://github.com/Mravenec/RodiejaContable/tree/release/12.10
-```
+Canonical: `RodiejaContable_Deployment/.agents/specs/human-smoke-instructions.md`.
