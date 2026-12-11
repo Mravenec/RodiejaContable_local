@@ -1,16 +1,16 @@
 {
   "idle_ms": 180000,
-  "started_at": "2026-12-11T05:17:25.339Z",
+  "started_at": "2026-12-11T05:41:46.760Z",
   "finished_at": null,
   "issues": {
-    "ROD-4-1": {
+    "ROD-4-2": {
       "active_ms": 0,
       "paused": false,
       "open": {
-        "start": "2026-12-11T05:17:25.339Z",
-        "last": "2026-12-11T05:17:56.164Z",
-        "agent": "Auto",
-        "event": "move"
+        "start": "2026-12-11T05:41:46.760Z",
+        "last": "2026-12-11T05:41:47.101Z",
+        "agent": null,
+        "event": "checklist"
       },
       "segments": []
     }

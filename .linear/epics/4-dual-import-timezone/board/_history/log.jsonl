@@ -1,0 +1,20 @@
+{"at":"2026-12-11T05:17:20.908Z","type":"create","issueId":"ROD-4-1","column":"backlog"}
+{"at":"2026-12-11T05:17:25.337Z","type":"claim","issueId":"ROD-4-1","agent":"Auto"}
+{"at":"2026-12-11T05:17:47.260Z","type":"checklist","issueId":"ROD-4-1","item":"1"}
+{"at":"2026-12-11T05:17:50.212Z","type":"move","issueId":"ROD-4-1","from":"doing","to":"testing"}
+{"at":"2026-12-11T05:17:50.633Z","type":"checklist","issueId":"ROD-4-1","item":"2"}
+{"at":"2026-12-11T05:17:56.161Z","type":"move","issueId":"ROD-4-1","from":"testing","to":"local-ready","reason":"AI testing passed; ticket parked local-ready for integrate"}
+{"at":"2026-12-11T05:18:18.423Z","type":"create","issueId":"ROD-4-2","column":"backlog"}
+{"at":"2026-12-11T05:18:31.052Z","type":"move","issueId":"ROD-4-2","from":"backlog","to":"doing","reason":"feature card after integrate → smoke-local for human"}
+{"at":"2026-12-11T05:18:31.429Z","type":"move","issueId":"ROD-4-2","from":"doing","to":"testing","reason":"feature card after integrate → smoke-local for human"}
+{"at":"2026-12-11T05:18:32.139Z","type":"move","issueId":"ROD-4-2","from":"testing","to":"smoke-local","reason":"feature card after integrate → smoke-local for human"}
+{"at":"2026-12-11T05:28:40.750Z","type":"move","issueId":"ROD-4-2","from":"smoke-local","to":"qa-development","reason":"human-authorized: Local feature smoke OK on _epic — UTC 5:09 a.m. matches dump stamp 050902; viewer 10 dic 11:09 p.m. GMT-6"}
+{"at":"2026-12-11T05:29:56.447Z","type":"move","issueId":"ROD-4-2","from":"qa-development","to":"qa-stage","reason":"Dev agent QA OK: features/development@0ea62d6 parseDumpStampUtc + UTC provenance; BE8084 FE3001 compiled"}
+{"at":"2026-12-11T05:30:15.970Z","type":"move","issueId":"ROD-4-2","from":"qa-stage","to":"qa-uat","reason":"Stage tip pushed with dual TZ; agent Stage file verify OK; UAT ready for human"}
+{"at":"2026-12-11T05:32:27.979Z","type":"move","issueId":"ROD-4-1","from":"local-ready","to":"done","reason":"human-authorized: feature qa-uat OK — dual UTC+viewer TZ matches dump stamp"}
+{"at":"2026-12-11T05:32:28.384Z","type":"move","issueId":"ROD-4-2","from":"qa-uat","to":"production","reason":"human-authorized: UAT smoke OK; ready count=1 skip next-release → production"}
+{"at":"2026-12-11T05:41:31.264Z","type":"move","issueId":"ROD-4-2","from":"production","to":"completed","reason":"human-authorized: Prod smoke OK — Ajustes Base de datos loads; sin registro aún expected on Prod (no import provenance)"}
+{"at":"2026-12-11T05:41:46.759Z","type":"checklist","issueId":"ROD-4-2","item":"1"}
+{"at":"2026-12-11T05:41:47.098Z","type":"checklist","issueId":"ROD-4-2","item":"2"}
+{"at":"2026-12-11T05:41:47.502Z","type":"move","issueId":"ROD-4-1","from":"done","to":"summarize","reason":"human-authorized: Prod+Local land closing","summary_html":"summaries/4-dual-import-timezone-beginner.html"}
+{"at":"2026-12-11T05:41:47.823Z","type":"move","issueId":"ROD-4-2","from":"completed","to":"summarize","reason":"human-authorized: Prod+Local land closing","summary_html":"summaries/4-dual-import-timezone-beginner.html"}

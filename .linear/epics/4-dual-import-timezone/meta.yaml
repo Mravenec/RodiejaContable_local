@@ -1,0 +1,9 @@
+id: 4
+slug: dual-import-timezone
+title: "Última importación: UTC + zona del navegador"
+color: "#b45309"
+status: completed
+created_at: "2026-12-11T05:17:20.666Z"
+updated_at: "2026-12-11T05:41:47.844Z"
+summary_html: summaries/4-dual-import-timezone-beginner.html
+summary_updated_at: "2026-12-11T05:41:48.034Z"

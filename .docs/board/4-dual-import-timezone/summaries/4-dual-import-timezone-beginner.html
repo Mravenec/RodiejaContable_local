@@ -142,18 +142,18 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   </div>
   <h1>Última importación: UTC + zona del navegador</h1>
   <p>This page is a study guide for the epic. Tickets must show <strong>this work’s</strong> compact code, commands, and results — not the same glossary copied from every other summary. Dark windows are artifacts to study.</p>
-  <p class="small" style="opacity:.85;">Slug <code>dual-import-timezone</code> · 0/1 in summarize · Generated 2026-12-11T05:17:56.202Z · active work <strong>30s</strong> (elapsed 30s)</p>
+  <p class="small" style="opacity:.85;">Slug <code>dual-import-timezone</code> · 0/2 in summarize · Generated 2026-12-11T05:41:47.144Z · active work <strong>0s</strong> (elapsed 0s)</p>
 </header>
 
 <div class="card ok" id="time">
   <strong>Active work time</strong>
   <p>Counted only while the board sees work. Waiting for a Run / Approve click, overnight, or parked-in-done time is not included.</p>
   <ul>
-    <li>Active (calendar of working windows): <strong>30s</strong></li>
-    <li>Agent effort (sum of tickets): <strong>30s</strong></li>
-    <li>Elapsed wall (first work → last event): <strong>30s</strong></li>
+    <li>Active (calendar of working windows): <strong>0s</strong></li>
+    <li>Agent effort (sum of tickets): <strong>0s</strong></li>
+    <li>Elapsed wall (first work → last event): <strong>0s</strong></li>
   </ul>
-  <p class="small">Started 2026-12-11T05:17:25.339Z · idle gap 3 min</p>
+  <p class="small">Started 2026-12-11T05:41:46.760Z · idle gap 3 min</p>
 </div>
 
 <div class="card beginner" id="for-whom">
@@ -180,7 +180,8 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
     <a href="#time">Active time</a>
     <a href="#log">Epic work log</a>
     <a href="#tickets">Tickets (sections)</a>
-    <a href="#ROD-4-1">ROD-4-1 — Frontend: show importedAt as UTC + viewer timezone labels <span class="small">(local-ready)</span></a>
+    <a href="#ROD-4-1">ROD-4-1 — Frontend: show importedAt as UTC + viewer timezone labels <span class="small">(done)</span></a>
+<a href="#ROD-4-2">ROD-4-2 — feature/4-dual-import-timezone <span class="small">(completed)</span></a>
     <a href="#handoff">Git command + Supervisor / Manager</a>
     <a href="#faq">FAQ for beginners</a>
     <a href="#file">Where this file lives</a>
@@ -200,7 +201,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <p><strong>smoke-local</strong> — Human smoke ONCE on Local for the integrated feature/{n}-{slug} (_epic). Not per ticket. Unlocks Dev→Stage→UAT.</p>
 <p><strong>qa-development / qa-stage / qa-uat</strong> — Smoke unified feature/{n}-{slug} on features/{development,stage,UAT}. qa-uat is human.</p>
 <p><strong>done</strong> — Product tickets park here ONLY after feature qa-uat.</p>
-<p><strong>next-release</strong> — Board col 9: batch queue of feature/{n}-{slug} only. After qa-uat count this+queue+other UAT-green features; 1→production (skip), ≥2→park here until human cuts release/{MM.DD}. UI 0 = empty (normal for single land).</p>
+<p><strong>next-release</strong> — Board col 9: batch queue of feature/{n}-{slug}. After qa-uat: count, ASK human ship-alone vs hold here; UI 0 ≠ auto-ship. Hold → later release/{MM.DD}.</p>
 <p><strong>production</strong> — Human Production land of single feature/{} or release/{MM.DD} onto both mains.</p>
 </div>
 
@@ -237,6 +238,18 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <li class=""><code>2026-12-11T05:17:50.212Z</code> ROD-4-1 doing → testing</li>
 <li class=""><code>2026-12-11T05:17:50.633Z</code> checklist ROD-4-1</li>
 <li class="hist-bounce"><code>2026-12-11T05:17:56.161Z</code> ROD-4-1 testing → local-ready (AI testing passed; ticket parked local-ready for integrate)</li>
+<li class=""><code>2026-12-11T05:18:18.423Z</code> create ROD-4-2</li>
+<li class=""><code>2026-12-11T05:18:31.052Z</code> ROD-4-2 backlog → doing (feature card after integrate → smoke-local for human)</li>
+<li class=""><code>2026-12-11T05:18:31.429Z</code> ROD-4-2 doing → testing (feature card after integrate → smoke-local for human)</li>
+<li class="hist-bounce"><code>2026-12-11T05:18:32.139Z</code> ROD-4-2 testing → smoke-local (feature card after integrate → smoke-local for human)</li>
+<li class=""><code>2026-12-11T05:28:40.750Z</code> ROD-4-2 smoke-local → qa-development (human-authorized: Local feature smoke OK on _epic — UTC 5:09 a.m. matches dump stamp 050902; viewer 10 dic 11:09 p.m. GMT-6)</li>
+<li class=""><code>2026-12-11T05:29:56.447Z</code> ROD-4-2 qa-development → qa-stage (Dev agent QA OK: features/development@0ea62d6 parseDumpStampUtc + UTC provenance; BE8084 FE3001 compiled)</li>
+<li class=""><code>2026-12-11T05:30:15.970Z</code> ROD-4-2 qa-stage → qa-uat (Stage tip pushed with dual TZ; agent Stage file verify OK; UAT ready for human)</li>
+<li class=""><code>2026-12-11T05:32:27.979Z</code> ROD-4-1 local-ready → done (human-authorized: feature qa-uat OK — dual UTC+viewer TZ matches dump stamp)</li>
+<li class=""><code>2026-12-11T05:32:28.384Z</code> ROD-4-2 qa-uat → production (human-authorized: UAT smoke OK; ready count=1 skip next-release → production)</li>
+<li class=""><code>2026-12-11T05:41:31.264Z</code> ROD-4-2 production → completed (human-authorized: Prod smoke OK — Ajustes Base de datos loads; sin registro aún expected on Prod (no import provenance))</li>
+<li class=""><code>2026-12-11T05:41:46.759Z</code> checklist ROD-4-2</li>
+<li class=""><code>2026-12-11T05:41:47.098Z</code> checklist ROD-4-2</li>
   </ul>
 </div>
 
@@ -247,7 +260,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 
 <section class="ticket" id="ROD-4-1">
   <h2>ROD-4-1 — Frontend: show importedAt as UTC + viewer timezone labels</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:local-ready</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:frontend</span> · agent <code>Auto</code> · active <strong>30s</strong></p>
+  <p><span class="pill" style="background:var(--copper600)">column:done</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:frontend</span> · agent <code>Auto</code></p>
   <p class="small">Work folder (required after claim): <code>.worktrees/4-dual-import-timezone/ROD-4-1</code> · ticket branch <code>ticket/4-dual-import-timezone/ROD-4-1</code> · ships on <code>feature/4-dual-import-timezone</code> after integrate (one push).</p>
 
   <h3>Goal</h3>
@@ -284,6 +297,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class=""><code>2026-12-11T05:32:27.971Z moved local-ready → done (human-authorized: feature qa-uat OK — dual UTC+viewer TZ matches dump stamp)</code></li>
 <li class="hist-bounce"><code>2026-12-11T05:17:56.153Z moved testing → local-ready (AI testing passed; ticket parked local-ready for integrate)</code> <span class="pill pill-bounce">returned</span></li>
 <li class=""><code>2026-12-11T05:17:50.628Z checklist item 2 marked</code></li>
 <li class=""><code>2026-12-11T05:17:50.203Z moved doing → testing</code></li>
@@ -303,6 +317,65 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
     <span class="filepath">copy-paste</span><pre><code>cd 2.frontend/&lt;module_name&gt;</code></pre>
 <span class="filepath">copy-paste</span><pre><code>npm install</code></pre>
 <span class="filepath">copy-paste</span><pre><code>npm run build</code></pre>
+  </div>
+</section>
+
+<section class="ticket" id="ROD-4-2">
+  <h2>ROD-4-2 — feature/4-dual-import-timezone</h2>
+  <p><span class="pill" style="background:var(--copper600)">column:completed</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · active <strong>0s</strong></p>
+  <p class="small">Work folder (required after claim): <code>.worktrees/4-dual-import-timezone/ROD-4-2</code> · ticket branch <code>ticket/4-dual-import-timezone/ROD-4-2</code> · ships on <code>feature/4-dual-import-timezone</code> after integrate (one push).</p>
+
+  <h3>Goal</h3>
+  <div class="card ok">
+    <p>feature/4-dual-import-timezone</p>
+    <p class="small">Checklist progress: <strong>2/2</strong>.</p>
+  </div>
+
+  <h3>Role</h3>
+  <div class="card note">
+    <p>Creates the journey/epic/issues (all of them first on large briefs) and keeps next/claim healthy. Does not write product features.</p>
+  </div>
+
+  <h3>Checklist</h3>
+  <div class="card">
+    <ul class="checklist">
+<li class=""><strong>Step 1.</strong> Implement</li>
+<li class=""><strong>Step 2.</strong> Verify locally (in testing — after `move testing`)</li>
+    </ul>
+  </div>
+
+  <h3>What was built (this ticket)</h3>
+  <div class="card warn">
+  <p><strong>No layer evidence yet.</strong> This ticket has board history but no compact code/command/result windows. A beginner cannot see what changed; a senior cannot audit the layer. After each checklist item record evidence:</p>
+  <pre><code>node scripts/board.mjs evidence ROD-4-2 --title "…" --path "file" --lang sql --code-file … --command "…" --result-file …</code></pre>
+  <p class="small">Expected windows for role <code>orchestrator</code>:</p><ul><li>Journey or board snippet that defined the tickets</li></ul>
+</div>
+
+  <h3>Board history</h3>
+  <div class="card">
+    <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
+    <ul>
+<li class=""><code>2026-12-11T05:41:47.094Z checklist item 2 marked</code></li>
+<li class=""><code>2026-12-11T05:41:46.755Z checklist item 1 marked</code></li>
+<li class=""><code>2026-12-11T05:41:31.255Z moved production → completed (human-authorized: Prod smoke OK — Ajustes Base de datos loads; sin registro aún expected on Prod (no import provenance))</code></li>
+<li class=""><code>2026-12-11T05:32:28.374Z moved qa-uat → production (human-authorized: UAT smoke OK; ready count=1 skip next-release → production)</code></li>
+<li class=""><code>2026-12-11T05:30:15.962Z moved qa-stage → qa-uat (Stage tip pushed with dual TZ; agent Stage file verify OK; UAT ready for human)</code></li>
+<li class=""><code>2026-12-11T05:29:56.439Z moved qa-development → qa-stage (Dev agent QA OK: features/development@0ea62d6 parseDumpStampUtc + UTC provenance; BE8084 FE3001 compiled)</code></li>
+<li class=""><code>2026-12-11T05:28:40.743Z moved smoke-local → qa-development (human-authorized: Local feature smoke OK on _epic — UTC 5:09 a.m. matches dump stamp 050902; viewer 10 dic 11:09 p.m. GMT-6)</code></li>
+<li class="hist-bounce"><code>2026-12-11T05:18:32.133Z moved testing → smoke-local (feature card after integrate → smoke-local for human)</code> <span class="pill pill-bounce">returned</span></li>
+<li class=""><code>2026-12-11T05:18:31.419Z moved doing → testing (feature card after integrate → smoke-local for human)</code></li>
+<li class=""><code>2026-12-11T05:18:31.047Z moved backlog → doing (feature card after integrate → smoke-local for human)</code></li>
+<li class=""><code>2026-12-11T05:18:18.418Z created → backlog</code></li>
+    </ul>
+  </div>
+
+  <h3>How you can verify this ticket</h3>
+  <div class="card step">
+    <ul>
+<li>Confirm epic/journey files exist and issues have a blocked_by chain that matches layer order.</li>
+<li>Confirm this ticket reached done, then summarize only after every epic ticket is in done. Living HTML is under summaries/&lt;n&gt;-&lt;slug&gt;-beginner.html (Open living summary). Wrap-up: handoff records git + Supervisor / Manager.</li>
+    </ul>
+    
   </div>
 </section>
 
