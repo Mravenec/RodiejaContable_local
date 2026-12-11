@@ -1,0 +1,33 @@
+{"at":"2026-12-11T03:36:56.086Z","type":"create","issueId":"ROD-2-1","column":"backlog"}
+{"at":"2026-12-11T03:36:56.307Z","type":"create","issueId":"ROD-2-2","column":"backlog"}
+{"at":"2026-12-11T03:36:56.604Z","type":"create","issueId":"ROD-2-3","column":"backlog"}
+{"at":"2026-12-11T03:37:32.443Z","type":"move","issueId":"ROD-2-1","from":"backlog","to":"doing","reason":"implement env export prefix"}
+{"at":"2026-12-11T03:37:32.809Z","type":"move","issueId":"ROD-2-1","from":"doing","to":"testing","reason":"code on feature/2-env-export-prefix"}
+{"at":"2026-12-11T03:37:33.067Z","type":"move","issueId":"ROD-2-1","from":"testing","to":"smoke-local","reason":"await human Local smoke"}
+{"at":"2026-12-11T03:37:33.380Z","type":"move","issueId":"ROD-2-2","from":"backlog","to":"doing","reason":"implement env export prefix"}
+{"at":"2026-12-11T03:37:33.657Z","type":"move","issueId":"ROD-2-2","from":"doing","to":"testing","reason":"code on feature/2-env-export-prefix"}
+{"at":"2026-12-11T03:37:33.915Z","type":"move","issueId":"ROD-2-2","from":"testing","to":"smoke-local","reason":"await human Local smoke"}
+{"at":"2026-12-11T03:37:34.169Z","type":"move","issueId":"ROD-2-3","from":"backlog","to":"doing","reason":"implement env export prefix"}
+{"at":"2026-12-11T03:37:34.467Z","type":"move","issueId":"ROD-2-3","from":"doing","to":"testing","reason":"code on feature/2-env-export-prefix"}
+{"at":"2026-12-11T03:37:34.792Z","type":"move","issueId":"ROD-2-3","from":"testing","to":"smoke-local","reason":"await human Local smoke"}
+{"at":"2026-12-11T03:40:07.331Z","type":"move","issueId":"ROD-2-1","from":"smoke-local","to":"backlog","reason":"repair: rewind to ticket worktrees (skipped claim/worktree-add)"}
+{"at":"2026-12-11T03:40:08.012Z","type":"move","issueId":"ROD-2-2","from":"smoke-local","to":"backlog","reason":"repair: rewind to ticket worktrees (skipped claim/worktree-add)"}
+{"at":"2026-12-11T03:40:08.601Z","type":"move","issueId":"ROD-2-3","from":"smoke-local","to":"backlog","reason":"repair: rewind to ticket worktrees (skipped claim/worktree-add)"}
+{"at":"2026-12-11T03:41:42.723Z","type":"claim","issueId":"ROD-2-1","agent":"Auto"}
+{"at":"2026-12-11T03:41:59.253Z","type":"checklist","issueId":"ROD-2-1","item":"1"}
+{"at":"2026-12-11T03:42:10.023Z","type":"move","issueId":"ROD-2-1","from":"doing","to":"testing","reason":"config export-prefix on ticket worktree"}
+{"at":"2026-12-11T03:42:10.414Z","type":"checklist","issueId":"ROD-2-1","item":"2"}
+{"at":"2026-12-11T03:43:23.293Z","type":"move","issueId":"ROD-2-1","from":"testing","to":"smoke-local","reason":"AI testing passed; awaiting human smoke-local"}
+{"at":"2026-12-11T03:43:26.328Z","type":"claim","issueId":"ROD-2-2","agent":"Auto"}
+{"at":"2026-12-11T03:43:33.973Z","type":"checklist","issueId":"ROD-2-2","item":"1"}
+{"at":"2026-12-11T03:43:36.085Z","type":"move","issueId":"ROD-2-2","from":"doing","to":"testing","reason":"backend+export_db prefix stamp on ticket worktree"}
+{"at":"2026-12-11T03:43:36.376Z","type":"checklist","issueId":"ROD-2-2","item":"2"}
+{"at":"2026-12-11T03:43:38.184Z","type":"move","issueId":"ROD-2-2","from":"testing","to":"smoke-local","reason":"AI testing passed; awaiting human smoke-local"}
+{"at":"2026-12-11T03:44:05.750Z","type":"claim","issueId":"ROD-2-3","agent":"Auto"}
+{"at":"2026-12-11T03:44:10.193Z","type":"checklist","issueId":"ROD-2-3","item":"1"}
+{"at":"2026-12-11T03:44:12.969Z","type":"move","issueId":"ROD-2-3","from":"doing","to":"testing","reason":"frontend env prefix stamp on ticket worktree"}
+{"at":"2026-12-11T03:44:13.474Z","type":"checklist","issueId":"ROD-2-3","item":"2"}
+{"at":"2026-12-11T03:44:16.701Z","type":"move","issueId":"ROD-2-3","from":"testing","to":"smoke-local","reason":"AI testing passed; awaiting human smoke-local"}
+{"at":"2026-12-11T03:50:09.479Z","type":"move","issueId":"ROD-2-1","from":"smoke-local","to":"local-ready","reason":"human-authorized: confirmed Ajustes copy shows LOCAL_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz"}
+{"at":"2026-12-11T03:50:57.829Z","type":"move","issueId":"ROD-2-2","from":"smoke-local","to":"local-ready","reason":"human-authorized: download LOCAL_sistema_vehicular_20261210_215040.sql.gz confirmed"}
+{"at":"2026-12-11T03:50:58.352Z","type":"move","issueId":"ROD-2-3","from":"smoke-local","to":"local-ready","reason":"human-authorized: download LOCAL_sistema_vehicular_20261210_215040.sql.gz confirmed"}

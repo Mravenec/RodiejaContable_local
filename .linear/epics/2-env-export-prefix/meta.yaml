@@ -1,0 +1,9 @@
+id: 2
+slug: env-export-prefix
+title: Env-prefixed dump download names (LOCAL_/DEV_/STG_/UAT_/PROD_)
+color: "#b45309"
+status: in_progress
+created_at: "2026-12-11T03:36:55.908Z"
+updated_at: "2026-12-11T03:50:58.438Z"
+summary_html: summaries/2-env-export-prefix-beginner.html
+summary_updated_at: "2026-12-11T03:50:58.516Z"
