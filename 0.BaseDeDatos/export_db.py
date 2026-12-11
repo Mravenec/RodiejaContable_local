@@ -21,6 +21,8 @@ USER = os.environ.get("RODIEJA_DB_USER", "root")
 PASSWORD = os.environ.get("RODIEJA_DB_PASSWORD", "123456")
 HOST = os.environ.get("RODIEJA_DB_HOST", "")
 PORT = os.environ.get("RODIEJA_DB_PORT", "3306")
+# LOCAL | DEV | STG | UAT | PROD — download name PREFIX_sistema_vehicular_….sql.gz
+EXPORT_PREFIX = os.environ.get("RODIEJA_DB_EXPORT_PREFIX", "LOCAL").strip().upper() or "LOCAL"
 
 
 def _base_dir():
@@ -103,12 +105,12 @@ def export_all():
     exports_dir = os.path.join(base, "exports")
     os.makedirs(exports_dir, exist_ok=True)
 
-    full_sql = os.path.join(exports_dir, f"sistema_vehicular_full_{stamp}.sql")
-    full_gz = os.path.join(exports_dir, f"sistema_vehicular_{stamp}.sql.gz")
+    full_sql = os.path.join(exports_dir, f"{EXPORT_PREFIX}_sistema_vehicular_full_{stamp}.sql")
+    full_gz = os.path.join(exports_dir, f"{EXPORT_PREFIX}_sistema_vehicular_{stamp}.sql.gz")
     schema_path = os.path.join(base, "DB", "_schema_from_live.sql")
 
     print("=" * 60)
-    print(f"Exporting live database -> .sql.gz (mode={_mode()})")
+    print(f"Exporting live database -> .sql.gz (mode={_mode()} prefix={EXPORT_PREFIX})")
     print("=" * 60)
 
     print("1/2 Full dump (schema + data)...")
