@@ -21,11 +21,16 @@ Do **not** move product tickets into `qa-*` or `next-release`.
 5. Feature card: `qa-development` → `qa-stage` → **`qa-uat`** (env lines accumulate + resolve conflicts)
 6. Tickets → **`done`**. Then: **one** feature → **`production`**; **≥2** → **`next-release`** then `release/{MM.DD}`
 
+## Env QA failure
+
+Strip the bad merge from env lines that have it → fix on Local `feature/{n}-{slug}` → human **smoke-local** → **local-ready** → **full** `qa-development` → `qa-stage` → `qa-uat` again (never skip). Spec: `env-qa-failure-recovery.md`.
+
 ## Forbidden
 
 - Env smoke of `ticket/…`
 - Forcing a lone feature through `next-release`
 - Landing separate features on both mains when a batch `release/{MM.DD}` was cut
+- Queuing / cutting release while UAT still carries the failed merge
 - `--force` past human gates without `human-authorized`
 
-Specs: `promote-unified-feature.md`, `single-vs-batch-production-land.md`, `board-column-order.md`.
+Specs: `promote-unified-feature.md`, `single-vs-batch-production-land.md`, `board-column-order.md`, `env-qa-failure-recovery.md`.

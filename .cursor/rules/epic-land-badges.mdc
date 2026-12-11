@@ -1,0 +1,15 @@
+---
+description: Write land.json so board shows Landed Local / Landed Prod after mains receive the unit
+globs:
+alwaysApply: true
+---
+
+# Epic land badges
+
+After Local and/or Production `main` receive the land unit (`feature/{}` or `release/{MM.DD}`):
+
+1. Write `.linear/epics/{n}-{slug}/summaries/land.json` with `local` and/or `production` `{ status: "landed", merge_commit, smoke_ok }`.
+2. Do this **before** deleting ephemeral `feature/*` (branch delete alone must not become **Not landed**).
+3. UI should show **Landed Local** / **Landed Prod** (or pending on the missing side).
+
+Canonical: deployment `.agents/specs/epic-land-badges.md` + skill `epic_land_badges`.

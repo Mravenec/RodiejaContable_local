@@ -1,0 +1,14 @@
+{
+  "local": {
+    "status": "landed",
+    "merge_commit": "15940b2",
+    "smoke_ok": true
+  },
+  "production": {
+    "status": "landed",
+    "merge_commit": "8f09022",
+    "smoke_ok": true
+  },
+  "status": "landed",
+  "smoke_ok": true
+}

@@ -1,9 +1,10 @@
 /**
  * Land badge status for the board UI API.
- * Prefer summaries/land.json; when the board is vendored at <host>/.linear,
- * also infer "landed" if origin/feature/{epicKey} is already on origin/main
- * (same idea as host harness landStatusForEpic) so day-0 users never see
- * "No updates" after a real land.
+ *
+ * Prefer summaries/land.json (local + production). Also infer:
+ * - Local: origin/feature/{epicKey} ancestor of origin/main, or main log mentions the feature
+ *   (so deleting the ephemeral feature branch after merge does not flip to "Not landed")
+ * - Production: optional sibling checkout …/5. Produccion/RodiejaContable — main log / RELEASE.NOTES
  */
 import fs from "fs";
 import path from "path";
@@ -23,6 +24,12 @@ function gitOk(args, cwd) {
   return gitSpawn(args, cwd).status === 0;
 }
 
+function gitOut(args, cwd) {
+  const r = gitSpawn(args, cwd);
+  if (r.status !== 0) return "";
+  return (r.stdout || "").trim();
+}
+
 /**
  * Host git root when this board is <host>/.linear (not the standalone engine).
  */
@@ -40,9 +47,26 @@ export function hostGitRootFromBoard(root = ROOT) {
   return null;
 }
 
+/** Rodieja layout: <Deployment>/1. Local/RodiejaContable_local → …/5. Produccion/RodiejaContable */
+export function productionGitRootFromHost(host) {
+  if (!host) return null;
+  const candidate = path.resolve(
+    host,
+    "..",
+    "..",
+    "5. Produccion",
+    "RodiejaContable"
+  );
+  if (
+    fs.existsSync(path.join(candidate, ".git")) ||
+    gitOk(["rev-parse", "--is-inside-work-tree"], candidate)
+  ) {
+    return candidate;
+  }
+  return null;
+}
+
 function remoteHeadsHas(host, branch) {
-  // Local remote-tracking ref. `git ls-remote` on every 2s UI poll blocks the
-  // API (one synchronous GitHub call per epic) until the page looks down.
   return gitOk(
     ["show-ref", "--verify", "--quiet", `refs/remotes/origin/${branch}`],
     host
@@ -53,9 +77,134 @@ function featureBranchName(epicKey) {
   return `feature/${epicKey}`;
 }
 
+function sideFromFile(doc, side) {
+  const nested = doc?.[side];
+  if (nested && typeof nested === "object") {
+    return {
+      status: nested.status || null,
+      merge_commit: nested.merge_commit ?? null,
+      smoke_ok: nested.smoke_ok ?? null,
+    };
+  }
+  // Legacy single-status land.json → treat as Local (host board repo)
+  if (side === "local" && doc?.status) {
+    return {
+      status: doc.status,
+      merge_commit: doc.merge_commit ?? null,
+      smoke_ok: doc.smoke_ok ?? null,
+    };
+  }
+  return { status: null, merge_commit: null, smoke_ok: null };
+}
+
+function inferLocalLanded(host, epicKey) {
+  const br = featureBranchName(epicKey);
+  if (remoteHeadsHas(host, "main")) {
+    if (
+      remoteHeadsHas(host, br) &&
+      gitOk(["merge-base", "--is-ancestor", `origin/${br}`, "origin/main"], host)
+    ) {
+      return { status: "landed", merge_commit: null, smoke_ok: true, inferred: true };
+    }
+    // Feature branch may be deleted after merge — grep main history
+    const hit = gitOut(
+      ["log", "origin/main", "--oneline", "--grep", epicKey, "-n", "1"],
+      host
+    );
+    if (hit) {
+      const sha = hit.split(/\s+/)[0] || null;
+      return {
+        status: "landed",
+        merge_commit: sha,
+        smoke_ok: true,
+        inferred: true,
+      };
+    }
+  }
+  if (remoteHeadsHas(host, br)) {
+    return { status: "on-origin", merge_commit: null, smoke_ok: null, inferred: true };
+  }
+  return { status: null, merge_commit: null, smoke_ok: null };
+}
+
+function inferProductionLanded(prod, epicKey) {
+  if (!prod) return { status: null, merge_commit: null, smoke_ok: null };
+  if (remoteHeadsHas(prod, "main")) {
+    const hit = gitOut(
+      ["log", "origin/main", "--oneline", "--grep", epicKey, "-n", "1"],
+      prod
+    );
+    if (hit) {
+      const sha = hit.split(/\s+/)[0] || null;
+      return {
+        status: "landed",
+        merge_commit: sha,
+        smoke_ok: true,
+        inferred: true,
+      };
+    }
+  }
+  const notes = path.join(prod, "RELEASE.NOTES");
+  if (fs.existsSync(notes)) {
+    try {
+      const text = fs.readFileSync(notes, "utf8");
+      if (text.includes(`feature/${epicKey}`) || text.includes(epicKey)) {
+        return {
+          status: "landed",
+          merge_commit: null,
+          smoke_ok: true,
+          inferred: true,
+        };
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+  return { status: null, merge_commit: null, smoke_ok: null };
+}
+
+function pickSide(fileSide, inferred) {
+  if (
+    fileSide.status === "landed" ||
+    fileSide.status === "landing" ||
+    fileSide.status === "smoke-main"
+  ) {
+    return { ...fileSide, inferred: false };
+  }
+  if (inferred?.status) return inferred;
+  if (fileSide.status === "on-origin") return { ...fileSide, inferred: false };
+  return fileSide.status
+    ? { ...fileSide, inferred: false }
+    : { status: null, merge_commit: null, smoke_ok: null };
+}
+
+function overallStatus(local, production) {
+  const l = local?.status === "landed";
+  const p = production?.status === "landed";
+  if (l && p) return "landed";
+  if (l || p) return "partial";
+  if (local?.status === "on-origin" || production?.status === "on-origin") {
+    return "on-origin";
+  }
+  if (local?.status === "landing" || production?.status === "landing") {
+    return "landing";
+  }
+  if (local?.status === "smoke-main" || production?.status === "smoke-main") {
+    return "smoke-main";
+  }
+  return local?.status || production?.status || null;
+}
+
 /**
  * @param {string} epicDir absolute path to .linear/epics/{n}-{slug}
- * @returns {{ status: string|null, merge_commit: string|null, smoke_ok: boolean|null, inferred?: boolean }}
+ * @returns {{
+ *   status: string|null,
+ *   merge_commit: string|null,
+ *   smoke_ok: boolean|null,
+ *   local: object,
+ *   production: object,
+ *   inferred?: boolean
+ * }}
  */
 export function readLandStatus(epicDir) {
   const epicKey = path.basename(epicDir);
@@ -69,50 +218,30 @@ export function readLandStatus(epicDir) {
     }
   }
 
-  const fileStatus = doc?.status || null;
-  const base = {
-    status: fileStatus,
-    merge_commit: doc?.merge_commit ?? null,
-    smoke_ok: doc?.smoke_ok ?? null,
-  };
-
-  if (
-    fileStatus === "landed" ||
-    fileStatus === "landing" ||
-    fileStatus === "smoke-main"
-  ) {
-    return base;
-  }
+  const fileLocal = sideFromFile(doc, "local");
+  const fileProd = sideFromFile(doc, "production");
 
   const host = hostGitRootFromBoard();
-  if (!host) {
-    // Standalone engine clone: file only. Missing file → not landed (UI label).
-    return base.status ? base : { status: null, merge_commit: null, smoke_ok: null };
-  }
+  const prodRoot = host ? productionGitRootFromHost(host) : null;
 
-  const br = featureBranchName(epicKey);
-  const onOrigin = remoteHeadsHas(host, br);
-  const onMain =
-    onOrigin &&
-    remoteHeadsHas(host, "main") &&
-    gitOk(["merge-base", "--is-ancestor", `origin/${br}`, "origin/main"], host);
+  const local = pickSide(
+    fileLocal,
+    host ? inferLocalLanded(host, epicKey) : null
+  );
+  const production = pickSide(
+    fileProd,
+    prodRoot ? inferProductionLanded(prodRoot, epicKey) : null
+  );
 
-  if (onMain) {
-    return {
-      status: "landed",
-      merge_commit: base.merge_commit,
-      smoke_ok: base.smoke_ok ?? true,
-      inferred: true,
-    };
-  }
-
-  if (fileStatus === "on-origin" || onOrigin) {
-    return {
-      status: "on-origin",
-      merge_commit: base.merge_commit,
-      smoke_ok: base.smoke_ok,
-    };
-  }
-
-  return { status: null, merge_commit: null, smoke_ok: null };
+  const status = overallStatus(local, production);
+  return {
+    status,
+    merge_commit:
+      production.merge_commit || local.merge_commit || doc?.merge_commit || null,
+    smoke_ok:
+      production.smoke_ok ?? local.smoke_ok ?? doc?.smoke_ok ?? null,
+    local,
+    production,
+    inferred: Boolean(local.inferred || production.inferred),
+  };
 }

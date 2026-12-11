@@ -31,7 +31,7 @@ npm run smoke:hours     # monthly Hours worked (active + elapsed across epics)
 npm run smoke:land      # land badge helper (land.json + git infer when vendored under host)
 ```
 
-Land row badges: **Landed** / **On origin** / **Not landed** (never “No updates”). When this engine is vendored as `<host>/.linear`, the API also infers **Landed** if `origin/feature/{n}-{slug}` is already on `origin/main`.
+Land row badges: **Landed Local** / **Landed Prod** (or pending / **Not landed**). Prefer `summaries/land.json` with both sides. When vendored as `<host>/.linear`, the API also infers Local/Prod from `origin/main` history and the sibling Production checkout (see `scripts/lib/land-status.mjs`).
 
 ## Docs
 

@@ -128,20 +128,45 @@ function HoursView({ data, month, months, onMonth }) {
   );
 }
 
-function landBadgeLabel(land) {
+function sideLanded(side) {
+  return side?.status === "landed";
+}
+
+/** Prefer dual Local / Prod labels; fall back to legacy single status. */
+function landBadges(land) {
+  const localOk = sideLanded(land?.local);
+  const prodOk = sideLanded(land?.production);
+  if (land?.local || land?.production) {
+    const badges = [];
+    if (localOk) badges.push({ key: "local", label: "Landed Local", ok: true });
+    if (prodOk) badges.push({ key: "prod", label: "Landed Prod", ok: true });
+    if (!localOk && !prodOk) {
+      const st = land?.status;
+      if (st === "on-origin") {
+        badges.push({ key: "origin", label: "On origin", ok: false });
+      } else if (st === "landing" || st === "smoke-main") {
+        badges.push({ key: "mid", label: st === "landing" ? "Landing" : "Smoke-main", ok: false });
+      } else {
+        badges.push({ key: "none", label: "Not landed", ok: false });
+      }
+    } else if (!localOk || !prodOk) {
+      if (!localOk) badges.push({ key: "local-miss", label: "Local pending", ok: false });
+      if (!prodOk) badges.push({ key: "prod-miss", label: "Prod pending", ok: false });
+    }
+    return badges;
+  }
   const status = land?.status;
-  if (status === "landed") return "Landed";
-  if (status === "smoke-main") return "Smoke-main";
-  if (status === "landing") return "Landing";
-  if (status === "on-origin") return "On origin";
-  // Missing land.json / not on main yet — never "No updates" (that hid real land gaps).
-  return "Not landed";
+  if (status === "landed") return [{ key: "all", label: "Landed", ok: true }];
+  if (status === "partial") return [{ key: "partial", label: "Partial land", ok: false }];
+  if (status === "smoke-main") return [{ key: "smoke", label: "Smoke-main", ok: false }];
+  if (status === "landing") return [{ key: "landing", label: "Landing", ok: false }];
+  if (status === "on-origin") return [{ key: "origin", label: "On origin", ok: false }];
+  return [{ key: "none", label: "Not landed", ok: false }];
 }
 
 function EpicRow({ epic, selected, onSelect }) {
   const key = epicKey(epic);
-  const landLabel = landBadgeLabel(epic.land);
-  const landed = epic.land?.status === "landed";
+  const badges = landBadges(epic.land);
   return (
     <button
       type="button"
@@ -155,10 +180,15 @@ function EpicRow({ epic, selected, onSelect }) {
           <span className="epic-human-title muted"> {epic.title}</span>
         ) : null}
       </span>
-      <span className="muted updates">
-        <span className={`land-badge${landed ? "" : " land-badge-muted"}`}>
-          {landLabel}
-        </span>
+      <span className="muted updates land-badges">
+        {badges.map((b) => (
+          <span
+            key={b.key}
+            className={`land-badge${b.ok ? "" : " land-badge-muted"}`}
+          >
+            {b.label}
+          </span>
+        ))}
       </span>
       <span className="mono count">{epic.issues}</span>
       <span className="pct">
@@ -744,6 +774,7 @@ export default function App() {
         }
         .hours-k { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
         .hours-v { font-size: 1.35rem; }
+        .land-badges { display: inline-flex; flex-wrap: wrap; gap: .25rem; justify-content: flex-end; }
         .land-badge {
           display: inline-block;
           font-size: .72rem;
@@ -753,6 +784,7 @@ export default function App() {
           border: 1px solid rgba(180, 83, 9, 0.35);
           padding: .1rem .4rem;
           border-radius: 4px;
+          white-space: nowrap;
         }
         .land-badge-muted {
           color: var(--muted, #78716c);
