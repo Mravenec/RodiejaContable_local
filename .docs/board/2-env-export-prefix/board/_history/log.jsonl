@@ -15,3 +15,5 @@
 {"at":"2026-12-11T03:40:08.601Z","type":"move","issueId":"ROD-2-3","from":"smoke-local","to":"backlog","reason":"repair: rewind to ticket worktrees (skipped claim/worktree-add)"}
 {"at":"2026-12-11T03:41:42.723Z","type":"claim","issueId":"ROD-2-1","agent":"Auto"}
 {"at":"2026-12-11T03:41:59.253Z","type":"checklist","issueId":"ROD-2-1","item":"1"}
+{"at":"2026-12-11T03:42:10.023Z","type":"move","issueId":"ROD-2-1","from":"doing","to":"testing","reason":"config export-prefix on ticket worktree"}
+{"at":"2026-12-11T03:42:10.414Z","type":"checklist","issueId":"ROD-2-1","item":"2"}

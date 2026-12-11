@@ -18,7 +18,7 @@ Config: rodieja.db.export-prefix per environment (protected properties)
 Mark in order, one `checklist <id> n` command per item, immediately after that step is finished.
 
 - [x] Implement
-- [ ] Verify locally (in testing — after `move testing`)
+- [x] Verify locally (in testing — after `move testing`)
 
 ## Evidence
 
@@ -26,6 +26,8 @@ Layer artifacts for the living HTML (code, commands, results). Compact windows �
 
 ## History
 
+- 2026-12-11T03:42:10.409Z checklist item 2 marked
+- 2026-12-11T03:42:10.013Z moved doing → testing (config export-prefix on ticket worktree)
 - 2026-12-11T03:41:59.246Z checklist item 1 marked
 - 2026-12-11T03:41:42.715Z claimed by Auto → doing
 - 2026-12-11T03:40:07.309Z moved smoke-local → backlog (repair: rewind to ticket worktrees (skipped claim/worktree-add))

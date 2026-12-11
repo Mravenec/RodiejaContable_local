@@ -5,7 +5,7 @@
 | Id | 2 |
 | Slug | env-export-prefix |
 | Status | in_progress |
-| Progress | **4%** (0/3 in summarize · column + checklist) |
+| Progress | **9%** (0/3 in summarize · column + checklist) |
 | Color | #b45309 |
 
 ## Board
@@ -28,11 +28,11 @@ This folder is the **operational** board (claims, checklist, %). There is no `.a
 
 ### 1. doing
 
-- `ROD-2-1` Config: rodieja.db.export-prefix per environment (protected properties) _(role:database)_
+_empty_
 
 ### 2. testing
 
-_empty_
+- `ROD-2-1` Config: rodieja.db.export-prefix per environment (protected properties) _(role:database)_
 
 ### 3. smoke-local
 
