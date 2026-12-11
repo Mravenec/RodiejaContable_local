@@ -4,6 +4,8 @@ function ProgressRing({ pct, size = 22 }) {
   const r = (size - 4) / 2;
   const c = 2 * Math.PI * r;
   const offset = c - (pct / 100) * c;
+  // Shared yellow for every epic — identity is the left dot (meta.color), not the ring.
+  const stroke = "#eab308";
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden>
       <circle
@@ -19,7 +21,7 @@ function ProgressRing({ pct, size = 22 }) {
         cy={size / 2}
         r={r}
         fill="none"
-        stroke={pct === 100 ? "var(--ok)" : "var(--accent)"}
+        stroke={stroke}
         strokeWidth="2.5"
         strokeDasharray={c}
         strokeDashoffset={offset}
@@ -167,13 +169,14 @@ function landBadges(land) {
 function EpicRow({ epic, selected, onSelect }) {
   const key = epicKey(epic);
   const badges = landBadges(epic.land);
+  const epicColor = epic.color || "#b45309";
   return (
     <button
       type="button"
       className={`epic-row ${selected ? "selected" : ""}`}
       onClick={() => onSelect(epic)}
     >
-      <span className="dot" style={{ background: epic.color || "#b45309" }} />
+      <span className="dot" style={{ background: epicColor }} />
       <span className="epic-title">
         <span className="epic-key mono">{key}</span>
         {epic.title && epic.title !== key ? (
@@ -570,9 +573,9 @@ export default function App() {
             <div className="epic-list">
               {epics.map((e) => (
                 <EpicRow
-                  key={e.id}
+                  key={`${e.id}-${e.slug}`}
                   epic={e}
-                  selected={selected?.id === e.id}
+                  selected={Number(selected?.id) === Number(e.id)}
                   onSelect={loadEpic}
                 />
               ))}

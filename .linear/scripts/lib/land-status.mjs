@@ -229,17 +229,32 @@ export function readLandStatus(epicDir) {
   const fileLocal = sideFromFile(doc, "local");
   const fileProd = sideFromFile(doc, "production");
 
+  // Do NOT eagerly call infer* — JS evaluates args before pickSide, and each
+  // git spawn (8s timeout) on every /api/epics poll hung the board UI so rows
+  // looked like they "swapped" colors while requests piled up.
   const host = hostGitRootFromBoard();
   const prodRoot = host ? productionGitRootFromHost(host) : null;
 
-  const local = pickSide(
-    fileLocal,
-    host ? inferLocalLanded(host, epicKey) : null
-  );
-  const production = pickSide(
-    fileProd,
-    prodRoot ? inferProductionLanded(prodRoot, epicKey) : null
-  );
+  const local =
+    fileLocal.status === "landed" ||
+    fileLocal.status === "landing" ||
+    fileLocal.status === "smoke-main" ||
+    fileLocal.status === "pending" ||
+    fileLocal.status === "deferred"
+      ? { ...fileLocal, inferred: false }
+      : pickSide(fileLocal, host ? inferLocalLanded(host, epicKey) : null);
+
+  const production =
+    fileProd.status === "landed" ||
+    fileProd.status === "landing" ||
+    fileProd.status === "smoke-main" ||
+    fileProd.status === "pending" ||
+    fileProd.status === "deferred"
+      ? { ...fileProd, inferred: false }
+      : pickSide(
+          fileProd,
+          prodRoot ? inferProductionLanded(prodRoot, epicKey) : null
+        );
 
   const status = overallStatus(local, production);
   return {
