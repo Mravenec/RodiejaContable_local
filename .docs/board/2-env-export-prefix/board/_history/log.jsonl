@@ -17,3 +17,6 @@
 {"at":"2026-12-11T03:41:59.253Z","type":"checklist","issueId":"ROD-2-1","item":"1"}
 {"at":"2026-12-11T03:42:10.023Z","type":"move","issueId":"ROD-2-1","from":"doing","to":"testing","reason":"config export-prefix on ticket worktree"}
 {"at":"2026-12-11T03:42:10.414Z","type":"checklist","issueId":"ROD-2-1","item":"2"}
+{"at":"2026-12-11T03:43:23.293Z","type":"move","issueId":"ROD-2-1","from":"testing","to":"smoke-local","reason":"AI testing passed; awaiting human smoke-local"}
+{"at":"2026-12-11T03:43:26.328Z","type":"claim","issueId":"ROD-2-2","agent":"Auto"}
+{"at":"2026-12-11T03:43:33.973Z","type":"checklist","issueId":"ROD-2-2","item":"1"}

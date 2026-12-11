@@ -5,7 +5,7 @@
 | Id | 2 |
 | Slug | env-export-prefix |
 | Status | in_progress |
-| Progress | **9%** (0/3 in summarize · column + checklist) |
+| Progress | **16%** (0/3 in summarize · column + checklist) |
 | Color | #b45309 |
 
 ## Board
@@ -23,20 +23,19 @@ This folder is the **operational** board (claims, checklist, %). There is no `.a
 
 ### 0. backlog
 
-- `ROD-2-2` Backend/export_db: stamp PREFIX_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz _(role:backend)_
 - `ROD-2-3` Frontend: fallback stamp + Ajustes copy use env prefix from status _(role:frontend)_
 
 ### 1. doing
 
-_empty_
+- `ROD-2-2` Backend/export_db: stamp PREFIX_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz _(role:backend)_
 
 ### 2. testing
 
-- `ROD-2-1` Config: rodieja.db.export-prefix per environment (protected properties) _(role:database)_
+_empty_
 
 ### 3. smoke-local
 
-_empty_
+- `ROD-2-1` Config: rodieja.db.export-prefix per environment (protected properties) _(role:database)_
 
 ### 4. local-ready
 
