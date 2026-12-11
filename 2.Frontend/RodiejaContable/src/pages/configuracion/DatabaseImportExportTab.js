@@ -64,6 +64,11 @@ const DatabaseImportExportTab = () => {
     ? `${status.datosSql.bytes} bytes`
     : 'sin sincronizar';
 
+  const last = status?.lastRefresh;
+  const lastImportLabel = last
+    ? `${last.sourceFilename || '—'} · ${last.importedAt || '—'} · via ${last.importedVia || '—'}`
+    : 'sin registro aún';
+
   return (
     <div>
       <Title level={4}>
@@ -71,8 +76,10 @@ const DatabaseImportExportTab = () => {
       </Title>
       <Paragraph type="secondary">
         Exporta un respaldo comprimido (<Text code>.sql.gz</Text>) de la BD local (schema + datos +
-        triggers). Importa ese archivo para dejar otra máquina idéntica. Tras importar, la app
-        recarga sola para que todas las pantallas muestren los datos restaurados.
+        triggers). El archivo se descarga con fecha en el nombre (
+        <Text code>sistema_vehicular_yyyyMMdd_HHmmss.sql.gz</Text>). Importa ese archivo para dejar
+        otra máquina idéntica. Tras importar, la app recarga sola para que todas las pantallas
+        muestren los datos restaurados.
       </Paragraph>
 
       {error && <Alert type="error" showIcon message={error} style={{ marginBottom: 16 }} />}
@@ -100,6 +107,13 @@ const DatabaseImportExportTab = () => {
               </Button>
             </Upload>
           </Space>
+
+          <Alert
+            type="info"
+            showIcon
+            message="Última importación"
+            description={lastImportLabel}
+          />
 
           {status?.baseDirExists && (
             <Text type="secondary" style={{ fontSize: 12 }}>

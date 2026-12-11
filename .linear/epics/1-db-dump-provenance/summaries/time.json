@@ -1,0 +1,64 @@
+{
+  "idle_ms": 180000,
+  "started_at": "2026-12-11T01:00:02.390Z",
+  "finished_at": null,
+  "issues": {
+    "ROD-1-1": {
+      "active_ms": 111391,
+      "paused": false,
+      "open": null,
+      "segments": [
+        {
+          "start": "2026-12-11T01:00:02.390Z",
+          "end": "2026-12-11T01:01:53.781Z",
+          "ms": 111391,
+          "close": "done",
+          "agent": "Auto"
+        }
+      ]
+    },
+    "ROD-1-2": {
+      "active_ms": 111306,
+      "paused": false,
+      "open": null,
+      "segments": [
+        {
+          "start": "2026-12-11T01:00:05.899Z",
+          "end": "2026-12-11T01:01:57.205Z",
+          "ms": 111306,
+          "close": "done",
+          "agent": "Auto"
+        }
+      ]
+    },
+    "ROD-1-3": {
+      "active_ms": 0,
+      "paused": false,
+      "open": {
+        "start": "2026-12-11T01:00:11.381Z",
+        "last": "2026-12-11T01:01:57.439Z",
+        "agent": "Auto",
+        "event": "checklist"
+      },
+      "segments": []
+    },
+    "ROD-1-4": {
+      "active_ms": 0,
+      "paused": false,
+      "open": {
+        "start": "2026-12-11T01:00:14.809Z",
+        "last": "2026-12-11T01:00:14.809Z",
+        "agent": "Auto",
+        "event": "claim"
+      },
+      "segments": []
+    }
+  },
+  "land": {
+    "started_at": null,
+    "finished_at": null,
+    "paused": false,
+    "open": null,
+    "segments": []
+  }
+}
