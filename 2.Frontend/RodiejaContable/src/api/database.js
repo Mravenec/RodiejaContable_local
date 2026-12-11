@@ -9,15 +9,19 @@ function pad2(n) {
   return String(n).padStart(2, '0');
 }
 
-/** Client-side stamp when CORS hides Content-Disposition — never undated. */
-export function stampedDumpFilename(date = new Date()) {
+/**
+ * Client-side stamp when CORS hides Content-Disposition — never undated.
+ * @param {string} [prefix='LOCAL'] LOCAL|DEV|STG|UAT|PROD
+ */
+export function stampedDumpFilename(prefix = 'LOCAL', date = new Date()) {
+  const p = String(prefix || 'LOCAL').trim().toUpperCase() || 'LOCAL';
   const y = date.getFullYear();
   const m = pad2(date.getMonth() + 1);
   const d = pad2(date.getDate());
   const hh = pad2(date.getHours());
   const mm = pad2(date.getMinutes());
   const ss = pad2(date.getSeconds());
-  return `sistema_vehicular_${y}${m}${d}_${hh}${mm}${ss}.sql.gz`;
+  return `${p}_sistema_vehicular_${y}${m}${d}_${hh}${mm}${ss}.sql.gz`;
 }
 
 export function parseContentDispositionFilename(disposition) {
@@ -42,8 +46,11 @@ const databaseService = {
     return api.get('/database/status');
   },
 
-  /** Export live DB and download .sql.gz blob. */
-  async exportDownload() {
+  /**
+   * Export live DB and download .sql.gz blob.
+   * @param {string} [exportPrefix='LOCAL'] fallback stamp when CORS hides Content-Disposition
+   */
+  async exportDownload(exportPrefix = 'LOCAL') {
     const token = localStorage.getItem('token');
     const response = await fetch(`${API_BASE_URL}/api/database/export`, {
       headers: { Authorization: `Bearer ${token}` },
@@ -61,7 +68,8 @@ const databaseService = {
     const blob = await response.blob();
     const disposition = response.headers.get('Content-Disposition') || '';
     const filename =
-      parseContentDispositionFilename(disposition) || stampedDumpFilename();
+      parseContentDispositionFilename(disposition) ||
+      stampedDumpFilename(exportPrefix);
     return { blob, filename };
   },
 

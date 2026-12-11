@@ -26,6 +26,7 @@ Layer artifacts for the living HTML (code, commands, results). Compact windows �
 
 ## History
 
+- 2026-12-11T03:43:38.178Z moved testing → smoke-local (AI testing passed; awaiting human smoke-local)
 - 2026-12-11T03:43:36.372Z checklist item 2 marked
 - 2026-12-11T03:43:36.076Z moved doing → testing (backend+export_db prefix stamp on ticket worktree)
 - 2026-12-11T03:43:33.968Z checklist item 1 marked

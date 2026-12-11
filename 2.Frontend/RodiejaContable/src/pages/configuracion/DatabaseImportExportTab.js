@@ -75,11 +75,13 @@ const DatabaseImportExportTab = () => {
         <DatabaseOutlined /> Base de datos — Import / Export
       </Title>
       <Paragraph type="secondary">
-        Exporta un respaldo comprimido (<Text code>.sql.gz</Text>) de la BD local (schema + datos +
-        triggers). El archivo se descarga con fecha en el nombre (
-        <Text code>sistema_vehicular_yyyyMMdd_HHmmss.sql.gz</Text>). Importa ese archivo para dejar
-        otra máquina idéntica. Tras importar, la app recarga sola para que todas las pantallas
-        muestren los datos restaurados.
+        Exporta un respaldo comprimido (<Text code>.sql.gz</Text>) de la BD de este ambiente
+        (schema + datos + triggers). El archivo se descarga con prefijo de ambiente y fecha (
+        <Text code>
+          {status?.exportPrefix || 'LOCAL'}_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz
+        </Text>
+        ). Importa ese archivo para dejar otra máquina idéntica. Tras importar, la app recarga sola
+        para que todas las pantallas muestren los datos restaurados.
       </Paragraph>
 
       {error && <Alert type="error" showIcon message={error} style={{ marginBottom: 16 }} />}

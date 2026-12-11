@@ -27,9 +27,9 @@
       "paused": false,
       "open": {
         "start": "2026-12-11T03:43:26.330Z",
-        "last": "2026-12-11T03:43:36.378Z",
+        "last": "2026-12-11T03:43:38.188Z",
         "agent": "Auto",
-        "event": "checklist"
+        "event": "move"
       },
       "segments": [
         {
@@ -44,7 +44,12 @@
     "ROD-2-3": {
       "active_ms": 154434,
       "paused": false,
-      "open": null,
+      "open": {
+        "start": "2026-12-11T03:44:05.753Z",
+        "last": "2026-12-11T03:44:10.197Z",
+        "agent": "Auto",
+        "event": "checklist"
+      },
       "segments": [
         {
           "start": "2026-12-11T03:37:34.171Z",
