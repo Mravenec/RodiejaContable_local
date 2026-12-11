@@ -10,20 +10,69 @@ import useDatabaseImportExport from '../../hooks/useDatabaseImportExport';
 
 const { Title, Paragraph, Text } = Typography;
 
-/** ISO / DB timestamp → Spanish local wall time for Ajustes. */
-export function formatImportedAtLocal(iso) {
+const WALL_OPTS = {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true,
+};
+
+/** Wall clock in a given IANA zone (Spanish CR-style). */
+export function formatWallInZone(isoOrDate, timeZone) {
+  const d = isoOrDate instanceof Date ? isoOrDate : new Date(isoOrDate);
+  if (Number.isNaN(d.getTime())) return null;
+  return new Intl.DateTimeFormat('es-CR', { ...WALL_OPTS, timeZone }).format(d);
+}
+
+/** e.g. GMT-6 from shortOffset (fallback GMT±N). */
+export function formatGmtOffset(d, timeZone) {
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      timeZoneName: 'shortOffset',
+    }).formatToParts(d);
+    const raw = parts.find((p) => p.type === 'timeZoneName')?.value || '';
+    if (raw) return raw.replace(/^UTC/, 'GMT');
+  } catch {
+    /* older engines */
+  }
+  const plain = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    timeZoneName: 'short',
+  }).format(d);
+  const m = plain.match(/GMT[+-]\d+/i) || plain.match(/UTC/);
+  return m ? m[0].replace(/^UTC$/, 'GMT+0') : 'GMT';
+}
+
+/**
+ * Dual labels for Última importación (approved Option A):
+ * UTC (file stamp / server) + viewer zone (IANA + GMT).
+ */
+export function formatImportedAtDual(iso) {
   if (!iso) return null;
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return String(iso);
-  const formatted = new Intl.DateTimeFormat('es-CR', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  }).format(d);
-  return `${formatted} (hora local)`;
+  if (Number.isNaN(d.getTime())) {
+    return { utcLine: String(iso), localLine: null };
+  }
+  const utcWall = formatWallInZone(d, 'UTC');
+  const viewerTz =
+    (typeof Intl !== 'undefined' &&
+      Intl.DateTimeFormat().resolvedOptions().timeZone) ||
+    'UTC';
+  const localWall = formatWallInZone(d, viewerTz);
+  const gmt = formatGmtOffset(d, viewerTz);
+  return {
+    utcLine: `${utcWall} (UTC · stamp del archivo / servidor)`,
+    localLine: `${localWall} (tu zona · ${viewerTz}, ${gmt})`,
+  };
+}
+
+/** @deprecated use formatImportedAtDual — kept for any old imports/tests */
+export function formatImportedAtLocal(iso) {
+  const dual = formatImportedAtDual(iso);
+  return dual?.localLine || dual?.utcLine || null;
 }
 
 /**
@@ -81,7 +130,7 @@ const DatabaseImportExportTab = () => {
     : 'sin sincronizar';
 
   const last = status?.lastRefresh;
-  const whenLocal = formatImportedAtLocal(last?.importedAt);
+  const whenDual = formatImportedAtDual(last?.importedAt);
   const via = last?.importedVia ? `vía ${last.importedVia}` : null;
   const lastImportDescription = !last ? (
     'sin registro aún'
@@ -90,9 +139,16 @@ const DatabaseImportExportTab = () => {
       <div>
         <Text code>{last.sourceFilename || '—'}</Text>
       </div>
-      <div style={{ marginTop: 4 }}>
-        {[whenLocal || last.importedAt || '—', via].filter(Boolean).join(' · ')}
-      </div>
+      {whenDual?.utcLine && (
+        <div style={{ marginTop: 4 }}>{whenDual.utcLine}</div>
+      )}
+      {whenDual?.localLine && (
+        <div style={{ marginTop: 2 }}>{whenDual.localLine}</div>
+      )}
+      {!whenDual && (
+        <div style={{ marginTop: 4 }}>{last.importedAt || '—'}</div>
+      )}
+      {via && <div style={{ marginTop: 4 }}>{via}</div>}
     </div>
   );
 
