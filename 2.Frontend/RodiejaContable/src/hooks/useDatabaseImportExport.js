@@ -28,7 +28,9 @@ export default function useDatabaseImportExport() {
     setLoading(true);
     setError(null);
     try {
-      const { blob, filename } = await databaseService.exportDownload();
+      const { blob, filename } = await databaseService.exportDownload(
+        status?.exportPrefix || 'LOCAL'
+      );
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -44,7 +46,7 @@ export default function useDatabaseImportExport() {
     } finally {
       setLoading(false);
     }
-  }, [refreshStatus]);
+  }, [refreshStatus, status?.exportPrefix]);
 
   const importSql = useCallback(async (file) => {
     setLoading(true);
