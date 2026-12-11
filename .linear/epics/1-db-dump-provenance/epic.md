@@ -5,7 +5,7 @@
 | Id | 1 |
 | Slug | db-dump-provenance |
 | Status | in_progress |
-| Progress | **25%** (0/4 in summarize · column + checklist) |
+| Progress | **71%** (0/4 in summarize · column + checklist) |
 | Color | #b45309 |
 
 ## Board
@@ -27,9 +27,7 @@ _empty_
 
 ### 1. doing
 
-- `ROD-1-2` Backend: CORS expose Content-Disposition + upsert provenance on import + status _(role:backend)_
-- `ROD-1-3` Frontend: dated download fallback + show last import on Ajustes _(role:frontend)_
-- `ROD-1-4` Pipeline: four-DB import script + export/bootstrap skills _(role:orchestrator)_
+_empty_
 
 ### 2. testing
 
@@ -58,6 +56,9 @@ _empty_
 ### 8. done
 
 - `ROD-1-1` DDL: rodieja_db_refresh provenance table _(role:database)_
+- `ROD-1-2` Backend: CORS expose Content-Disposition + upsert provenance on import + status _(role:backend)_
+- `ROD-1-3` Frontend: dated download fallback + show last import on Ajustes _(role:frontend)_
+- `ROD-1-4` Pipeline: four-DB import script + export/bootstrap skills _(role:orchestrator)_
 
 ### 9. next-release
 
