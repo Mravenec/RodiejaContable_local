@@ -21,4 +21,14 @@ After human **`qa-uat` OK**, tickets may → **`done`**. Then **STOP**.
 
 Never park tickets in `next-release`. Ask again before cutting `release/{MM.DD}`.
 
+## After cutting `release/{MM.DD}` (batch)
+
+1. **Human UAT smoke of the release** (combined tip on `features/UAT`) **before** Production `main` / EC2 — per-feature UAT earlier is not enough.
+2. Pre-land GUI backup → land release → Prod `main` → Prod smoke.
+3. **Only then** merge the **same** `release/{MM.DD}` into Local `main`. Never merge Local at cut time.
+
+## Board UI (global queue)
+
+Column **`9. next-release`** is a **cross-epic** queue on every epic board (`config.yaml` → `board.global_columns`). The badge count and cards include **all** waiting `feature/{}` cards, colored by each epic’s `meta.color` (not only the epic you have selected). Disk still stores each card under its own epic folder.
+
 Canonical: deployment `.agents/specs/single-vs-batch-production-land.md` · skills `deploy_environment_feature` / `cut_next_release`.

@@ -42,6 +42,9 @@ board:
     - id: summarize
       folder: "12. summarize"
       order: 12
+  # Shown on every epic board as a cross-epic queue (UI colors by epic.color)
+  global_columns:
+    - next-release
 roles:
   - database
   - backend

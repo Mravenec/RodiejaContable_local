@@ -1,0 +1,17 @@
+{"at":"2026-12-11T06:02:40.606Z","type":"create","issueId":"ROD-6-1","column":"backlog"}
+{"at":"2026-12-11T06:02:40.936Z","type":"claim","issueId":"ROD-6-1","agent":"Auto"}
+{"at":"2026-12-11T06:03:00.986Z","type":"checklist","issueId":"ROD-6-1","item":"1"}
+{"at":"2026-12-11T06:03:04.783Z","type":"move","issueId":"ROD-6-1","from":"doing","to":"testing"}
+{"at":"2026-12-11T06:03:05.191Z","type":"checklist","issueId":"ROD-6-1","item":"2"}
+{"at":"2026-12-11T06:03:07.662Z","type":"move","issueId":"ROD-6-1","from":"testing","to":"local-ready","reason":"AI testing passed; ticket parked local-ready for integrate"}
+{"at":"2026-12-11T06:03:45.723Z","type":"create","issueId":"ROD-6-2","column":"backlog"}
+{"at":"2026-12-11T06:03:49.622Z","type":"move","issueId":"ROD-6-2","from":"backlog","to":"doing","reason":"feature card after integrate → human smoke-local"}
+{"at":"2026-12-11T06:04:04.943Z","type":"move","issueId":"ROD-6-2","from":"doing","to":"testing","reason":"feature card after integrate → human smoke-local"}
+{"at":"2026-12-11T06:04:05.406Z","type":"move","issueId":"ROD-6-2","from":"testing","to":"smoke-local","reason":"feature card after integrate → human smoke-local"}
+{"at":"2026-12-11T06:07:32.858Z","type":"move","issueId":"ROD-6-2","from":"smoke-local","to":"qa-development","reason":"human-authorized: Local feature smoke OK on _epic — Costa Rica · America/Costa_Rica GMT-6 on Ultima importacion"}
+{"at":"2026-12-11T06:08:14.592Z","type":"move","issueId":"ROD-6-2","from":"qa-development","to":"qa-stage","reason":"Dev@tip Costa Rica IMPORT_LOCAL; props untouched DEV"}
+{"at":"2026-12-11T06:08:14.974Z","type":"move","issueId":"ROD-6-2","from":"qa-stage","to":"qa-uat","reason":"Stage+UAT tips pushed with Costa Rica local line; props STG/UAT untouched; human UAT next"}
+{"at":"2026-12-11T06:09:17.888Z","type":"move","issueId":"ROD-6-1","from":"local-ready","to":"done","reason":"human-authorized: feature qa-uat OK — Costa Rica · America/Costa_Rica on UAT Ultima importacion"}
+{"at":"2026-12-11T06:09:18.487Z","type":"move","issueId":"ROD-6-2","from":"qa-uat","to":"next-release","reason":"human-authorized: hold for batch — park with feature/5 to test release/{MM.DD}; ask if wait for another feature"}
+{"at":"2026-12-11T06:16:38.721Z","type":"move","issueId":"ROD-6-2","from":"next-release","to":"production","reason":"human-authorized: cut release/12.11 with feature/5+6"}
+{"at":"2026-12-11T06:25:59.946Z","type":"move","issueId":"ROD-6-2","from":"production","to":"completed","reason":"human-authorized: Prod smoke OK PROD_ dump; Local main release/12.11"}

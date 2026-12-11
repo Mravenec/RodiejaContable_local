@@ -33,29 +33,74 @@ function json(res, code, data) {
   res.end(JSON.stringify(data));
 }
 
+/** Columns that are a board-wide queue (not per-epic). See next-release.mdc. */
+function globalQueueColumnIds(config) {
+  const fromCfg = config.board?.global_columns;
+  if (Array.isArray(fromCfg) && fromCfg.length) return new Set(fromCfg.map(String));
+  return new Set(["next-release"]);
+}
+
+function cardFromIssue(i, epicMeta, { foreign = false } = {}) {
+  return {
+    id: i.meta.id,
+    title: i.meta.title,
+    role: i.meta.role,
+    agent: i.meta.agent,
+    estimate: i.meta.estimate,
+    blocked_by: i.meta.blocked_by || [],
+    file: i.file,
+    checklist: checklistSummary(i.body),
+    epicId: epicMeta.id,
+    epicKey: `${epicMeta.id}-${epicMeta.slug}`,
+    epicColor: epicMeta.color || "#b45309",
+    foreign: Boolean(foreign),
+  };
+}
+
 function epicPayload(config, dir) {
   const meta = loadEpicMeta(dir);
   const issues = listIssuesInEpic(config, dir);
   const progress = progressForIssues(config, issues);
+  const globalCols = globalQueueColumnIds(config);
   const board = {};
   for (const c of columns(config)) board[c.id] = [];
   for (const i of issues) {
-    board[i.column].push({
-      id: i.meta.id,
-      title: i.meta.title,
-      role: i.meta.role,
-      agent: i.meta.agent,
-      estimate: i.meta.estimate,
-      blocked_by: i.meta.blocked_by || [],
-      file: i.file,
-      checklist: checklistSummary(i.body),
-    });
+    if (globalCols.has(i.column)) continue; // filled below from all epics
+    board[i.column].push(cardFromIssue(i, meta, { foreign: false }));
+  }
+  // Cross-epic queue: every feature waiting in next-release (etc.) visible on any epic board
+  if (globalCols.size) {
+    for (const colId of globalCols) {
+      const cards = [];
+      const seen = new Set();
+      for (const otherDir of epicDirs()) {
+        const otherMeta = loadEpicMeta(otherDir);
+        for (const i of listIssuesInEpic(config, otherDir)) {
+          if (i.column !== colId) continue;
+          const id = i.meta.id;
+          if (seen.has(id)) continue;
+          seen.add(id);
+          cards.push(
+            cardFromIssue(i, otherMeta, {
+              foreign: String(otherMeta.id) !== String(meta.id),
+            })
+          );
+        }
+      }
+      cards.sort((a, b) => {
+        const ea = Number(a.epicId) - Number(b.epicId);
+        if (ea !== 0) return ea;
+        return String(a.id).localeCompare(String(b.id));
+      });
+      board[colId] = cards;
+    }
   }
   return {
     meta,
     progress,
     board,
     columns: columns(config),
+    global_columns: [...globalCols],
     dir: path.basename(dir),
     time: clockTotals(readClock(dir, config)),
     landTime: landClockTotals(readClock(dir, config)),

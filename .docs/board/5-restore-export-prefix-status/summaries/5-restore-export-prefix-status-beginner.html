@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epic 5 — Restore exportPrefix in database status() (Prod LOCAL_ download bug) — Living summary</title>
+<style>
+:root{
+  --green900:#0f3d2e; --green700:#1b5e42; --green500:#2e8b63;
+  --cream50:#f7f4ec; --cream100:#efe9dc; --copper600:#b06a2c;
+  --ink900:#1c2622; --ink600:#4a5852; --danger:#a23b2d;
+  --code-bg:#0f1a15; --code-fg:#e8f0ea;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth;}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  line-height:1.65; color:var(--ink900); background:var(--cream50);
+  margin:0; font-size:16px; overflow-x:hidden;
+}
+p,li{max-width:72ch;}
+.wrap{max-width:100%; margin:0 auto; padding:10px 14px calc(56px + env(safe-area-inset-bottom,0px));}
+header.hero{
+  background:linear-gradient(135deg,var(--green900),var(--green700));
+  color:#fff; border-radius:14px; padding:22px 18px; margin-bottom:18px;
+  box-shadow:0 4px 16px rgba(15,61,46,.14);
+}
+header.hero h1{margin:0 0 8px; font-size:1.35rem; font-weight:800; letter-spacing:-.3px;}
+header.hero p{margin:4px 0; opacity:.92; font-size:.94rem;}
+.badge{display:inline-block; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3);
+  padding:3px 10px; border-radius:999px; font-size:.76rem; margin:0 6px 6px 0;}
+h2{color:var(--green900); font-weight:800; margin-top:28px; font-size:1.22rem;
+  border-bottom:2px solid var(--cream100); padding-bottom:6px;}
+h3{color:var(--green700); font-weight:700; margin-top:20px; font-size:1.02rem;}
+a{color:var(--green700);}
+.card{background:#fff; border:1px solid var(--cream100); border-radius:12px;
+  padding:16px; margin:12px 0; box-shadow:0 1px 4px rgba(15,61,46,.06);}
+.step{border-left:5px solid var(--green500);}
+.note{border-left:5px solid var(--copper600); background:#fdf7f0;}
+.warn{border-left:5px solid var(--danger); background:#fbf0ee;}
+.ok{border-left:5px solid var(--green500); background:#f0f7f3;}
+.beginner p{margin:10px 0;}
+.beginner p:first-of-type{margin-top:0;}
+code{background:var(--cream100); padding:1px 6px; border-radius:5px; font-size:.9em;
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace; color:var(--green900);}
+pre{background:var(--code-bg); color:var(--code-fg); padding:14px; border-radius:10px;
+  overflow-x:auto; font-size:.79rem; line-height:1.5;
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;}
+pre code{background:none; color:inherit; padding:0;}
+.filepath{display:block; background:var(--green900); color:#cfe6da; font-size:.78rem;
+  padding:6px 12px; border-radius:8px 8px 0 0; margin-bottom:-8px; font-family:Consolas,monospace;}
+.filepath + pre{border-top-left-radius:0; border-top-right-radius:0;}
+.html-window{margin:12px 0;}
+.html-frame{display:block;width:100%;height:240px;border:1px solid var(--cream100);border-radius:0 0 10px 10px;background:#fff;}
+.html-window .filepath + .html-frame{margin-top:0;}
+table{width:100%; border-collapse:collapse; margin:14px 0; background:#fff;}
+th,td{border:1px solid var(--cream100); padding:10px 11px; text-align:left; font-size:.86rem;}
+th{background:var(--green700); color:#fff; font-weight:700;}
+tr:nth-child(even){background:var(--cream50);}
+.table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:14px 0;}
+.table-scroll table{min-width:480px; margin:0;}
+.toc{columns:1;}
+.toc a{
+  display:block; padding:13px 14px; margin-bottom:8px;
+  background:var(--cream50); border:1px solid var(--cream100);
+  border-radius:10px; text-decoration:none; font-size:.94rem;
+}
+.faq dt{font-weight:700; color:var(--green900); margin-top:14px;}
+.faq dd{margin:6px 0 0 0; color:var(--ink600);}
+.checklist{list-style:none; padding-left:0;}
+.checklist li{padding:6px 0 6px 30px; position:relative;}
+.checklist li::before{content:"\2611"; position:absolute; left:0; font-size:1.2rem; color:var(--green700);}
+.checklist li.pending::before{content:"\2610";}
+.pill{font-size:.72rem; background:var(--green500); color:#fff; padding:1px 8px; border-radius:999px;}
+.pill-bounce{background:var(--danger);}
+.pill-fail{background:var(--danger);}
+.hist-bounce,.hist-fail{color:var(--danger);}
+.note-pre{white-space:pre-wrap; font-family:inherit; margin:0;}
+.small{font-size:.85rem; color:var(--ink600);}
+.diagram{background:var(--cream50); border:1px dashed var(--cream100); padding:14px; border-radius:8px;
+  font-family:monospace; font-size:.74rem; white-space:pre; overflow-x:auto; line-height:1.5;}
+.mobile-jump{
+  display:flex; gap:8px; position:sticky; top:0; z-index:20;
+  background:rgba(247,244,236,.94); backdrop-filter:blur(8px);
+  padding:8px 0 10px; margin:-10px -14px 14px; padding-left:14px; padding-right:14px;
+  border-bottom:1px solid var(--cream100);
+}
+.mobile-jump a{
+  flex:1; text-align:center; padding:10px 8px;
+  background:#fff; border:1px solid var(--cream100); border-radius:10px;
+  text-decoration:none; font-size:.82rem; font-weight:600; color:var(--green900);
+}
+.ticket{border-top:3px solid var(--green500); padding-top:8px; margin-top:36px;}
+hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+@media (min-width:900px){
+  body{
+    font-size:17px; line-height:1.7;
+    background:linear-gradient(180deg,#ddd8cb 0%,#e8e3d8 80px,#ebe6db 100%);
+    min-height:100vh;
+  }
+  .mobile-jump{display:none;}
+  .wrap{
+    max-width:920px; margin:32px auto 72px; padding:52px 60px 64px;
+    background:#fff; border-radius:10px;
+    box-shadow:0 1px 2px rgba(15,61,46,.04),0 8px 32px rgba(15,61,46,.10),0 0 0 1px rgba(15,61,46,.05);
+  }
+  header.hero{border-radius:18px; padding:36px 40px; margin-bottom:32px;}
+  header.hero h1{font-size:2rem; letter-spacing:-.6px;}
+  header.hero p{font-size:1rem;}
+  .badge{font-size:.8rem; margin-bottom:0;}
+  h2{font-size:1.45rem; margin-top:44px; padding-bottom:10px;}
+  h3{font-size:1.12rem; margin-top:28px;}
+  .card{padding:22px 26px; margin:18px 0; border-radius:14px;}
+  pre{font-size:.88rem; padding:18px 20px;}
+  .diagram{font-size:.84rem; padding:20px;}
+  .toc{columns:2; gap:28px;}
+  .toc a{padding:3px 0; margin-bottom:0; background:none; border:none; border-radius:0; font-size:inherit;}
+  .toc a:hover{text-decoration:underline;}
+  .table-scroll{overflow:visible;}
+  .table-scroll table{min-width:0; width:100%;}
+  th,td{padding:10px 14px; font-size:.93rem;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="mobile-jump" aria-label="Quick jumps">
+  <a href="#toc">Index</a>
+  <a href="#tickets">Tickets</a>
+  <a href="#handoff">Handoff</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <span class="badge">Epic 5</span>
+    <span class="badge">5-restore-export-prefix-status</span>
+    <span class="badge">Rodieja · Local → Production</span>
+    <span class="badge">living summary</span>
+  </div>
+  <h1>Restore exportPrefix in database status() (Prod LOCAL_ download bug)</h1>
+  <p>This page is a study guide for the epic. Tickets must show <strong>this work’s</strong> compact code, commands, and results — not the same glossary copied from every other summary. Dark windows are artifacts to study.</p>
+  <p class="small" style="opacity:.85;">Slug <code>restore-export-prefix-status</code> · 0/2 in summarize · Generated 2026-12-11T06:25:59.577Z · active work <strong>1m</strong> (elapsed 39m 6s)</p>
+</header>
+
+<div class="card ok" id="time">
+  <strong>Active work time</strong>
+  <p>Counted only while the board sees work. Waiting for a Run / Approve click, overnight, or parked-in-done time is not included.</p>
+  <ul>
+    <li>Active (calendar of working windows): <strong>1m</strong></li>
+    <li>Agent effort (sum of tickets): <strong>1m</strong></li>
+    <li>Elapsed wall (first work → last event): <strong>39m 6s</strong></li>
+  </ul>
+  <p class="small">Started 2026-12-11T05:46:52.815Z · idle gap 3 min</p>
+</div>
+
+<div class="card beginner" id="for-whom">
+  <strong>Who this is for</strong>
+  <p>You are new to this harness language. Words like JOOQ, GATE_HTTP, IREPO, or summarize may be unfamiliar — this page explains them in plain English using only this ticket’s work.</p>
+</div>
+
+<div class="card note" id="how">
+  <strong>How to read this page</strong>
+  <ul><li>Read Basic concepts once (MariaDB, JOOQ, layers, gates).</li>
+<li>Skim Stack layers so you know which folder each role touches.</li>
+<li>Open What was built on each ticket: SQL, JOOQ, I* layers, .http status, React, compact HTML — those windows are this change, not a copied glossary.</li>
+<li>Walk the checklist as numbered steps — that is the real work contract.</li>
+<li>Use How you can verify to confirm without reading the whole tree first.</li></ul>
+</div>
+
+<div class="card" id="toc">
+  <h3 style="margin-top:0">Index</h3>
+  <div class="toc">
+    <a href="#for-whom">Who this is for</a>
+    <a href="#concepts">Basic concepts</a>
+    <a href="#board">Board flow</a>
+    <a href="#layers">Stack layers</a>
+    <a href="#time">Active time</a>
+    <a href="#log">Epic work log</a>
+    <a href="#tickets">Tickets (sections)</a>
+    <a href="#ROD-5-1">ROD-5-1 — Backend: put exportPrefix back on database status() <span class="small">(done)</span></a>
+<a href="#ROD-5-2">ROD-5-2 — feature/5-restore-export-prefix-status <span class="small">(completed)</span></a>
+    <a href="#handoff">Git command + Supervisor / Manager</a>
+    <a href="#faq">FAQ for beginners</a>
+    <a href="#file">Where this file lives</a>
+  </div>
+</div>
+
+<h2 id="concepts">Basic concepts (read once)</h2>
+<div class="card beginner">
+<p><strong>MariaDB (0.database)</strong> — The real database. SQL lives in canonical_sql/. Scripts create/start the container and load schema. Agents do not invent fake data stores.</p>
+<p><strong>JOOQ</strong> — A tool that reads your live tables and generates Java classes (POJOs). Backend code must use those generated types — never hand-write table DTOs.</p>
+<p><strong>Spring layers</strong> — Strict order: JOOQ POJOs → repository interfaces → repositories → service interfaces → services → controller interfaces → controllers → .http under src/test/java/.../http that prove the API. English Javadoc on every I* layer.</p>
+<p><strong>GATE_HTTP</strong> — Frontend must wait until backend .http requests return success (2xx). That proof unlocks UI work.</p>
+<p><strong>React path</strong> — Frontend order is services (HTTP clients) → hooks → pages. Pages should not call raw HTTP helpers directly.</p>
+<p><strong>Summarize</strong> — Final wrap-up column. The living HTML grew from the first claim/move (all tickets, including testing → doing). After every ticket is in done, this column plus handoff store the git command and Supervisor / Manager note.</p>
+<p><strong>Evidence</strong> — Compact fenced snippets on the ticket (## Evidence): SQL, JOOQ, IRepository/Repository, .http request+status, Axios/hook/page, HTML preview. Without them every epic summary looks the same.</p>
+<p><strong>local-ready</strong> — Product tickets park here after AI testing. When all are ready, integrate into feature/{n}-{slug}.</p>
+<p><strong>smoke-local</strong> — Human smoke ONCE on Local for the integrated feature/{n}-{slug} (_epic). Not per ticket. Unlocks Dev→Stage→UAT.</p>
+<p><strong>qa-development / qa-stage / qa-uat</strong> — Smoke unified feature/{n}-{slug} on features/{development,stage,UAT}. qa-uat is human.</p>
+<p><strong>done</strong> — Product tickets park here ONLY after feature qa-uat.</p>
+<p><strong>next-release</strong> — Board col 9: batch queue of feature/{n}-{slug}. After qa-uat: count, ASK human ship-alone vs hold here; UI 0 ≠ auto-ship. Hold → later release/{MM.DD}.</p>
+<p><strong>production</strong> — Human Production land of single feature/{} or release/{MM.DD} onto both mains.</p>
+</div>
+
+<h2 id="board">Board flow</h2>
+<div class="card">
+  <div class="diagram">backlog — waiting
+  → doing — implement one checklist item at a time (no verification yet)
+  → testing — run role verification and set flags
+  → done — flags set (tests_ok / http_ok / build_ok); wait until the whole epic is done
+  → summarize — wrap-up: living HTML already grew; git + Supervisor / Manager via handoff (this page)</div>
+  <p class="small">This page refreshes on claim, checklist, fail, and every column move (including testing → doing). Epic % is column + checklist and reaches 100% when every issue is in <code>summarize</code> with its checklist complete.</p>
+</div>
+
+<h2 id="layers">Stack layers (this harness)</h2>
+<div class="table-scroll">
+<table>
+  <tr><th>Layer / path</th><th>Why it exists</th></tr>
+  <tr><td><code>0.database/</code></td><td>Schema and DB lifecycle (ensure_db / setup_db). Role: database.</td></tr>
+<tr><td><code>1.backend/&lt;module_name&gt;/ (start.spring.io Maven · JOOQ → IREPO → … → CTRL → src/test/java/.../http)</code></td><td>API and business rules. Role: backend. codegen after schema changes. Name from .ai/project.yaml.</td></tr>
+<tr><td><code>2.frontend/&lt;module_name&gt;/ (services → hooks → pages)</code></td><td>UI after GATE_HTTP. Role: frontend. Same module_name as backend.</td></tr>
+<tr><td><code>.linear/</code></td><td>Private board (issues, claims, %). Role: orchestrator for board hygiene.</td></tr>
+<tr><td><code>.docs/journey/</code></td><td>Human-readable epic story; stays aligned with board outcomes.</td></tr>
+</table>
+</div>
+<p class="small">Never invert the chain: database (if schema changed) → JOOQ → backend layers → .http → frontend.</p>
+
+<h2 id="log">Epic work log</h2>
+<div class="card">
+  <p class="small">Board-wide timeline (same events as <code>board/_history/log.jsonl</code>). Returns to an earlier column are marked.</p>
+  <ul>
+<li class=""><code>2026-12-11T05:46:52.433Z</code> create ROD-5-1</li>
+<li class=""><code>2026-12-11T05:46:52.814Z</code> ROD-5-1 claimed by Auto</li>
+<li class=""><code>2026-12-11T05:47:17.921Z</code> checklist ROD-5-1</li>
+<li class=""><code>2026-12-11T05:47:21.570Z</code> ROD-5-1 doing → testing</li>
+<li class=""><code>2026-12-11T05:47:21.966Z</code> checklist ROD-5-1</li>
+<li class="hist-bounce"><code>2026-12-11T05:47:24.579Z</code> ROD-5-1 testing → local-ready (AI testing passed; ticket parked local-ready for integrate)</li>
+<li class=""><code>2026-12-11T05:47:36.414Z</code> create ROD-5-2</li>
+<li class=""><code>2026-12-11T05:47:36.905Z</code> ROD-5-2 backlog → doing (feature card after integrate → human smoke-local)</li>
+<li class=""><code>2026-12-11T05:47:37.382Z</code> ROD-5-2 doing → testing (feature card after integrate → human smoke-local)</li>
+<li class="hist-bounce"><code>2026-12-11T05:47:37.855Z</code> ROD-5-2 testing → smoke-local (feature card after integrate → human smoke-local)</li>
+<li class=""><code>2026-12-11T05:54:44.991Z</code> ROD-5-2 smoke-local → qa-development (human-authorized: Local feature smoke OK on _epic — LOCAL_sistema_vehicular_20261210_235422.sql.gz download)</li>
+<li class=""><code>2026-12-11T05:55:12.661Z</code> ROD-5-2 qa-development → qa-stage (Dev@tip exportPrefix restored; props untouched DEV)</li>
+<li class=""><code>2026-12-11T05:55:13.013Z</code> ROD-5-2 qa-stage → qa-uat (Stage+UAT tips pushed; exportPrefix restored; props STG/UAT untouched; human UAT next)</li>
+<li class=""><code>2026-12-11T06:02:39.655Z</code> ROD-5-1 local-ready → done (human-authorized: UAT OK; human holds for batch next-release)</li>
+<li class=""><code>2026-12-11T06:02:39.928Z</code> ROD-5-2 qa-uat → next-release (human-authorized: hold for batch — test release/{MM.DD} with upcoming epic 6)</li>
+<li class=""><code>2026-12-11T06:16:38.365Z</code> ROD-5-2 next-release → production (human-authorized: cut release/12.11 with feature/5+6)</li>
+<li class=""><code>2026-12-11T06:25:59.538Z</code> ROD-5-2 production → completed (human-authorized: Prod smoke OK PROD_ dump; Local main release/12.11)</li>
+  </ul>
+</div>
+
+<hr>
+
+<h2 id="tickets">Tickets (sections)</h2>
+<p class="small">Every ticket in this epic — not only those already in <code>summarize</code>.</p>
+
+<section class="ticket" id="ROD-5-1">
+  <h2>ROD-5-1 — Backend: put exportPrefix back on database status()</h2>
+  <p><span class="pill" style="background:var(--copper600)">column:done</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:backend</span> · agent <code>Auto</code> · active <strong>31s</strong></p>
+  <p class="small">Work folder (required after claim): <code>.worktrees/5-restore-export-prefix-status/ROD-5-1</code> · ticket branch <code>ticket/5-restore-export-prefix-status/ROD-5-1</code> · ships on <code>feature/5-restore-export-prefix-status</code> after integrate (one push).</p>
+
+  <h3>Goal</h3>
+  <div class="card ok">
+    <p>Backend: put exportPrefix back on database status()</p>
+    <p class="small">Checklist progress: <strong>2/2</strong>.</p>
+  </div>
+
+  <h3>Role</h3>
+  <div class="card note">
+    <p>Owns Spring + JOOQ under 1.backend/&lt;module_name&gt;/. Proves the API with .http (http_ok) and/or tests (tests_ok).</p>
+  </div>
+
+  <h3>Checklist</h3>
+  <div class="card">
+    <ul class="checklist">
+<li class=""><strong>Step 1.</strong> Implement</li>
+<li class=""><strong>Step 2.</strong> Verify locally (in testing — after `move testing`)</li>
+    </ul>
+  </div>
+
+  <h3>What was built (this ticket)</h3>
+  <div class="card warn">
+  <p><strong>No layer evidence yet.</strong> This ticket has board history but no compact code/command/result windows. A beginner cannot see what changed; a senior cannot audit the layer. After each checklist item record evidence:</p>
+  <pre><code>node scripts/board.mjs evidence ROD-5-1 --title "…" --path "file" --lang sql --code-file … --command "…" --result-file …</code></pre>
+  <p class="small">Expected windows for role <code>backend</code>:</p><ul><li>JOOQ codegen command + result (mvn -Pjooq-codegen)</li>
+<li>JOOQ POJO / generated field</li>
+<li>IRepository</li>
+<li>Repository</li>
+<li>IService</li>
+<li>Service</li>
+<li>IController</li>
+<li>Controller</li>
+<li>Unit test snippet if mvn test ran</li>
+<li>.http request</li>
+<li>HTTP result (status/body; 401 then 2xx if JWT)</li>
+<li>What you edited if .http failed, then why it passed</li></ul>
+</div>
+
+  <h3>Board history</h3>
+  <div class="card">
+    <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
+    <ul>
+<li class=""><code>2026-12-11T06:02:39.650Z moved local-ready → done (human-authorized: UAT OK; human holds for batch next-release)</code></li>
+<li class="hist-bounce"><code>2026-12-11T05:47:24.570Z moved testing → local-ready (AI testing passed; ticket parked local-ready for integrate)</code> <span class="pill pill-bounce">returned</span></li>
+<li class=""><code>2026-12-11T05:47:21.961Z checklist item 2 marked</code></li>
+<li class=""><code>2026-12-11T05:47:21.561Z moved doing → testing</code></li>
+<li class=""><code>2026-12-11T05:47:17.914Z checklist item 1 marked</code></li>
+<li class=""><code>2026-12-11T05:46:52.808Z claimed by Auto → doing</code></li>
+<li class=""><code>2026-12-11T05:46:52.427Z created → backlog</code></li>
+    </ul>
+  </div>
+
+  <h3>How you can verify this ticket</h3>
+  <div class="card step">
+    <ul>
+<li>If schema changed, JOOQ codegen should have been run against the live DB.</li>
+<li>Confirm layer order was respected (no skipping to controllers first).</li>
+<li>Confirm old Spring Boot was stopped and a fresh process started before .http.</li>
+<li>Hit src/test/java/&lt;package&gt;/http/*.http until 2xx; if not 2xx, run/add unit tests (mvn test), fix, restart, retry.</li>
+<li>Confirm http_ok and tests_ok in frontmatter when each applied.</li>
+    </ul>
+    <span class="filepath">copy-paste</span><pre><code>cd 1.backend/&lt;module_name&gt;</code></pre>
+<span class="filepath">copy-paste</span><pre><code>mvn -Pjooq-codegen generate-sources</code></pre>
+<span class="filepath">copy-paste</span><pre><code>mvn test</code></pre>
+<span class="filepath">copy-paste</span><pre><code>mvn spring-boot:run</code></pre>
+  </div>
+</section>
+
+<section class="ticket" id="ROD-5-2">
+  <h2>ROD-5-2 — feature/5-restore-export-prefix-status</h2>
+  <p><span class="pill" style="background:var(--copper600)">column:completed</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · active <strong>28s</strong></p>
+  <p class="small">Work folder (required after claim): <code>.worktrees/5-restore-export-prefix-status/ROD-5-2</code> · ticket branch <code>ticket/5-restore-export-prefix-status/ROD-5-2</code> · ships on <code>feature/5-restore-export-prefix-status</code> after integrate (one push).</p>
+
+  <h3>Goal</h3>
+  <div class="card ok">
+    <p>feature/5-restore-export-prefix-status</p>
+    <p class="small">Checklist progress: <strong>0/2</strong>.</p>
+  </div>
+
+  <h3>Role</h3>
+  <div class="card note">
+    <p>Creates the journey/epic/issues (all of them first on large briefs) and keeps next/claim healthy. Does not write product features.</p>
+  </div>
+
+  <h3>Checklist</h3>
+  <div class="card">
+    <ul class="checklist">
+<li class="pending"><strong>Step 1.</strong> Implement <span class="pill">pending</span></li>
+<li class="pending"><strong>Step 2.</strong> Verify locally (in testing — after `move testing`) <span class="pill">pending</span></li>
+    </ul>
+  </div>
+
+  <h3>What was built (this ticket)</h3>
+  <div class="card warn">
+  <p><strong>No layer evidence yet.</strong> This ticket has board history but no compact code/command/result windows. A beginner cannot see what changed; a senior cannot audit the layer. After each checklist item record evidence:</p>
+  <pre><code>node scripts/board.mjs evidence ROD-5-2 --title "…" --path "file" --lang sql --code-file … --command "…" --result-file …</code></pre>
+  <p class="small">Expected windows for role <code>orchestrator</code>:</p><ul><li>Journey or board snippet that defined the tickets</li></ul>
+</div>
+
+  <h3>Board history</h3>
+  <div class="card">
+    <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
+    <ul>
+<li class=""><code>2026-12-11T06:25:59.530Z moved production → completed (human-authorized: Prod smoke OK PROD_ dump; Local main release/12.11)</code></li>
+<li class=""><code>2026-12-11T06:16:38.357Z moved next-release → production (human-authorized: cut release/12.11 with feature/5+6)</code></li>
+<li class=""><code>2026-12-11T06:02:39.922Z moved qa-uat → next-release (human-authorized: hold for batch — test release/{MM.DD} with upcoming epic 6)</code></li>
+<li class=""><code>2026-12-11T05:55:13.007Z moved qa-stage → qa-uat (Stage+UAT tips pushed; exportPrefix restored; props STG/UAT untouched; human UAT next)</code></li>
+<li class=""><code>2026-12-11T05:55:12.655Z moved qa-development → qa-stage (Dev@tip exportPrefix restored; props untouched DEV)</code></li>
+<li class=""><code>2026-12-11T05:54:44.984Z moved smoke-local → qa-development (human-authorized: Local feature smoke OK on _epic — LOCAL_sistema_vehicular_20261210_235422.sql.gz download)</code></li>
+<li class="hist-bounce"><code>2026-12-11T05:47:37.848Z moved testing → smoke-local (feature card after integrate → human smoke-local)</code> <span class="pill pill-bounce">returned</span></li>
+<li class=""><code>2026-12-11T05:47:37.373Z moved doing → testing (feature card after integrate → human smoke-local)</code></li>
+<li class=""><code>2026-12-11T05:47:36.898Z moved backlog → doing (feature card after integrate → human smoke-local)</code></li>
+<li class=""><code>2026-12-11T05:47:36.405Z created → backlog</code></li>
+    </ul>
+  </div>
+
+  <h3>How you can verify this ticket</h3>
+  <div class="card step">
+    <ul>
+<li>Confirm epic/journey files exist and issues have a blocked_by chain that matches layer order.</li>
+<li>Confirm this ticket reached done, then summarize only after every epic ticket is in done. Living HTML is under summaries/&lt;n&gt;-&lt;slug&gt;-beginner.html (Open living summary). Wrap-up: handoff records git + Supervisor / Manager.</li>
+    </ul>
+    
+  </div>
+</section>
+
+<h2 id="handoff">Git command + Supervisor / Manager</h2>
+<p class="small">Recorded on the board at wrap-up so the SUMMARIZE column tracks the same git line and note the agent proposed.</p>
+<div class="card warn">
+  <p>The Supervisor / Manager note is not on the board yet. When every ticket is in <code>summarize</code>, record it so this page can track the epic:</p>
+  <pre><code>node scripts/board.mjs handoff 5 --git &quot;cd .worktrees/5-restore-export-prefix-status/_epic &amp;&amp; git push -u origin feature/5-restore-export-prefix-status&quot; --note-file summaries/handoff-note.txt</code></pre>
+  <p class="small">Until then, the suggested git line is:</p>
+  <pre><code>cd .worktrees/5-restore-export-prefix-status/_epic &amp;&amp; git push -u origin feature/5-restore-export-prefix-status</code></pre>
+</div>
+
+<h2 id="faq">FAQ for beginners</h2>
+<div class="card">
+  <dl class="faq">
+<dt>What is JOOQ in one sentence?</dt><dd>It turns your MariaDB tables into generated Java classes so the backend talks to the database safely.</dd>
+<dt>Why can’t frontend start earlier?</dt><dd>Because GATE_HTTP means the API contract is proven. Building screens against an unfinished API causes rework.</dd>
+<dt>Why summarize after done?</dt><dd>Done is for agents and flags. Tickets stay in done until the whole epic is done. The HTML is living from the first claim/move. Then summarize is wrap-up; handoff stores the git command and Supervisor / Manager note.</dd>
+<dt>Where do .http files go?</dt><dd>Inside the Maven test tree: 1.backend/&lt;module_name&gt;/src/test/java/&lt;package&gt;/http/. Not next to pom.xml. SQL stays in 0.database/canonical_sql/.</dd>
+<dt>Where is the board of record?</dt><dd>Only under .linear/ on disk (UI brand private.board). No cloud issue-tracker API is required.</dd>
+  </dl>
+</div>
+
+<h2 id="file">Where this file lives</h2>
+<div class="card note">
+  <p>Board path (relative to the private.board root):</p>
+  <pre><code>epics/5-restore-export-prefix-status/summaries/5-restore-export-prefix-status-beginner.html</code></pre>
+  <p class="small">Refreshes on board moves. Wrap-up: <code>node scripts/board.mjs handoff 5 --git "…" --note-file …</code> then <code>summarize-epic 5</code>.</p>
+</div>
+
+</div>
+</body>
+</html>

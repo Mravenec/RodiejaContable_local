@@ -1,0 +1,77 @@
+{
+  "idle_ms": 180000,
+  "started_at": "2026-12-11T06:02:40.938Z",
+  "finished_at": null,
+  "issues": {
+    "ROD-6-1": {
+      "active_ms": 26727,
+      "paused": false,
+      "open": null,
+      "segments": [
+        {
+          "start": "2026-12-11T06:02:40.938Z",
+          "end": "2026-12-11T06:03:07.665Z",
+          "ms": 26727,
+          "close": "idle",
+          "agent": "Auto"
+        },
+        {
+          "start": "2026-12-11T06:09:17.892Z",
+          "end": "2026-12-11T06:09:17.892Z",
+          "ms": 0,
+          "close": "done",
+          "agent": "Auto"
+        },
+        {
+          "start": "2026-12-11T06:26:07.758Z",
+          "end": "2026-12-11T06:26:07.758Z",
+          "ms": 0,
+          "close": "summarize",
+          "agent": "Auto"
+        }
+      ]
+    },
+    "ROD-6-2": {
+      "active_ms": 129590,
+      "paused": false,
+      "open": null,
+      "segments": [
+        {
+          "start": "2026-12-11T06:03:49.628Z",
+          "end": "2026-12-11T06:04:05.411Z",
+          "ms": 15783,
+          "close": "idle",
+          "agent": null
+        },
+        {
+          "start": "2026-12-11T06:07:32.860Z",
+          "end": "2026-12-11T06:09:18.491Z",
+          "ms": 105631,
+          "close": "idle",
+          "agent": null
+        },
+        {
+          "start": "2026-12-11T06:16:38.722Z",
+          "end": "2026-12-11T06:16:38.722Z",
+          "ms": 0,
+          "close": "idle",
+          "agent": null
+        },
+        {
+          "start": "2026-12-11T06:25:59.949Z",
+          "end": "2026-12-11T06:26:08.125Z",
+          "ms": 8176,
+          "close": "summarize",
+          "agent": null
+        }
+      ]
+    }
+  },
+  "land": {
+    "started_at": null,
+    "finished_at": null,
+    "paused": false,
+    "open": null,
+    "segments": []
+  }
+}

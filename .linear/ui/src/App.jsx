@@ -370,16 +370,27 @@ function Board({ data, onOpenIssue }) {
             <ul>
               {(data.board[c.id] || []).map((issue) => {
                 const cl = issue.checklist;
+                const epicColor = issue.epicColor || data.meta?.color || "#b45309";
+                const isGlobalCol = (data.global_columns || []).includes(c.id);
                 return (
-                  <li key={issue.id}>
+                  <li key={`${issue.epicId || data.meta?.id}-${issue.id}`}>
                     <button
                       type="button"
-                      className="card"
+                      className={`card${issue.foreign ? " card-foreign" : ""}`}
+                      style={{ borderLeftColor: epicColor, borderLeftWidth: 3 }}
                       onClick={() => onOpenIssue(issue.id)}
                     >
-                      <div className="card-id mono">{issue.id}</div>
+                      <div className="card-id mono" style={{ color: epicColor }}>
+                        {issue.id}
+                      </div>
                       <div className="card-title">{issue.title}</div>
                       <div className="card-meta muted">
+                        {isGlobalCol && issue.epicKey ? (
+                          <span className="epic-chip mono" style={{ color: epicColor }}>
+                            {issue.epicKey}
+                            {" · "}
+                          </span>
+                        ) : null}
                         <span className="role">{issue.role}</span>
                         {issue.agent ? <span> · {issue.agent}</span> : null}
                         {cl?.total ? (
@@ -673,9 +684,11 @@ export default function App() {
           cursor: pointer;
         }
         .card:hover { border-color: var(--accent); }
+        .card-foreign { opacity: .92; background: rgba(20,24,32,.55); }
         .card-id { font-size: .7rem; color: var(--accent); margin-bottom: .25rem; }
         .card-title { font-size: .88rem; line-height: 1.35; }
         .card-meta { font-size: .75rem; margin-top: .35rem; }
+        .epic-chip { font-weight: 600; letter-spacing: .02em; }
         .role { text-transform: uppercase; letter-spacing: .04em; }
 
         .issue-overlay {

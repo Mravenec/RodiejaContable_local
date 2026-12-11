@@ -292,11 +292,21 @@ async function cmdEpicCreate(config, argv) {
   const epicPath = path.join(ROOT, "epics", dirName);
   if (fs.existsSync(epicPath)) throw new Error(`Epic exists: ${dirName}`);
   ensureBoardFolders(config, epicPath);
+  // Rotate distinct epic colors so next-release queue cards are visually separable
+  const EPIC_PALETTE = [
+    "#c2410c", // terracotta
+    "#0f766e", // teal
+    "#1d4ed8", // blue
+    "#a16207", // ochre
+    "#be123c", // rose
+    "#4338ca", // indigo
+  ];
+  const existing = epicDirs().length;
   const meta = {
     id: Number(n),
     slug,
     title,
-    color: flag(argv, "--color") || "#b45309",
+    color: flag(argv, "--color") || EPIC_PALETTE[existing % EPIC_PALETTE.length],
     status: "planned",
     created_at: nowIso(),
     updated_at: nowIso(),

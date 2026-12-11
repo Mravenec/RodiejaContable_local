@@ -1,0 +1,84 @@
+{
+  "idle_ms": 180000,
+  "started_at": "2026-12-11T05:46:52.815Z",
+  "finished_at": null,
+  "issues": {
+    "ROD-5-1": {
+      "active_ms": 31768,
+      "paused": false,
+      "open": null,
+      "segments": [
+        {
+          "start": "2026-12-11T05:46:52.815Z",
+          "end": "2026-12-11T05:47:24.583Z",
+          "ms": 31768,
+          "close": "idle",
+          "agent": "Auto"
+        },
+        {
+          "start": "2026-12-11T06:02:39.657Z",
+          "end": "2026-12-11T06:02:39.657Z",
+          "ms": 0,
+          "close": "done",
+          "agent": "Auto"
+        },
+        {
+          "start": "2026-12-11T06:26:06.925Z",
+          "end": "2026-12-11T06:26:06.925Z",
+          "ms": 0,
+          "close": "summarize",
+          "agent": "Auto"
+        }
+      ]
+    },
+    "ROD-5-2": {
+      "active_ms": 36684,
+      "paused": false,
+      "open": null,
+      "segments": [
+        {
+          "start": "2026-12-11T05:47:36.909Z",
+          "end": "2026-12-11T05:47:37.858Z",
+          "ms": 949,
+          "close": "idle",
+          "agent": null
+        },
+        {
+          "start": "2026-12-11T05:54:44.993Z",
+          "end": "2026-12-11T05:55:13.016Z",
+          "ms": 28023,
+          "close": "idle",
+          "agent": null
+        },
+        {
+          "start": "2026-12-11T06:02:39.932Z",
+          "end": "2026-12-11T06:02:39.932Z",
+          "ms": 0,
+          "close": "idle",
+          "agent": null
+        },
+        {
+          "start": "2026-12-11T06:16:38.368Z",
+          "end": "2026-12-11T06:16:38.368Z",
+          "ms": 0,
+          "close": "idle",
+          "agent": null
+        },
+        {
+          "start": "2026-12-11T06:25:59.541Z",
+          "end": "2026-12-11T06:26:07.253Z",
+          "ms": 7712,
+          "close": "summarize",
+          "agent": null
+        }
+      ]
+    }
+  },
+  "land": {
+    "started_at": null,
+    "finished_at": null,
+    "paused": false,
+    "open": null,
+    "segments": []
+  }
+}

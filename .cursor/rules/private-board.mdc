@@ -5,7 +5,7 @@ alwaysApply: true
 
 # private.board + journey Epic
 
-1. Board of record: `.linear/` via `node .linear/scripts/board.mjs` (UI brand **private.board**).
+1. Board of record: `.linear/` via `node .linear/scripts/board.mjs` (UI brand **private.board**). Column **`next-release`** is a **global** queue in the UI (`board.global_columns`): cards from every epic, tinted by `meta.color`.
 2. Epic narrative: `.docs/journey/{n}-{slug}.md` — created with `node .ai/scripts/epic-new.mjs` (full story there; board issues = tickets; no `.ai/tickets/`).
 3. Never call a cloud issue-tracker API/MCP.
 4. Flow: `next` → `claim` → do one checklist item → **immediately mark it** → **`evidence <ID>`** (compact code/command/result for the living HTML) → repeat in `doing` → **`move testing`** (verify + flags). If verification fails: `fail <ID> --reason "…"` (testing → doing, claim kept) or `move doing --reason "…"`, fix, then `move testing` again. When flags pass: **`worktree-finish`** (commit then park in `done`). The living HTML at `epics/{n}-{slug}/summaries/{n}-{slug}-beginner.html` refreshes on every move and evidence pulse. When **every** ticket is in `done`, agents **`worktree-integrate`** (prunes ticket folders; **fails** if leftovers remain), then **`summarize`** and **`handoff`** (git line + Supervisor / Manager smoke note into that HTML), then **`worktree-push`** (publishes `feature/{n}-{slug}`, drops `_epic` and leftover ticket folders). Work-then-mark: `.ai/rules/board-checklist-order.md`. Living evidence: `.ai/rules/living-summary.md`.

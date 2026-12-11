@@ -1,0 +1,19 @@
+{"at":"2026-12-11T05:46:52.433Z","type":"create","issueId":"ROD-5-1","column":"backlog"}
+{"at":"2026-12-11T05:46:52.814Z","type":"claim","issueId":"ROD-5-1","agent":"Auto"}
+{"at":"2026-12-11T05:47:17.921Z","type":"checklist","issueId":"ROD-5-1","item":"1"}
+{"at":"2026-12-11T05:47:21.570Z","type":"move","issueId":"ROD-5-1","from":"doing","to":"testing"}
+{"at":"2026-12-11T05:47:21.966Z","type":"checklist","issueId":"ROD-5-1","item":"2"}
+{"at":"2026-12-11T05:47:24.579Z","type":"move","issueId":"ROD-5-1","from":"testing","to":"local-ready","reason":"AI testing passed; ticket parked local-ready for integrate"}
+{"at":"2026-12-11T05:47:36.414Z","type":"create","issueId":"ROD-5-2","column":"backlog"}
+{"at":"2026-12-11T05:47:36.905Z","type":"move","issueId":"ROD-5-2","from":"backlog","to":"doing","reason":"feature card after integrate → human smoke-local"}
+{"at":"2026-12-11T05:47:37.382Z","type":"move","issueId":"ROD-5-2","from":"doing","to":"testing","reason":"feature card after integrate → human smoke-local"}
+{"at":"2026-12-11T05:47:37.855Z","type":"move","issueId":"ROD-5-2","from":"testing","to":"smoke-local","reason":"feature card after integrate → human smoke-local"}
+{"at":"2026-12-11T05:54:44.991Z","type":"move","issueId":"ROD-5-2","from":"smoke-local","to":"qa-development","reason":"human-authorized: Local feature smoke OK on _epic — LOCAL_sistema_vehicular_20261210_235422.sql.gz download"}
+{"at":"2026-12-11T05:55:12.661Z","type":"move","issueId":"ROD-5-2","from":"qa-development","to":"qa-stage","reason":"Dev@tip exportPrefix restored; props untouched DEV"}
+{"at":"2026-12-11T05:55:13.013Z","type":"move","issueId":"ROD-5-2","from":"qa-stage","to":"qa-uat","reason":"Stage+UAT tips pushed; exportPrefix restored; props STG/UAT untouched; human UAT next"}
+{"at":"2026-12-11T06:02:39.655Z","type":"move","issueId":"ROD-5-1","from":"local-ready","to":"done","reason":"human-authorized: UAT OK; human holds for batch next-release"}
+{"at":"2026-12-11T06:02:39.928Z","type":"move","issueId":"ROD-5-2","from":"qa-uat","to":"next-release","reason":"human-authorized: hold for batch — test release/{MM.DD} with upcoming epic 6"}
+{"at":"2026-12-11T06:16:38.365Z","type":"move","issueId":"ROD-5-2","from":"next-release","to":"production","reason":"human-authorized: cut release/12.11 with feature/5+6"}
+{"at":"2026-12-11T06:25:59.538Z","type":"move","issueId":"ROD-5-2","from":"production","to":"completed","reason":"human-authorized: Prod smoke OK PROD_ dump; Local main release/12.11"}
+{"at":"2026-12-11T06:26:06.966Z","type":"move","issueId":"ROD-5-1","from":"done","to":"summarize","reason":"release/12.11 landed both mains","summary_html":"summaries/5-restore-export-prefix-status-beginner.html"}
+{"at":"2026-12-11T06:26:07.305Z","type":"move","issueId":"ROD-5-2","from":"completed","to":"summarize","reason":"release/12.11 landed both mains","summary_html":"summaries/5-restore-export-prefix-status-beginner.html"}

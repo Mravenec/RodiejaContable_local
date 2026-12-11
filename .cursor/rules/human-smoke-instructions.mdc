@@ -18,6 +18,7 @@ For `smoke-local`, `qa-uat`, **ship-vs-batch (after UAT)**, Production (EC2/DDL/
 8. Remind: **git sync = whole repo on EC2 disk**; **mvn = JAR only**; **public FE = Netlify**.
 9. **`smoke-local` is once per feature** (after integrate on `_epic`) — not per product ticket. **No Dev/Stage/UAT until the human approves that smoke**. Never invent `human-authorized` for it.
 10. **After `qa-uat` OK:** count ready `feature/{}`, then **ASK** ship-alone vs **`next-release`**. Empty column 9 ≠ auto-ship. **No** Prod `main` push / EC2 until they answer (`next-release.mdc`).
-11. After epic **100% summarize**, Local `main` publish uses **`local-main-handoff`** (propose only; never run).
+11. **After cutting `release/{MM.DD}`:** human **UAT smoke of the combined release** before Prod `main` / EC2. Local `main` only **after** Prod smoke OK — never at cut/land Prod.
+12. After epic **100% summarize**, Local `main` publish uses **`local-main-handoff`** (propose only; never run).
 
 Canonical: `RodiejaContable_Deployment/.agents/specs/human-smoke-instructions.md` + `ec2-production-commands.md`.
