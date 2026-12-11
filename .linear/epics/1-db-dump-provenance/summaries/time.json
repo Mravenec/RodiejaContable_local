@@ -46,15 +46,18 @@
       ]
     },
     "ROD-1-4": {
-      "active_ms": 0,
+      "active_ms": 108790,
       "paused": false,
-      "open": {
-        "start": "2026-12-11T01:00:14.809Z",
-        "last": "2026-12-11T01:02:00.663Z",
-        "agent": "Auto",
-        "event": "checklist"
-      },
-      "segments": []
+      "open": null,
+      "segments": [
+        {
+          "start": "2026-12-11T01:00:14.809Z",
+          "end": "2026-12-11T01:02:03.599Z",
+          "ms": 108790,
+          "close": "done",
+          "agent": "Auto"
+        }
+      ]
     }
   },
   "land": {
