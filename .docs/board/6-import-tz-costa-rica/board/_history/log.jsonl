@@ -15,3 +15,7 @@
 {"at":"2026-12-11T06:09:18.487Z","type":"move","issueId":"ROD-6-2","from":"qa-uat","to":"next-release","reason":"human-authorized: hold for batch — park with feature/5 to test release/{MM.DD}; ask if wait for another feature"}
 {"at":"2026-12-11T06:16:38.721Z","type":"move","issueId":"ROD-6-2","from":"next-release","to":"production","reason":"human-authorized: cut release/12.11 with feature/5+6"}
 {"at":"2026-12-11T06:25:59.946Z","type":"move","issueId":"ROD-6-2","from":"production","to":"completed","reason":"human-authorized: Prod smoke OK PROD_ dump; Local main release/12.11"}
+{"at":"2026-12-11T06:26:07.810Z","type":"move","issueId":"ROD-6-1","from":"done","to":"summarize","reason":"release/12.11 landed both mains","summary_html":"summaries/6-import-tz-costa-rica-beginner.html"}
+{"at":"2026-12-11T06:26:08.169Z","type":"move","issueId":"ROD-6-2","from":"completed","to":"summarize","reason":"release/12.11 landed both mains","summary_html":"summaries/6-import-tz-costa-rica-beginner.html"}
+{"at":"2026-12-11T06:35:19.801Z","type":"checklist","issueId":"ROD-6-2","item":"1"}
+{"at":"2026-12-11T06:35:20.223Z","type":"checklist","issueId":"ROD-6-2","item":"2"}

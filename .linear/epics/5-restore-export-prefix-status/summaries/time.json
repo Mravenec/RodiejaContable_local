@@ -34,7 +34,12 @@
     "ROD-5-2": {
       "active_ms": 36684,
       "paused": false,
-      "open": null,
+      "open": {
+        "start": "2026-12-11T06:35:18.984Z",
+        "last": "2026-12-11T06:35:19.370Z",
+        "agent": null,
+        "event": "checklist"
+      },
       "segments": [
         {
           "start": "2026-12-11T05:47:36.909Z",

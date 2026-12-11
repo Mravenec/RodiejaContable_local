@@ -18,8 +18,8 @@ feature/5-restore-export-prefix-status
 
 Mark in order, one `checklist <id> n` command per item, immediately after that step is finished.
 
-- [ ] Implement
-- [ ] Verify locally (in testing — after `move testing`)
+- [x] Implement
+- [x] Verify locally (in testing — after `move testing`)
 
 ## Evidence
 
@@ -27,6 +27,8 @@ Layer artifacts for the living HTML (code, commands, results). Compact windows �
 
 ## History
 
+- 2026-12-11T06:35:19.360Z checklist item 2 marked
+- 2026-12-11T06:35:18.977Z checklist item 1 marked
 - 2026-12-11T06:26:07.302Z epic summary HTML → summaries/5-restore-export-prefix-status-beginner.html
 - 2026-12-11T06:26:07.243Z moved completed → summarize (release/12.11 landed both mains)
 - 2026-12-11T06:25:59.530Z moved production → completed (human-authorized: Prod smoke OK PROD_ dump; Local main release/12.11)

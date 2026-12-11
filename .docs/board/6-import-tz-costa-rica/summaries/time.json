@@ -21,17 +21,24 @@
           "ms": 0,
           "close": "done",
           "agent": "Auto"
+        },
+        {
+          "start": "2026-12-11T06:26:07.758Z",
+          "end": "2026-12-11T06:26:07.758Z",
+          "ms": 0,
+          "close": "summarize",
+          "agent": "Auto"
         }
       ]
     },
     "ROD-6-2": {
-      "active_ms": 121414,
+      "active_ms": 129590,
       "paused": false,
       "open": {
-        "start": "2026-12-11T06:25:59.949Z",
-        "last": "2026-12-11T06:25:59.949Z",
+        "start": "2026-12-11T06:35:19.803Z",
+        "last": "2026-12-11T06:35:20.227Z",
         "agent": null,
-        "event": "move"
+        "event": "checklist"
       },
       "segments": [
         {
@@ -53,6 +60,13 @@
           "end": "2026-12-11T06:16:38.722Z",
           "ms": 0,
           "close": "idle",
+          "agent": null
+        },
+        {
+          "start": "2026-12-11T06:25:59.949Z",
+          "end": "2026-12-11T06:26:08.125Z",
+          "ms": 8176,
+          "close": "summarize",
           "agent": null
         }
       ]

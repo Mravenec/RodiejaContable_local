@@ -138,20 +138,20 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
     <span class="badge">Epic 6</span>
     <span class="badge">6-import-tz-costa-rica</span>
     <span class="badge">Rodieja · Local → Production</span>
-    <span class="badge">living summary</span>
+    <span class="badge">summarize · handoff pending</span>
   </div>
   <h1>Última importación: zona Costa Rica (no Guatemala del SO)</h1>
   <p>This page is a study guide for the epic. Tickets must show <strong>this work’s</strong> compact code, commands, and results — not the same glossary copied from every other summary. Dark windows are artifacts to study.</p>
-  <p class="small" style="opacity:.85;">Slug <code>import-tz-costa-rica</code> · 0/2 in summarize · Generated 2026-12-11T06:25:59.988Z · active work <strong>2m 28s</strong> (elapsed 23m 19s)</p>
+  <p class="small" style="opacity:.85;">Slug <code>import-tz-costa-rica</code> · 2/2 in summarize · Generated 2026-12-11T06:35:20.282Z · active work <strong>2m 36s</strong> (elapsed 32m 39s)</p>
 </header>
 
 <div class="card ok" id="time">
   <strong>Active work time</strong>
   <p>Counted only while the board sees work. Waiting for a Run / Approve click, overnight, or parked-in-done time is not included.</p>
   <ul>
-    <li>Active (calendar of working windows): <strong>2m 28s</strong></li>
-    <li>Agent effort (sum of tickets): <strong>2m 28s</strong></li>
-    <li>Elapsed wall (first work → last event): <strong>23m 19s</strong></li>
+    <li>Active (calendar of working windows): <strong>2m 36s</strong></li>
+    <li>Agent effort (sum of tickets): <strong>2m 36s</strong></li>
+    <li>Elapsed wall (first work → last event): <strong>32m 39s</strong></li>
   </ul>
   <p class="small">Started 2026-12-11T06:02:40.938Z · idle gap 3 min</p>
 </div>
@@ -180,8 +180,8 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
     <a href="#time">Active time</a>
     <a href="#log">Epic work log</a>
     <a href="#tickets">Tickets (sections)</a>
-    <a href="#ROD-6-1">ROD-6-1 — Frontend: format local import line in America/Costa_Rica <span class="small">(done)</span></a>
-<a href="#ROD-6-2">ROD-6-2 — feature/6-import-tz-costa-rica <span class="small">(completed)</span></a>
+    <a href="#ROD-6-1">ROD-6-1 — Frontend: format local import line in America/Costa_Rica <span class="small">(summarize)</span></a>
+<a href="#ROD-6-2">ROD-6-2 — feature/6-import-tz-costa-rica <span class="small">(summarize)</span></a>
     <a href="#handoff">Git command + Supervisor / Manager</a>
     <a href="#faq">FAQ for beginners</a>
     <a href="#file">Where this file lives</a>
@@ -249,6 +249,10 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <li class=""><code>2026-12-11T06:09:18.487Z</code> ROD-6-2 qa-uat → next-release (human-authorized: hold for batch — park with feature/5 to test release/{MM.DD}; ask if wait for another feature)</li>
 <li class=""><code>2026-12-11T06:16:38.721Z</code> ROD-6-2 next-release → production (human-authorized: cut release/12.11 with feature/5+6)</li>
 <li class=""><code>2026-12-11T06:25:59.946Z</code> ROD-6-2 production → completed (human-authorized: Prod smoke OK PROD_ dump; Local main release/12.11)</li>
+<li class=""><code>2026-12-11T06:26:07.810Z</code> ROD-6-1 done → summarize (release/12.11 landed both mains)</li>
+<li class=""><code>2026-12-11T06:26:08.169Z</code> ROD-6-2 completed → summarize (release/12.11 landed both mains)</li>
+<li class=""><code>2026-12-11T06:35:19.801Z</code> checklist ROD-6-2</li>
+<li class=""><code>2026-12-11T06:35:20.223Z</code> checklist ROD-6-2</li>
   </ul>
 </div>
 
@@ -259,7 +263,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 
 <section class="ticket" id="ROD-6-1">
   <h2>ROD-6-1 — Frontend: format local import line in America/Costa_Rica</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:done</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:frontend</span> · agent <code>Auto</code> · active <strong>26s</strong></p>
+  <p><span class="pill">summarize</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:frontend</span> · agent <code>Auto</code> · active <strong>26s</strong></p>
   <p class="small">Work folder (required after claim): <code>.worktrees/6-import-tz-costa-rica/ROD-6-1</code> · ticket branch <code>ticket/6-import-tz-costa-rica/ROD-6-1</code> · ships on <code>feature/6-import-tz-costa-rica</code> after integrate (one push).</p>
 
   <h3>Goal</h3>
@@ -296,6 +300,8 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class=""><code>2026-12-11T06:26:07.807Z epic summary HTML → summaries/6-import-tz-costa-rica-beginner.html</code></li>
+<li class=""><code>2026-12-11T06:26:07.749Z moved done → summarize (release/12.11 landed both mains)</code></li>
 <li class=""><code>2026-12-11T06:09:17.880Z moved local-ready → done (human-authorized: feature qa-uat OK — Costa Rica · America/Costa_Rica on UAT Ultima importacion)</code></li>
 <li class="hist-bounce"><code>2026-12-11T06:03:07.653Z moved testing → local-ready (AI testing passed; ticket parked local-ready for integrate)</code> <span class="pill pill-bounce">returned</span></li>
 <li class=""><code>2026-12-11T06:03:05.187Z checklist item 2 marked</code></li>
@@ -321,13 +327,13 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 
 <section class="ticket" id="ROD-6-2">
   <h2>ROD-6-2 — feature/6-import-tz-costa-rica</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:completed</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · active <strong>2m 1s</strong></p>
+  <p><span class="pill">summarize</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · active <strong>2m 10s</strong></p>
   <p class="small">Work folder (required after claim): <code>.worktrees/6-import-tz-costa-rica/ROD-6-2</code> · ticket branch <code>ticket/6-import-tz-costa-rica/ROD-6-2</code> · ships on <code>feature/6-import-tz-costa-rica</code> after integrate (one push).</p>
 
   <h3>Goal</h3>
   <div class="card ok">
     <p>feature/6-import-tz-costa-rica</p>
-    <p class="small">Checklist progress: <strong>0/2</strong>.</p>
+    <p class="small">Checklist progress: <strong>2/2</strong>.</p>
   </div>
 
   <h3>Role</h3>
@@ -338,8 +344,8 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <h3>Checklist</h3>
   <div class="card">
     <ul class="checklist">
-<li class="pending"><strong>Step 1.</strong> Implement <span class="pill">pending</span></li>
-<li class="pending"><strong>Step 2.</strong> Verify locally (in testing — after `move testing`) <span class="pill">pending</span></li>
+<li class=""><strong>Step 1.</strong> Implement</li>
+<li class=""><strong>Step 2.</strong> Verify locally (in testing — after `move testing`)</li>
     </ul>
   </div>
 
@@ -354,6 +360,10 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class=""><code>2026-12-11T06:35:20.218Z checklist item 2 marked</code></li>
+<li class=""><code>2026-12-11T06:35:19.797Z checklist item 1 marked</code></li>
+<li class=""><code>2026-12-11T06:26:08.164Z epic summary HTML → summaries/6-import-tz-costa-rica-beginner.html</code></li>
+<li class=""><code>2026-12-11T06:26:08.118Z moved completed → summarize (release/12.11 landed both mains)</code></li>
 <li class=""><code>2026-12-11T06:25:59.937Z moved production → completed (human-authorized: Prod smoke OK PROD_ dump; Local main release/12.11)</code></li>
 <li class=""><code>2026-12-11T06:16:38.714Z moved next-release → production (human-authorized: cut release/12.11 with feature/5+6)</code></li>
 <li class=""><code>2026-12-11T06:09:18.477Z moved qa-uat → next-release (human-authorized: hold for batch — park with feature/5 to test release/{MM.DD}; ask if wait for another feature)</code></li>

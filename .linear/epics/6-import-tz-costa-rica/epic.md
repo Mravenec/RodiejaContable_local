@@ -5,7 +5,7 @@
 | Id | 6 |
 | Slug | import-tz-costa-rica |
 | Status | in_progress |
-| Progress | **92%** (2/2 in summarize · column + checklist) |
+| Progress | **100%** (2/2 in summarize · column + checklist) |
 | Color | #0f766e |
 
 ## Board

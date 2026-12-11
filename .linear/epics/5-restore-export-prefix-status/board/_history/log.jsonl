@@ -17,3 +17,5 @@
 {"at":"2026-12-11T06:25:59.538Z","type":"move","issueId":"ROD-5-2","from":"production","to":"completed","reason":"human-authorized: Prod smoke OK PROD_ dump; Local main release/12.11"}
 {"at":"2026-12-11T06:26:06.966Z","type":"move","issueId":"ROD-5-1","from":"done","to":"summarize","reason":"release/12.11 landed both mains","summary_html":"summaries/5-restore-export-prefix-status-beginner.html"}
 {"at":"2026-12-11T06:26:07.305Z","type":"move","issueId":"ROD-5-2","from":"completed","to":"summarize","reason":"release/12.11 landed both mains","summary_html":"summaries/5-restore-export-prefix-status-beginner.html"}
+{"at":"2026-12-11T06:35:18.982Z","type":"checklist","issueId":"ROD-5-2","item":"1"}
+{"at":"2026-12-11T06:35:19.366Z","type":"checklist","issueId":"ROD-5-2","item":"2"}

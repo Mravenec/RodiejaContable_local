@@ -5,7 +5,7 @@
 | Id | 6 |
 | Slug | import-tz-costa-rica |
 | Status | in_progress |
-| Progress | **75%** (0/2 in summarize · column + checklist) |
+| Progress | **100%** (2/2 in summarize · column + checklist) |
 | Color | #0f766e |
 
 ## Board
@@ -55,7 +55,7 @@ _empty_
 
 ### 8. done
 
-- `ROD-6-1` Frontend: format local import line in America/Costa_Rica _(role:frontend)_
+_empty_
 
 ### 9. next-release
 
@@ -67,9 +67,10 @@ _empty_
 
 ### 11. completed
 
-- `ROD-6-2` feature/6-import-tz-costa-rica _(role:orchestrator)_
+_empty_
 
 ### 12. summarize
 
-_empty_
+- `ROD-6-1` Frontend: format local import line in America/Costa_Rica _(role:frontend)_
+- `ROD-6-2` feature/6-import-tz-costa-rica _(role:orchestrator)_
 

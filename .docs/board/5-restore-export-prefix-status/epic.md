@@ -5,7 +5,7 @@
 | Id | 5 |
 | Slug | restore-export-prefix-status |
 | Status | in_progress |
-| Progress | **75%** (0/2 in summarize · column + checklist) |
+| Progress | **100%** (2/2 in summarize · column + checklist) |
 | Color | #c2410c |
 
 ## Board
@@ -55,7 +55,7 @@ _empty_
 
 ### 8. done
 
-- `ROD-5-1` Backend: put exportPrefix back on database status() _(role:backend)_
+_empty_
 
 ### 9. next-release
 
@@ -67,9 +67,10 @@ _empty_
 
 ### 11. completed
 
-- `ROD-5-2` feature/5-restore-export-prefix-status _(role:orchestrator)_
+_empty_
 
 ### 12. summarize
 
-_empty_
+- `ROD-5-1` Backend: put exportPrefix back on database status() _(role:backend)_
+- `ROD-5-2` feature/5-restore-export-prefix-status _(role:orchestrator)_
 

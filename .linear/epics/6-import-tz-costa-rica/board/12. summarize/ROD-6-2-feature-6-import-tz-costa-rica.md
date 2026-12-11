@@ -18,8 +18,8 @@ feature/6-import-tz-costa-rica
 
 Mark in order, one `checklist <id> n` command per item, immediately after that step is finished.
 
-- [ ] Implement
-- [ ] Verify locally (in testing — after `move testing`)
+- [x] Implement
+- [x] Verify locally (in testing — after `move testing`)
 
 ## Evidence
 
@@ -27,6 +27,8 @@ Layer artifacts for the living HTML (code, commands, results). Compact windows �
 
 ## History
 
+- 2026-12-11T06:35:20.218Z checklist item 2 marked
+- 2026-12-11T06:35:19.797Z checklist item 1 marked
 - 2026-12-11T06:26:08.164Z epic summary HTML → summaries/6-import-tz-costa-rica-beginner.html
 - 2026-12-11T06:26:08.118Z moved completed → summarize (release/12.11 landed both mains)
 - 2026-12-11T06:25:59.937Z moved production → completed (human-authorized: Prod smoke OK PROD_ dump; Local main release/12.11)

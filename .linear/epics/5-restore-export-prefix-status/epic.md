@@ -5,7 +5,7 @@
 | Id | 5 |
 | Slug | restore-export-prefix-status |
 | Status | in_progress |
-| Progress | **92%** (2/2 in summarize · column + checklist) |
+| Progress | **100%** (2/2 in summarize · column + checklist) |
 | Color | #c2410c |
 
 ## Board

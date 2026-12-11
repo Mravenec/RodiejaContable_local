@@ -11,7 +11,7 @@ For `smoke-local`, `qa-uat`, **ship-vs-batch (after UAT)**, Production (EC2/DDL/
 1. **Exactly one** human action per message — never stack pull + DDL + rebuild + smoke.
 2. **At most one short paragraph** of prose (no multi-step lists for the human).
 3. Start with **Open this URL:**, **Click:**, or **Run this command:** (or a single yes/no).
-4. One fenced block with the single URL / click target / command.
+4. One fenced block with the single URL / click target / command. Paths match the human’s cwd (no doubled `1. Local/…`); Windows: full CPython path for imports, not MySQL Shell `python`.
 5. Wait for the human before the next instruction.
 6. **UI when the product can; console when it must** (Production DB export → `production-db-export-gui`).
 7. For Production / EC2 / RDS / `git reset --hard` / rebuild / restart: same paragraph must cover **Qué hace / Qué no hace / Riesgo o downtime**, invite questions if unclear, then the labeled fence. Explain restart+curl (`active` / `local:NNN` / `local:000`) per `ec2-production-commands.md`.
