@@ -26,6 +26,7 @@ Layer artifacts for the living HTML (code, commands, results). Compact windows �
 
 ## History
 
+- 2026-12-11T04:47:34.662Z moved testing → local-ready (AI testing passed; product ticket parks local-ready (skip smoke-local))
 - 2026-12-11T04:47:06.443Z checklist item 2 marked
 - 2026-12-11T04:47:06.059Z moved doing → testing (FE format helper + Alert description)
 - 2026-12-11T04:47:05.658Z checklist item 1 marked
