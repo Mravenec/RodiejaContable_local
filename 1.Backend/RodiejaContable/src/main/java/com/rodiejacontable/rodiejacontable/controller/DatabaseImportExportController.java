@@ -39,8 +39,11 @@ public class DatabaseImportExportController implements IDatabaseImportExportCont
     public ResponseEntity<Resource> exportDownload() {
         Resource resource = service.exportDownload();
         String filename = resource.getFilename() != null ? resource.getFilename() : "sistema_vehicular.sql.gz";
+        String encoded = java.net.URLEncoder.encode(filename, java.nio.charset.StandardCharsets.UTF_8)
+                .replace("+", "%20");
+        String disposition = "attachment; filename=\"" + filename + "\"; filename*=UTF-8''" + encoded;
         return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"")
+                .header(HttpHeaders.CONTENT_DISPOSITION, disposition)
                 .contentType(MediaType.parseMediaType("application/gzip"))
                 .body(resource);
     }
