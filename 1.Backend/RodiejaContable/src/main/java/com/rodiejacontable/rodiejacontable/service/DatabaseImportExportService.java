@@ -119,6 +119,7 @@ public class DatabaseImportExportService implements IDatabaseImportExportService
         out.put("exportDbPy", Files.isRegularFile(base.resolve("export_db.py")));
         out.put("importDbPy", Files.isRegularFile(base.resolve("import_db.py")));
         out.put("loadDataPy", Files.isRegularFile(base.resolve("load_data.py")));
+        out.put("exportPrefix", repository.getExportPrefix());
         out.put("lastRefresh", readRefreshProvenance());
         return out;
     }
