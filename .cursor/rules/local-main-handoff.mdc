@@ -1,22 +1,23 @@
 ---
-description: After epic 100% summarize, propose KEBOCA Local main git one-liner — never run add/commit/push
+description: After epic 100%, merge feature into Local main before claiming Prod parity; propose KEBOCA handoff
 globs:
 alwaysApply: true
 ---
 
 # Local `main` handoff (epic complete)
 
-When the epic is **100%** in `summarize` and Local `main` still has uncommitted board/harness/docs:
+When the epic is **100%** in `summarize`:
 
-1. Show full **`git status`** (read-only).
-2. Propose **one** copy-paste line for the human — do **not** run it:
+1. **Parity first** — Local `main` must include the feature product (merge `feature/{n}-{slug}`), then push. Do not claim Local↔Production aligned while the feature only lives on a `+ feature/…` worktree. Spec: deployment `.agents/specs/local-prod-product-parity.md`.
+2. Show full **`git status`** (read-only).
+3. Propose **one** copy-paste line — do **not** run it unless the human asks to publish/align:
 
 ```bash
-git add . && git commit -m "#ROD-n: <short why>" && git push origin main
+git merge feature/{n}-{slug} && git add .cursor .docs/board .linear 0.BaseDeDatos 1.Backend 2.Frontend && git commit -m "#ROD-n: <short why>" && git push origin main
 ```
 
-3. Then manager smoke fence + GitHub Description fence (Summary, File|Why for every path, Test plan).
-4. Never stage `_linear/` (gitignore it).
-5. Mid-epic `feature/{n}` publish still follows `.ai/rules/git-user-handoff.md` / `worktree-push`. This rule is for **Local main after summarize only**.
+4. Never stage `_linear/` or `.worktrees/`.
+5. Delete ephemeral `feature/*` only **after** Local `main` has the merge.
+6. Then manager smoke fence + GitHub Description fence.
 
 Canonical: deployment `.agents/specs/local-main-handoff.md` + skill `local_main_handoff`.
