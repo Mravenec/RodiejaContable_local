@@ -5,7 +5,7 @@
 | Id | 4 |
 | Slug | dual-import-timezone |
 | Status | in_progress |
-| Progress | **14%** (0/1 in summarize · column + checklist) |
+| Progress | **28%** (0/1 in summarize · column + checklist) |
 | Color | #b45309 |
 
 ## Board
@@ -27,11 +27,11 @@ _empty_
 
 ### 1. doing
 
-- `ROD-4-1` Frontend: show importedAt as UTC + viewer timezone labels _(role:frontend)_
+_empty_
 
 ### 2. testing
 
-_empty_
+- `ROD-4-1` Frontend: show importedAt as UTC + viewer timezone labels _(role:frontend)_
 
 ### 3. smoke-local
 
