@@ -1,24 +1,24 @@
 ---
-description: After qa-uat, count ready feature/{} (incl. board 9 next-release); 1→production, ≥2→batch release/{MM.DD}
+description: After qa-uat STOP and ASK human ship-alone vs next-release; never auto-land Prod from count alone
 globs:
 alwaysApply: true
 ---
 
-# Next release vs single feature (mandatory gate)
+# Next release vs single feature (mandatory human ask)
 
-After human **`qa-uat` OK**, tickets → **`done`**. **Before** leaving `qa-uat` on the feature card, **count** ready `feature/{n}-{slug}` units (never tickets):
+After human **`qa-uat` OK**, tickets may → **`done`**. Then **STOP**.
 
-1. This feature.
-2. Cards already in board **`9. next-release`** (UI: `NEXT-RELEASE`; `0` means empty queue).
-3. Any **other** UAT-green `feature/{n}-{slug}` still waiting for Prod (not in `production` / `completed` / `summarize`).
+1. **Count** ready `feature/{n}-{slug}`: this card + board **`9. next-release`** + other UAT-green waiters. State `next-release=N; ready=M`.
+2. **Ask the human** (one short yes/no-style question — `human-smoke-instructions`): ship **this feature alone** to Production, **or** park in **`next-release`** for a later `release/{MM.DD}`?
+3. **Wait** for the reply. Do **not** move to `production`, do **not** push Production `main`, do **not** start EC2 — until they answer.
 
-| Count | Move this card to | Land unit on Prod + Local `main` |
-|------:|-------------------|----------------------------------|
-| **1** | **`production`** | That **`feature/{n}-{slug}`** alone — **skip** `next-release` |
-| **≥2** | **`next-release`** | Later **`release/{MM.DD}`** (human cuts; merges all queued features) |
+| Human answer | Board | Land unit |
+|--------------|-------|-----------|
+| Ship alone | → **`production`** | That **`feature/{n}-{slug}`** |
+| Hold for batch | → **`next-release`** | Later **`release/{MM.DD}`** |
 
-State the count in the turn (“next-release=N; ready=M → single|batch”). Empty column 9 is normal for path **single**. Do **not** invent a dated release for one feature unless the human asks. Human “hold for batch” with count 1 → park in `next-release` anyway.
+**Empty column 9 (`0`) ≠ auto-ship.** Count is a recommendation only. UAT smoke OK ≠ ship-alone OK. Never invent `human-authorized` for this gate.
 
-Never park tickets in `next-release`. Ask before cutting `release/{MM.DD}`. Delete ephemeral `feature/*` only after both mains have the land unit.
+Never park tickets in `next-release`. Ask again before cutting `release/{MM.DD}`.
 
 Canonical: deployment `.agents/specs/single-vs-batch-production-land.md` · skills `deploy_environment_feature` / `cut_next_release`.

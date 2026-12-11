@@ -1,12 +1,12 @@
 ---
-description: Human smoke/gates — one action, one paragraph, explain Production risk
+description: Human smoke/gates — one action; after qa-uat ASK ship-alone vs next-release before Prod
 globs:
 alwaysApply: true
 ---
 
 # Human smoke instructions
 
-For `smoke-local`, `qa-uat`, Production (EC2/DDL/smoke), and Production DB export:
+For `smoke-local`, `qa-uat`, **ship-vs-batch (after UAT)**, Production (EC2/DDL/smoke), and Production DB export:
 
 1. **Exactly one** human action per message — never stack pull + DDL + rebuild + smoke.
 2. **At most one short paragraph** of prose (no multi-step lists for the human).
@@ -14,8 +14,9 @@ For `smoke-local`, `qa-uat`, Production (EC2/DDL/smoke), and Production DB expor
 4. One fenced block with the single URL / click target / command.
 5. Wait for the human before the next instruction.
 6. **UI when the product can; console when it must** (Production DB export → `production-db-export-gui`).
-7. For Production / EC2 / RDS / `git reset --hard` / rebuild / restart: same paragraph must cover **Qué hace / Qué no hace / Riesgo o downtime**, then the labeled fence (see deployment spec `human-smoke-instructions.md`).
-8. **`smoke-local` is once per feature** (after integrate on `_epic`) — not per product ticket. **No Dev/Stage/UAT until the human approves that smoke** (`feature-local-smoke-gate.mdc`). Never invent `human-authorized` for it. Never skip `qa-uat` / `production` without real human authorize either.
-9. After epic **100% summarize**, Local `main` publish uses **`local-main-handoff`** (propose only; never run).
+7. For Production / EC2 / RDS / `git reset --hard` / rebuild / restart: same paragraph must cover **Qué hace / Qué no hace / Riesgo o downtime**, then the labeled fence.
+8. **`smoke-local` is once per feature** (after integrate on `_epic`) — not per product ticket. **No Dev/Stage/UAT until the human approves that smoke**. Never invent `human-authorized` for it.
+9. **After `qa-uat` OK:** count ready `feature/{}`, then **ASK** ship-alone vs **`next-release`**. Empty column 9 ≠ auto-ship. **No** Prod `main` push / EC2 until they answer (`next-release.mdc`).
+10. After epic **100% summarize**, Local `main` publish uses **`local-main-handoff`** (propose only; never run).
 
 Canonical: `RodiejaContable_Deployment/.agents/specs/human-smoke-instructions.md`.

@@ -235,7 +235,7 @@ export function testingHints(role) {
       "smoke-local = HUMAN once on feature/{n}-{slug} Local _epic — never per product ticket",
       "qa-* = ONLY the feature/{n}-{slug} card (never product tickets)",
       "done = product tickets park ONLY after feature qa-uat",
-      "after qa-uat: count this feature + board 9 next-release + other UAT-green feature/{} → 1=production, ≥2=next-release then release/{MM.DD}",
+      "after qa-uat: count then ASK human ship-alone vs next-release; empty col 9 ≠ auto-ship; no Prod main/EC2 until they answer",
       "NEVER put product tickets in smoke-local; NEVER jump testing → done",
       "Epic 0 was pipeline-build exception; steady state follows promote-unified-feature spec",
     ];
@@ -275,7 +275,7 @@ export function summaryProfile() {
       },
       {
         term: "next-release",
-        def: "Board col 9: batch queue of feature/{n}-{slug} only. After qa-uat count this+queue+other UAT-green features; 1→production (skip), ≥2→park here until human cuts release/{MM.DD}. UI 0 = empty (normal for single land).",
+        def: "Board col 9: batch queue of feature/{n}-{slug}. After qa-uat: count, ASK human ship-alone vs hold here; UI 0 ≠ auto-ship. Hold → later release/{MM.DD}.",
       },
       {
         term: "production",
