@@ -26,6 +26,8 @@ Layer artifacts for the living HTML (code, commands, results). Compact windows �
 
 ## History
 
+- 2026-12-11T03:50:58.341Z moved smoke-local → local-ready (human-authorized: download LOCAL_sistema_vehicular_20261210_215040.sql.gz confirmed)
+- 2026-12-11T03:44:16.693Z moved testing → smoke-local (AI testing passed; awaiting human smoke-local)
 - 2026-12-11T03:44:13.469Z checklist item 2 marked
 - 2026-12-11T03:44:12.942Z moved doing → testing (frontend env prefix stamp on ticket worktree)
 - 2026-12-11T03:44:10.188Z checklist item 1 marked

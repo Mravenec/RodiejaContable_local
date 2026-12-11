@@ -142,16 +142,16 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   </div>
   <h1>Env-prefixed dump download names (LOCAL_/DEV_/STG_/UAT_/PROD_)</h1>
   <p>This page is a study guide for the epic. Tickets must show <strong>this work’s</strong> compact code, commands, and results — not the same glossary copied from every other summary. Dark windows are artifacts to study.</p>
-  <p class="small" style="opacity:.85;">Slug <code>env-export-prefix</code> · 0/3 in summarize · Generated 2026-12-11T03:44:13.601Z · active work <strong>4m 36s</strong> (elapsed 6m 41s)</p>
+  <p class="small" style="opacity:.85;">Slug <code>env-export-prefix</code> · 0/3 in summarize · Generated 2026-12-11T03:50:58.498Z · active work <strong>4m 39s</strong> (elapsed 13m 25s)</p>
 </header>
 
 <div class="card ok" id="time">
   <strong>Active work time</strong>
   <p>Counted only while the board sees work. Waiting for a Run / Approve click, overnight, or parked-in-done time is not included.</p>
   <ul>
-    <li>Active (calendar of working windows): <strong>4m 36s</strong></li>
-    <li>Agent effort (sum of tickets): <strong>9m 44s</strong></li>
-    <li>Elapsed wall (first work → last event): <strong>6m 41s</strong></li>
+    <li>Active (calendar of working windows): <strong>4m 39s</strong></li>
+    <li>Agent effort (sum of tickets): <strong>9m 47s</strong></li>
+    <li>Elapsed wall (first work → last event): <strong>13m 25s</strong></li>
   </ul>
   <p class="small">Started 2026-12-11T03:37:32.446Z · idle gap 3 min</p>
 </div>
@@ -180,9 +180,9 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
     <a href="#time">Active time</a>
     <a href="#log">Epic work log</a>
     <a href="#tickets">Tickets (sections)</a>
-    <a href="#ROD-2-3">ROD-2-3 — Frontend: fallback stamp + Ajustes copy use env prefix from status <span class="small">(testing)</span></a>
-<a href="#ROD-2-1">ROD-2-1 — Config: rodieja.db.export-prefix per environment (protected properties) <span class="small">(smoke-local)</span></a>
-<a href="#ROD-2-2">ROD-2-2 — Backend/export_db: stamp PREFIX_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz <span class="small">(smoke-local)</span></a>
+    <a href="#ROD-2-1">ROD-2-1 — Config: rodieja.db.export-prefix per environment (protected properties) <span class="small">(local-ready)</span></a>
+<a href="#ROD-2-2">ROD-2-2 — Backend/export_db: stamp PREFIX_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz <span class="small">(local-ready)</span></a>
+<a href="#ROD-2-3">ROD-2-3 — Frontend: fallback stamp + Ajustes copy use env prefix from status <span class="small">(local-ready)</span></a>
     <a href="#handoff">Git command + Supervisor / Manager</a>
     <a href="#faq">FAQ for beginners</a>
     <a href="#file">Where this file lives</a>
@@ -262,6 +262,10 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <li class=""><code>2026-12-11T03:44:10.193Z</code> checklist ROD-2-3</li>
 <li class=""><code>2026-12-11T03:44:12.969Z</code> ROD-2-3 doing → testing (frontend env prefix stamp on ticket worktree)</li>
 <li class=""><code>2026-12-11T03:44:13.474Z</code> checklist ROD-2-3</li>
+<li class="hist-bounce"><code>2026-12-11T03:44:16.701Z</code> ROD-2-3 testing → smoke-local (AI testing passed; awaiting human smoke-local)</li>
+<li class=""><code>2026-12-11T03:50:09.479Z</code> ROD-2-1 smoke-local → local-ready (human-authorized: confirmed Ajustes copy shows LOCAL_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz)</li>
+<li class=""><code>2026-12-11T03:50:57.829Z</code> ROD-2-2 smoke-local → local-ready (human-authorized: download LOCAL_sistema_vehicular_20261210_215040.sql.gz confirmed)</li>
+<li class=""><code>2026-12-11T03:50:58.352Z</code> ROD-2-3 smoke-local → local-ready (human-authorized: download LOCAL_sistema_vehicular_20261210_215040.sql.gz confirmed)</li>
   </ul>
 </div>
 
@@ -270,73 +274,9 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <h2 id="tickets">Tickets (sections)</h2>
 <p class="small">Every ticket in this epic — not only those already in <code>summarize</code>.</p>
 
-<section class="ticket" id="ROD-2-3">
-  <h2>ROD-2-3 — Frontend: fallback stamp + Ajustes copy use env prefix from status</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:testing</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:frontend</span> · agent <code>Auto</code> · active <strong>2m 42s</strong></p>
-  <p class="small">Work folder (required after claim): <code>.worktrees/2-env-export-prefix/ROD-2-3</code> · ticket branch <code>ticket/2-env-export-prefix/ROD-2-3</code> · ships on <code>feature/2-env-export-prefix</code> after integrate (one push).</p>
-
-  <h3>Goal</h3>
-  <div class="card ok">
-    <p>Frontend: fallback stamp + Ajustes copy use env prefix from status</p>
-    <p class="small">Checklist progress: <strong>2/2</strong>.</p>
-  </div>
-
-  <h3>Role</h3>
-  <div class="card note">
-    <p>Owns React under 2.frontend/&lt;module_name&gt;/. Starts only after GATE_HTTP; ends with build_ok.</p>
-  </div>
-
-  <h3>Checklist</h3>
-  <div class="card">
-    <ul class="checklist">
-<li class=""><strong>Step 1.</strong> Implement</li>
-<li class=""><strong>Step 2.</strong> Verify locally (in testing — after `move testing`)</li>
-    </ul>
-  </div>
-
-  <h3>What was built (this ticket)</h3>
-  <div class="card warn">
-  <p><strong>No layer evidence yet.</strong> This ticket has board history but no compact code/command/result windows. A beginner cannot see what changed; a senior cannot audit the layer. After each checklist item record evidence:</p>
-  <pre><code>node scripts/board.mjs evidence ROD-2-3 --title "…" --path "file" --lang sql --code-file … --command "…" --result-file …</code></pre>
-  <p class="small">Expected windows for role <code>frontend</code>:</p><ul><li>API service (Axios / interceptor)</li>
-<li>Hook</li>
-<li>Page / JSX</li>
-<li>Compact HTML preview of the screen</li>
-<li>Mermaid twin if the tree changed</li></ul>
-</div>
-
-  <h3>Board history</h3>
-  <div class="card">
-    <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
-    <ul>
-<li class=""><code>2026-12-11T03:44:13.469Z checklist item 2 marked</code></li>
-<li class=""><code>2026-12-11T03:44:12.942Z moved doing → testing (frontend env prefix stamp on ticket worktree)</code></li>
-<li class=""><code>2026-12-11T03:44:10.188Z checklist item 1 marked</code></li>
-<li class=""><code>2026-12-11T03:44:05.745Z claimed by Auto → doing</code></li>
-<li class=""><code>2026-12-11T03:40:08.586Z moved smoke-local → backlog (repair: rewind to ticket worktrees (skipped claim/worktree-add))</code></li>
-<li class="hist-bounce"><code>2026-12-11T03:37:34.785Z moved testing → smoke-local (await human Local smoke)</code> <span class="pill pill-bounce">returned</span></li>
-<li class=""><code>2026-12-11T03:37:34.459Z moved doing → testing (code on feature/2-env-export-prefix)</code></li>
-<li class=""><code>2026-12-11T03:37:34.162Z moved backlog → doing (implement env export prefix)</code></li>
-<li class=""><code>2026-12-11T03:36:56.600Z created → backlog</code></li>
-    </ul>
-  </div>
-
-  <h3>How you can verify this ticket</h3>
-  <div class="card step">
-    <ul>
-<li>Confirm GATE_HTTP was satisfied before UI work started.</li>
-<li>Check services → hooks → pages structure.</li>
-<li>Run the frontend build; frontmatter should show build_ok: true.</li>
-    </ul>
-    <span class="filepath">copy-paste</span><pre><code>cd 2.frontend/&lt;module_name&gt;</code></pre>
-<span class="filepath">copy-paste</span><pre><code>npm install</code></pre>
-<span class="filepath">copy-paste</span><pre><code>npm run build</code></pre>
-  </div>
-</section>
-
 <section class="ticket" id="ROD-2-1">
   <h2>ROD-2-1 — Config: rodieja.db.export-prefix per environment (protected properties)</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:smoke-local</span> <span class="pill pill-bounce">2 returns</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:database</span> · agent <code>Auto</code> · active <strong>4m 15s</strong></p>
+  <p><span class="pill" style="background:var(--copper600)">column:local-ready</span> <span class="pill pill-bounce">2 returns</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:database</span> · agent <code>Auto</code> · active <strong>4m 15s</strong></p>
   <p class="small">Work folder (required after claim): <code>.worktrees/2-env-export-prefix/ROD-2-1</code> · ticket branch <code>ticket/2-env-export-prefix/ROD-2-1</code> · ships on <code>feature/2-env-export-prefix</code> after integrate (one push).</p>
 
   <h3>Goal</h3>
@@ -372,6 +312,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class=""><code>2026-12-11T03:50:09.472Z moved smoke-local → local-ready (human-authorized: confirmed Ajustes copy shows LOCAL_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz)</code></li>
 <li class="hist-bounce"><code>2026-12-11T03:43:23.284Z moved testing → smoke-local (AI testing passed; awaiting human smoke-local)</code> <span class="pill pill-bounce">returned</span></li>
 <li class=""><code>2026-12-11T03:42:10.409Z checklist item 2 marked</code></li>
 <li class=""><code>2026-12-11T03:42:10.013Z moved doing → testing (config export-prefix on ticket worktree)</code></li>
@@ -399,7 +340,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 
 <section class="ticket" id="ROD-2-2">
   <h2>ROD-2-2 — Backend/export_db: stamp PREFIX_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:smoke-local</span> <span class="pill pill-bounce">2 returns</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:backend</span> · agent <code>Auto</code> · active <strong>2m 46s</strong></p>
+  <p><span class="pill" style="background:var(--copper600)">column:local-ready</span> <span class="pill pill-bounce">2 returns</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:backend</span> · agent <code>Auto</code> · active <strong>2m 46s</strong></p>
   <p class="small">Work folder (required after claim): <code>.worktrees/2-env-export-prefix/ROD-2-2</code> · ticket branch <code>ticket/2-env-export-prefix/ROD-2-2</code> · ships on <code>feature/2-env-export-prefix</code> after integrate (one push).</p>
 
   <h3>Goal</h3>
@@ -443,6 +384,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class=""><code>2026-12-11T03:50:57.820Z moved smoke-local → local-ready (human-authorized: download LOCAL_sistema_vehicular_20261210_215040.sql.gz confirmed)</code></li>
 <li class="hist-bounce"><code>2026-12-11T03:43:38.178Z moved testing → smoke-local (AI testing passed; awaiting human smoke-local)</code> <span class="pill pill-bounce">returned</span></li>
 <li class=""><code>2026-12-11T03:43:36.372Z checklist item 2 marked</code></li>
 <li class=""><code>2026-12-11T03:43:36.076Z moved doing → testing (backend+export_db prefix stamp on ticket worktree)</code></li>
@@ -469,6 +411,72 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <span class="filepath">copy-paste</span><pre><code>mvn -Pjooq-codegen generate-sources</code></pre>
 <span class="filepath">copy-paste</span><pre><code>mvn test</code></pre>
 <span class="filepath">copy-paste</span><pre><code>mvn spring-boot:run</code></pre>
+  </div>
+</section>
+
+<section class="ticket" id="ROD-2-3">
+  <h2>ROD-2-3 — Frontend: fallback stamp + Ajustes copy use env prefix from status</h2>
+  <p><span class="pill" style="background:var(--copper600)">column:local-ready</span> <span class="pill pill-bounce">2 returns</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:frontend</span> · agent <code>Auto</code> · active <strong>2m 45s</strong></p>
+  <p class="small">Work folder (required after claim): <code>.worktrees/2-env-export-prefix/ROD-2-3</code> · ticket branch <code>ticket/2-env-export-prefix/ROD-2-3</code> · ships on <code>feature/2-env-export-prefix</code> after integrate (one push).</p>
+
+  <h3>Goal</h3>
+  <div class="card ok">
+    <p>Frontend: fallback stamp + Ajustes copy use env prefix from status</p>
+    <p class="small">Checklist progress: <strong>2/2</strong>.</p>
+  </div>
+
+  <h3>Role</h3>
+  <div class="card note">
+    <p>Owns React under 2.frontend/&lt;module_name&gt;/. Starts only after GATE_HTTP; ends with build_ok.</p>
+  </div>
+
+  <h3>Checklist</h3>
+  <div class="card">
+    <ul class="checklist">
+<li class=""><strong>Step 1.</strong> Implement</li>
+<li class=""><strong>Step 2.</strong> Verify locally (in testing — after `move testing`)</li>
+    </ul>
+  </div>
+
+  <h3>What was built (this ticket)</h3>
+  <div class="card warn">
+  <p><strong>No layer evidence yet.</strong> This ticket has board history but no compact code/command/result windows. A beginner cannot see what changed; a senior cannot audit the layer. After each checklist item record evidence:</p>
+  <pre><code>node scripts/board.mjs evidence ROD-2-3 --title "…" --path "file" --lang sql --code-file … --command "…" --result-file …</code></pre>
+  <p class="small">Expected windows for role <code>frontend</code>:</p><ul><li>API service (Axios / interceptor)</li>
+<li>Hook</li>
+<li>Page / JSX</li>
+<li>Compact HTML preview of the screen</li>
+<li>Mermaid twin if the tree changed</li></ul>
+</div>
+
+  <h3>Board history</h3>
+  <div class="card">
+    <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
+    <ul>
+<li class=""><code>2026-12-11T03:50:58.341Z moved smoke-local → local-ready (human-authorized: download LOCAL_sistema_vehicular_20261210_215040.sql.gz confirmed)</code></li>
+<li class="hist-bounce"><code>2026-12-11T03:44:16.693Z moved testing → smoke-local (AI testing passed; awaiting human smoke-local)</code> <span class="pill pill-bounce">returned</span></li>
+<li class=""><code>2026-12-11T03:44:13.469Z checklist item 2 marked</code></li>
+<li class=""><code>2026-12-11T03:44:12.942Z moved doing → testing (frontend env prefix stamp on ticket worktree)</code></li>
+<li class=""><code>2026-12-11T03:44:10.188Z checklist item 1 marked</code></li>
+<li class=""><code>2026-12-11T03:44:05.745Z claimed by Auto → doing</code></li>
+<li class=""><code>2026-12-11T03:40:08.586Z moved smoke-local → backlog (repair: rewind to ticket worktrees (skipped claim/worktree-add))</code></li>
+<li class="hist-bounce"><code>2026-12-11T03:37:34.785Z moved testing → smoke-local (await human Local smoke)</code> <span class="pill pill-bounce">returned</span></li>
+<li class=""><code>2026-12-11T03:37:34.459Z moved doing → testing (code on feature/2-env-export-prefix)</code></li>
+<li class=""><code>2026-12-11T03:37:34.162Z moved backlog → doing (implement env export prefix)</code></li>
+<li class=""><code>2026-12-11T03:36:56.600Z created → backlog</code></li>
+    </ul>
+  </div>
+
+  <h3>How you can verify this ticket</h3>
+  <div class="card step">
+    <ul>
+<li>Confirm GATE_HTTP was satisfied before UI work started.</li>
+<li>Check services → hooks → pages structure.</li>
+<li>Run the frontend build; frontmatter should show build_ok: true.</li>
+    </ul>
+    <span class="filepath">copy-paste</span><pre><code>cd 2.frontend/&lt;module_name&gt;</code></pre>
+<span class="filepath">copy-paste</span><pre><code>npm install</code></pre>
+<span class="filepath">copy-paste</span><pre><code>npm run build</code></pre>
   </div>
 </section>
 
