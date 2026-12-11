@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * After every ticket in the epic is in done (or later):
+ * After every ticket in the epic is in local-ready (or later parked columns):
  *   - local-commit any dirty ticket folders
  *   - create feature/{n}-{slug} + .worktrees/{n}-{slug}/_epic if missing
  *   - merge remaining ticket branches into the epic (agents resolve conflicts)

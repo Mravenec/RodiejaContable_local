@@ -1,19 +1,19 @@
 /**
  * Harness: Rodieja promote pipeline
  *
- * Columns (order is mandatory — do not skip):
- *   backlog → doing → testing (AI)
- *     → smoke-local (HUMAN, per ticket)
- *     → local-ready → qa-development → qa-stage → qa-uat
- *     → done (tickets park AFTER UAT, per epic)
- *     → next-release (feature/{n}-{slug} cards only)
- *     → production → completed → summarize
+ * Product tickets:
+ *   backlog → doing → testing (AI) → local-ready
+ *   (no human smoke per ticket; → done after feature qa-uat)
  *
- * Steady state: smoke ticket/* only on Local; Dev/Stage/UAT smoke feature/{n}-{slug}.
+ * Feature card feature/{n}-{slug}:
+ *   local-ready → smoke-local (HUMAN, once on Local) → qa-development
+ *   → qa-stage → qa-uat (HUMAN) → production | next-release → …
+ *
+ * Steady state: never smoke/promote ticket/* through Dev/Stage/UAT.
  * Epic 0 was the one-time pipeline-build exception.
  *
  * Agents must NOT --force past human gates (smoke-local, qa-uat, production)
- * or jump tickets into done without qa-uat. Only a human-authorized reason may bypass.
+ * without human-authorized. Only the feature card uses smoke-local.
  */
 
 import {
@@ -26,7 +26,7 @@ import {
 
 const HUMAN_GATES = new Set(["smoke-local", "qa-uat", "production"]);
 
-/** Forward column chain for product tickets (before done). */
+/** Forward column chain (shared labels; product vs feature rules below). */
 const TICKET_CHAIN = [
   "backlog",
   "doing",
@@ -48,6 +48,16 @@ function chainIndex(col) {
   return TICKET_CHAIN.indexOf(col);
 }
 
+function cardKind(ctx) {
+  const title = String(ctx.title || ctx.issue?.title || "");
+  const role = String(ctx.role || ctx.issue?.role || "");
+  const isFeatureCard = /^feature\//i.test(title);
+  const isProductTicket =
+    !isFeatureCard &&
+    /^(database|backend|frontend|fullstack|docs|orchestrator)$/i.test(role);
+  return { title, role, isFeatureCard, isProductTicket };
+}
+
 /**
  * Block skipping forward columns and agent --force through human gates.
  * Called from board.mjs for every move when harness exports this.
@@ -55,15 +65,35 @@ function chainIndex(col) {
 export async function canAdvanceColumn(ctx, targetId) {
   const from = ctx.column;
   const to = targetId;
+  const { isFeatureCard, isProductTicket } = cardKind(ctx);
 
-  // Allow reverts / sideways corrections with force + reason (e.g. restore smoke-local)
   const fromIdx = chainIndex(from);
   const toIdx = chainIndex(to);
   const isForwardOnTicketChain =
     fromIdx >= 0 && toIdx >= 0 && toIdx > fromIdx;
 
+  // Hard gate: feature Local smoke → env requires explicit reason phrase
+  // (agents must not invent it; human must have approved _epic smoke first).
+  if (
+    isFeatureCard &&
+    from === "smoke-local" &&
+    (to === "qa-development" || /^qa-/i.test(to) || to === "next-release" || to === "production")
+  ) {
+    const r = String(ctx.reason || "");
+    const okPhrase =
+      /human-authorized\s*:\s*Local feature smoke OK on _epic/i.test(r);
+    if (!okPhrase) {
+      return {
+        ok: false,
+        reason:
+          `rodieja-pipeline: feature card cannot leave smoke-local into ${to} without ` +
+          `--reason "human-authorized: Local feature smoke OK on _epic — …" after a real human approve. ` +
+          `See feature-local-smoke-gate.md. Do not invent authorization.`,
+      };
+    }
+  }
+
   if (ctx.force && !humanAuthorized(ctx)) {
-    // Leaving a human gate forward without explicit human OK
     if (HUMAN_GATES.has(from) && isForwardOnTicketChain) {
       return {
         ok: false,
@@ -72,27 +102,50 @@ export async function canAdvanceColumn(ctx, targetId) {
           `Wait for the human, or pass --reason "human-authorized: …".`,
       };
     }
-    // Entering done by skipping qa-uat
     if (to === "done" && from !== "qa-uat" && from !== "done") {
       return {
         ok: false,
         reason:
-          `rodieja-pipeline: tickets enter done only after qa-uat (now in ${from}). ` +
-          `Do not --force into done. Complete smoke-local → local-ready → qa-development → qa-stage → qa-uat first.`,
+          `rodieja-pipeline: tickets enter done only after feature qa-uat (now in ${from}).`,
       };
     }
-    // Skipping more than one step forward on the ticket chain
     if (isForwardOnTicketChain && toIdx - fromIdx > 1) {
-      return {
-        ok: false,
-        reason:
-          `rodieja-pipeline: illegal skip ${from} → ${to}. Move one column at a time. ` +
-          `Next allowed: ${TICKET_CHAIN[fromIdx + 1]}.`,
-      };
+      // Allow product testing → local-ready (skip obsolete smoke-local slot)
+      const productSkipSmoke =
+        isProductTicket && from === "testing" && to === "local-ready";
+      if (!productSkipSmoke) {
+        return {
+          ok: false,
+          reason:
+            `rodieja-pipeline: illegal skip ${from} → ${to}. Move one column at a time. ` +
+            `Next allowed: ${TICKET_CHAIN[fromIdx + 1]}.`,
+        };
+      }
     }
   }
 
   if (!ctx.force) {
+    // Product tickets: testing → local-ready (skip smoke-local)
+    if (isProductTicket && from === "testing" && to === "local-ready") {
+      return { ok: true };
+    }
+    // Product tickets must never enter smoke-local or qa-*
+    if (isProductTicket && (to === "smoke-local" || /^qa-/i.test(to))) {
+      return {
+        ok: false,
+        reason:
+          `rodieja-pipeline: product tickets go testing → local-ready; ` +
+          `smoke-local / qa-* are only for the feature/{n}-{slug} card.`,
+      };
+    }
+    // Feature card: local-ready → smoke-local (human) before qa-*
+    if (isFeatureCard && to === "qa-development" && from !== "smoke-local") {
+      return {
+        ok: false,
+        reason:
+          `rodieja-pipeline: feature card needs human smoke-local before qa-development (now in ${from}).`,
+      };
+    }
     if (isForwardOnTicketChain && toIdx - fromIdx > 1) {
       return {
         ok: false,
@@ -100,19 +153,30 @@ export async function canAdvanceColumn(ctx, targetId) {
           `rodieja-pipeline: illegal skip ${from} → ${to}. Next column is ${TICKET_CHAIN[fromIdx + 1]}.`,
       };
     }
-    if (to === "local-ready" && from !== "smoke-local") {
-      return {
-        ok: false,
-        reason:
-          `rodieja-pipeline: local-ready only after smoke-local (human). Now in ${from}.`,
-      };
+    if (to === "local-ready") {
+      if (isProductTicket && from !== "testing" && from !== "smoke-local") {
+        // smoke-local→local-ready allowed only as recovery from old mistaken path
+        return {
+          ok: false,
+          reason:
+            `rodieja-pipeline: product tickets enter local-ready from testing (or recover from smoke-local). Now in ${from}.`,
+        };
+      }
+      if (isFeatureCard && from !== "smoke-local" && from !== "backlog" && from !== "doing") {
+        // feature card is created already in local-ready
+      }
     }
-    if (to === "done" && from !== "qa-uat") {
-      return {
-        ok: false,
-        reason:
-          `rodieja-pipeline: done only after qa-uat. Now in ${from}.`,
-      };
+    if (to === "done") {
+      const okFromFeature = from === "qa-uat";
+      const okFromProduct =
+        isProductTicket && from === "local-ready" && humanAuthorized(ctx);
+      if (!okFromFeature && !okFromProduct) {
+        return {
+          ok: false,
+          reason:
+            `rodieja-pipeline: done only after qa-uat (feature card) or human-authorized local-ready→done (product tickets after feature UAT). Now in ${from}.`,
+        };
+      }
     }
   }
 
@@ -128,13 +192,17 @@ export async function canMoveToDone(ctx) {
     return { ok: true };
   }
 
-  if (ctx.column !== "qa-uat") {
+  const { isFeatureCard, isProductTicket } = cardKind(ctx);
+
+  const fromOk =
+    ctx.column === "qa-uat" ||
+    (isProductTicket && ctx.column === "local-ready" && humanAuthorized(ctx));
+
+  if (!fromOk) {
     return {
       ok: false,
       reason:
-        `rodieja-pipeline: park in done only after qa-uat (now in ${ctx.column}). ` +
-        `Required path: smoke-local (human) → local-ready → qa-development → qa-stage → qa-uat → done. ` +
-        `--force does not skip this unless --reason includes "human-authorized".`,
+        `rodieja-pipeline: park in done only after feature qa-uat, or product tickets from local-ready with human-authorized after UAT (now in ${ctx.column}).`,
     };
   }
 
@@ -158,22 +226,19 @@ export function testingHints(role) {
     return [
       "doing = implement on the ticket branch",
       "testing = AI test on that ticket",
-      "smoke-local = human smoke PER TICKET on Local — agents must not --force past this",
-      "local-ready = park product tickets; integrate + board card feature/{n}-{slug}",
+      "local-ready = park product tickets after AI OK → integrate when all ready",
+      "smoke-local = HUMAN once on feature/{n}-{slug} Local _epic — never per product ticket",
       "qa-* = ONLY the feature/{n}-{slug} card (never product tickets)",
       "done = product tickets park ONLY after feature qa-uat",
-      "next-release = feature/{n}-{slug} cards only; ask human to cut release/{MM.DD}",
-      "production = human Production smoke; land release/{MM.DD} → main; refresh local DBs",
-      "completed = features confirmed in Production",
-      "summarize = epic wrap-up",
-      "NEVER skip smoke-local or qa-uat; NEVER jump testing → done",
+      "next-release = feature/{n}-{slug} cards only when ≥2; else production",
+      "NEVER put product tickets in smoke-local; NEVER jump testing → done",
       "Epic 0 was pipeline-build exception; steady state follows promote-unified-feature spec",
     ];
   }
   return [
     ...stackHints(role),
-    "smoke-local = human per ticket — do not --force to local-ready/done",
-    "done = only after qa-uat for the epic feature promote",
+    "worktree-finish → local-ready (no human smoke per ticket)",
+    "smoke-local = feature card only, after integrate",
   ];
 }
 
@@ -184,32 +249,32 @@ export function summaryProfile() {
     id: "rodieja-pipeline",
     label: "Rodieja · Local → Production",
     tagline:
-      "smoke-local (human) → qa-* → done after UAT. feature/{} waits in next-release → production → completed → summarize.",
+      "tickets→local-ready→integrate feature → smoke-local (human once) → qa-* → done after UAT.",
     concepts: [
       ...(base.concepts || []),
       {
+        term: "local-ready",
+        def: "Product tickets park here after AI testing. When all are ready, integrate into feature/{n}-{slug}.",
+      },
+      {
         term: "smoke-local",
-        def: "Human smoke on Local PER TICKET. Agents must not --force past this gate. Approving one ticket does not approve another.",
+        def: "Human smoke ONCE on Local for the integrated feature/{n}-{slug} (_epic). Not per ticket. Unlocks Dev→Stage→UAT.",
       },
       {
         term: "qa-development / qa-stage / qa-uat",
-        def: "Smoke unified feature/{n}-{slug} on features/{development,stage,UAT}. qa-uat is human. Do not skip to done.",
+        def: "Smoke unified feature/{n}-{slug} on features/{development,stage,UAT}. qa-uat is human.",
       },
       {
         term: "done",
-        def: "Env/product tickets park here ONLY after qa-uat (per epic). Then the feature card enters next-release.",
+        def: "Product tickets park here ONLY after feature qa-uat.",
       },
       {
         term: "next-release",
-        def: "Queue of feature/{n}-{slug} cards only — not env tickets. Ask human to cut release/{MM.DD}.",
+        def: "Queue of feature/{n}-{slug} cards only when ≥2 features wait for release/{MM.DD}.",
       },
       {
         term: "production",
-        def: "Human Production smoke and land of release/{MM.DD} onto main. Refresh local Docker DBs from Production dump.",
-      },
-      {
-        term: "completed",
-        def: "Features confirmed landed in Production. Then summarize.",
+        def: "Human Production land of single feature/{} or release/{MM.DD} onto both mains.",
       },
     ],
   };

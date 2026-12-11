@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Commit the ticket worktree (if dirty), then move the board issue to done.
+ * Commit the ticket worktree (if dirty), then move to local-ready.
+ * Human Local smoke is only on the feature card after integrate — not per ticket.
+ * Do not move to done — that is after feature qa-uat.
  *
  *   node scripts/worktree-finish.mjs APP-1-2 --agent backend-agent-1 --repo C:\path\to\host
  */
@@ -74,9 +76,11 @@ const move = spawnSync(
     path.join(linear, "scripts", "board.mjs"),
     "move",
     id,
-    "done",
+    "local-ready",
     "--agent",
     agent,
+    "--reason",
+    "AI testing passed; ticket parked local-ready for integrate",
   ],
   { cwd: linear, encoding: "utf8" }
 );
@@ -89,7 +93,7 @@ if (move.status !== 0) {
         committed: commit.committed,
         sha: commit.sha || null,
         folder: found.dir,
-        board: "move done failed — ticket is committed locally; fix flags and retry worktree-finish",
+        board: "move local-ready failed — ticket is committed locally; fix board and retry worktree-finish",
       },
       null,
       2
@@ -104,8 +108,9 @@ console.log(
       finished: true,
       id,
       commit,
+      column: "local-ready",
       folder: found.dir,
-      next: "Dependents may claim. worktree-add will start from this committed branch (including cross-epic blocked_by).",
+      next: "When every product ticket is local-ready: worktree-integrate → feature card → one human Local smoke-local.",
     },
     null,
     2

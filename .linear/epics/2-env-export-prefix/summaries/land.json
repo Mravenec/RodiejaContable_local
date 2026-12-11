@@ -1,10 +1,6 @@
 {
-  "production": {
-    "unit": "feature/2-env-export-prefix",
-    "at": "2026-12-11T04:13:52.3175342Z",
-    "rollback": "8f0902295f71ae77a48e417c33cb029ecb85e2ca",
-    "sha": "5b9ea015e80d1ba8c4b2270ef50fdee963e1d6ad"
-  },
-  "note": "Local main merge deferred until Production smoke OK",
-  "local": null
+  "local": { "status": "landed", "unit": "feature/2-env-export-prefix", "at": "2026-12-11T04:28:30Z", "sha": "0b0ea07", "smoke_ok": true },
+  "production": { "status": "landed", "unit": "feature/2-env-export-prefix", "at": "2026-12-11T04:26:23Z", "rollback": "8f0902295f71ae77a48e417c33cb029ecb85e2ca", "sha": "d941d51", "smoke_ok": true, "evidence": "PROD_sistema_vehicular_20261211_042623.sql.gz" },
+  "status": "landed",
+  "smoke_ok": true
 }

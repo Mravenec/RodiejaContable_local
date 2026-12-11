@@ -31,3 +31,13 @@
 {"at":"2026-12-11T03:50:09.479Z","type":"move","issueId":"ROD-2-1","from":"smoke-local","to":"local-ready","reason":"human-authorized: confirmed Ajustes copy shows LOCAL_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz"}
 {"at":"2026-12-11T03:50:57.829Z","type":"move","issueId":"ROD-2-2","from":"smoke-local","to":"local-ready","reason":"human-authorized: download LOCAL_sistema_vehicular_20261210_215040.sql.gz confirmed"}
 {"at":"2026-12-11T03:50:58.352Z","type":"move","issueId":"ROD-2-3","from":"smoke-local","to":"local-ready","reason":"human-authorized: download LOCAL_sistema_vehicular_20261210_215040.sql.gz confirmed"}
+{"at":"2026-12-11T04:36:59.799Z","type":"move","issueId":"ROD-2-1","from":"local-ready","to":"done","reason":"human-authorized: feature UAT OK + Prod smoke OK — restore board after wipe"}
+{"at":"2026-12-11T04:37:00.176Z","type":"move","issueId":"ROD-2-2","from":"local-ready","to":"done","reason":"human-authorized: feature UAT OK + Prod smoke OK — restore board after wipe"}
+{"at":"2026-12-11T04:37:00.520Z","type":"move","issueId":"ROD-2-3","from":"local-ready","to":"done","reason":"human-authorized: feature UAT OK + Prod smoke OK — restore board after wipe"}
+{"at":"2026-12-11T04:37:00.837Z","type":"move","issueId":"ROD-2-4","from":"production","to":"completed","reason":"human-authorized: Prod smoke OK + Local main landed — restore board"}
+{"at":"2026-12-11T04:37:01.142Z","type":"move","issueId":"ROD-2-1","from":"done","to":"summarize","reason":"human-authorized: epic closing","summary_html":"summaries/2-env-export-prefix-beginner.html"}
+{"at":"2026-12-11T04:37:01.355Z","type":"move","issueId":"ROD-2-2","from":"done","to":"summarize","reason":"human-authorized: epic closing","summary_html":"summaries/2-env-export-prefix-beginner.html"}
+{"at":"2026-12-11T04:37:01.605Z","type":"move","issueId":"ROD-2-3","from":"done","to":"summarize","reason":"human-authorized: epic closing","summary_html":"summaries/2-env-export-prefix-beginner.html"}
+{"at":"2026-12-11T04:37:01.849Z","type":"move","issueId":"ROD-2-4","from":"completed","to":"summarize","reason":"human-authorized: epic closing","summary_html":"summaries/2-env-export-prefix-beginner.html"}
+{"at":"2026-12-11T04:37:02.054Z","type":"checklist","issueId":"ROD-2-4","item":"1"}
+{"at":"2026-12-11T04:37:02.408Z","type":"checklist","issueId":"ROD-2-4","item":"2"}

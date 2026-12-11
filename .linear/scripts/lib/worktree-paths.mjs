@@ -24,7 +24,7 @@ export function resolveEpicKey(linearRoot, issueId) {
   }
   const dirs = fs.readdirSync(epicsRoot).filter((name) => {
     const full = path.join(epicsRoot, name);
-    if (!fs.statSync(full).isDirectory() || name.startsWith(".")) return false;
+    if (!fs.statSync(full).isDirectory() || !isEpicFolderName(name)) return false;
     return name.split("-")[0] === String(parsed.epic);
   });
   if (dirs.length !== 1) {
@@ -37,6 +37,11 @@ export function resolveEpicKey(linearRoot, issueId) {
   return dirs[0];
 }
 
+/** Real epic folders only: `{n}-{slug}` (no `_bak` / `_premerge` leftovers). */
+export function isEpicFolderName(name) {
+  return /^\d+-[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(String(name || ""));
+}
+
 export function listEpicKeys(linearRoot) {
   const epicsRoot = path.join(linearRoot, "epics");
   if (!fs.existsSync(epicsRoot)) return [];
@@ -44,11 +49,7 @@ export function listEpicKeys(linearRoot) {
     .readdirSync(epicsRoot)
     .filter((name) => {
       const full = path.join(epicsRoot, name);
-      return (
-        fs.statSync(full).isDirectory() &&
-        !name.startsWith(".") &&
-        /^\d+-/.test(name)
-      );
+      return fs.statSync(full).isDirectory() && isEpicFolderName(name);
     })
     .sort((a, b) => {
       const na = Number(a.split("-")[0]);
@@ -64,7 +65,7 @@ export function resolveEpicKeyFromRef(linearRoot, ref) {
   }
   const dirs = fs.readdirSync(epicsRoot).filter((name) => {
     const full = path.join(epicsRoot, name);
-    return fs.statSync(full).isDirectory() && !name.startsWith(".");
+    return fs.statSync(full).isDirectory() && isEpicFolderName(name);
   });
   const hit = dirs.find(
     (name) =>
@@ -113,7 +114,24 @@ export function ticketWorktreeDir(primary, epicKey, issueId) {
   return path.join(primary, ".worktrees", epicKey, issueId);
 }
 
-export const PARKED_COLUMNS = new Set(["done", "summarize"]);
+/** Integrate gate: product tickets must reach local-ready (or later). */
+export const PARKED_COLUMNS = new Set([
+  "local-ready",
+  "qa-development",
+  "qa-stage",
+  "qa-uat",
+  "done",
+  "next-release",
+  "production",
+  "completed",
+  "summarize",
+]);
+
+/** Dependents may start from smoke-local+ committed ticket branches. */
+export const START_POINT_COLUMNS = new Set([
+  "smoke-local",
+  ...PARKED_COLUMNS,
+]);
 
 /** Ticket trees live under `.worktrees/{epicKey}/{ISSUE_ID}`. That parent is a
  *  plain folder, not a git worktree — git cannot nest a worktree inside another.

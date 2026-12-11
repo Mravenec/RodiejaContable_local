@@ -1,0 +1,26 @@
+---
+description: Do not merge Local main until Production smoke is human-approved
+globs:
+alwaysApply: true
+---
+
+# Production smoke before Local `main`
+
+## Order
+
+1. Land unit on **Production `main`**
+2. EC2 sync / rebuild / restart as needed
+3. Human **approves Production smoke**
+4. **Only then** merge the same unit into **Local `main`** → push → `land.json`
+5. **Immediately** delete ephemeral `feature/{n}-{slug}` (worktree + local + origin). Local `git branch` must show **only** `* main` — see `delete-ephemeral-feature-after-land.mdc`.
+
+## Forbidden
+
+- Merging Local `main` right after Production `git push`
+- Writing **Landed Local** / deleting `feature/*` before that Local merge
+- Leaving `+ feature/…` after Local push (cleanup is agent work, same session)
+- Inventing Prod smoke approval
+
+Why: if Prod fails or a batch `next-release` must rework a feature, repair stays on `feature/{}` (or the release) without Local `main` already carrying a bad tip.
+
+Canonical: `RodiejaContable_Deployment/.agents/specs/production-smoke-before-local-main.md` + `delete-ephemeral-feature-after-land.md`.

@@ -1,0 +1,26 @@
+---
+description: After Local+Prod land, delete feature/* so Local git branch shows only main
+globs:
+alwaysApply: true
+---
+
+# Delete ephemeral `feature/*` after land
+
+## Hard stop
+
+After Production smoke OK, Local `main` merge **pushed**, and `land.json` written for both sides:
+
+1. Stop servers locking `.worktrees/{n}-{slug}/` (often ports **8080** / **3000**).
+2. `git worktree remove --force` that `_epic` (or prune + delete the folder on Windows).
+3. `git branch -D feature/{n}-{slug}` and `git push origin --delete feature/{n}-{slug}`.
+4. **Verify:** `git branch` shows **only** `* main` — no `+ feature/…`.
+
+Do this **in the same session** as the Local push. Do not leave cleanup for the human.
+
+## Forbidden
+
+- Saying the epic is landed while `feature/{n}-{slug}` still exists locally or on origin
+- Deleting `feature/*` before the post–Prod-smoke Local merge
+- Deleting `features/development`, `features/stage`, or `features/UAT`
+
+Canonical: `RodiejaContable_Deployment/.agents/specs/delete-ephemeral-feature-after-land.md`.

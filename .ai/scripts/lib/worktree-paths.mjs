@@ -113,8 +113,8 @@ export function ticketWorktreeDir(primary, epicKey, issueId) {
   return path.join(primary, ".worktrees", epicKey, issueId);
 }
 
-/** Columns whose committed ticket branch is a valid base for the next ticket.
- *  Promote hops park before final done: local-ready, then each QA column. */
+/** Columns that count as “ready enough” for worktree-integrate (product tickets
+ *  park in local-ready until feature UAT; qa-* here is legacy / feature-card only). */
 export const PARKED_COLUMNS = new Set([
   "local-ready",
   "qa-development",
@@ -125,6 +125,13 @@ export const PARKED_COLUMNS = new Set([
   "production",
   "completed",
   "summarize",
+]);
+
+/** Committed ticket branches dependents may start from (includes smoke-local so
+ *  serial layers can proceed while the human smokes the dep ticket). */
+export const START_POINT_COLUMNS = new Set([
+  "smoke-local",
+  ...PARKED_COLUMNS,
 ]);
 
 /** Ticket trees live under `.worktrees/{epicKey}/{ISSUE_ID}`. That parent is a

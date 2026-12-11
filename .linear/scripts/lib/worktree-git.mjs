@@ -14,6 +14,7 @@ import {
   epicWorktreeDir,
   epicBranchName,
   PARKED_COLUMNS,
+  START_POINT_COLUMNS,
 } from "./worktree-paths.mjs";
 import {
   unlinkSharedBoardLinks,
@@ -84,10 +85,10 @@ export function pickStartPoint(primary, linearRoot, epicKey, ticketId) {
 
   const same = loadEpicShow(linearRoot, parsed.epic);
   const self = (same?.issues || []).find((i) => i.id === ticketId);
-  const parkedSame = (same?.issues || []).filter(
-    (i) => i.id !== ticketId && PARKED_COLUMNS.has(i.column)
+  const readySame = (same?.issues || []).filter(
+    (i) => i.id !== ticketId && START_POINT_COLUMNS.has(i.column)
   );
-  for (const i of parkedSame) {
+  for (const i of readySame) {
     const br = resolveExistingTicketBranch(gitOk, primary, epicKey, i.id);
     if (br) candidates.push({ id: i.id, branch: br });
   }
@@ -105,7 +106,7 @@ export function pickStartPoint(primary, linearRoot, epicKey, ticketId) {
       ? loadEpicShow(linearRoot, depParsed.epic)
       : null;
     const dep = (depShow?.issues || []).find((i) => i.id === depId);
-    if (!dep || !PARKED_COLUMNS.has(dep.column)) continue;
+    if (!dep || !START_POINT_COLUMNS.has(dep.column)) continue;
     const br = resolveExistingTicketBranch(gitOk, primary, depKey, depId);
     if (br) candidates.push({ id: depId, branch: br });
   }
@@ -132,7 +133,7 @@ export function assertParkedDepsCommitted(primary, linearRoot, epicKey, ticketId
   const ids = new Set();
   const same = loadEpicShow(linearRoot, parsed?.epic);
   for (const i of same?.issues || []) {
-    if (i.id !== ticketId && PARKED_COLUMNS.has(i.column)) ids.add(i.id);
+    if (i.id !== ticketId && START_POINT_COLUMNS.has(i.column)) ids.add(i.id);
   }
   const self = (same?.issues || []).find((i) => i.id === ticketId);
   for (const depId of self?.blocked_by || []) ids.add(depId);

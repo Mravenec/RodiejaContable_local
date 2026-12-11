@@ -8,6 +8,7 @@ blocked_by: []
 blocks: []
 agent: Auto
 claimed_at: "2026-12-11T03:41:42.710Z"
+summary_html: summaries/2-env-export-prefix-beginner.html
 ---
 ## Objetivo
 
@@ -26,6 +27,9 @@ Layer artifacts for the living HTML (code, commands, results). Compact windows �
 
 ## History
 
+- 2026-12-11T04:37:01.140Z epic summary HTML → summaries/2-env-export-prefix-beginner.html
+- 2026-12-11T04:37:01.107Z moved done → summarize (human-authorized: epic closing)
+- 2026-12-11T04:36:59.790Z moved local-ready → done (human-authorized: feature UAT OK + Prod smoke OK — restore board after wipe)
 - 2026-12-11T03:50:09.472Z moved smoke-local → local-ready (human-authorized: confirmed Ajustes copy shows LOCAL_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz)
 - 2026-12-11T03:43:23.284Z moved testing → smoke-local (AI testing passed; awaiting human smoke-local)
 - 2026-12-11T03:42:10.409Z checklist item 2 marked

@@ -1,0 +1,33 @@
+---
+description: Hard stop — no Dev/Stage/UAT until human approves Local feature smoke on _epic
+globs:
+alwaysApply: true
+---
+
+# Local feature smoke gate
+
+## Before any environment
+
+All of these must be true:
+
+1. `worktree-integrate` done — no `ticket/…` left; only `_epic` on `feature/{n}-{slug}`
+2. Board card `feature/{n}-{slug}` in **`smoke-local`**
+3. Human smoked Local **8080/3000 from `_epic`**
+4. Human **replied approving** that smoke in this chat
+
+Only then: `smoke-local` → `qa-development` and merge into `features/development`.
+
+## Forbidden
+
+- Moving to `qa-development` / Stage / UAT / Production before that approve
+- Merging or patching into `2. development` / `3. stage` / `4. UAT` while still in `smoke-local`
+- Inventing `--reason "human-authorized: …"` to leave `smoke-local`
+- Counting a dump/export done on a **`ticket/…`** worktree (before integrate) as feature Local smoke
+
+Required reason **only after** real human approve:
+
+```text
+human-authorized: Local feature smoke OK on _epic — <what they confirmed>
+```
+
+Canonical: `RodiejaContable_Deployment/.agents/specs/feature-local-smoke-gate.md`.

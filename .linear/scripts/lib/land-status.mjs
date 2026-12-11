@@ -106,13 +106,18 @@ function inferLocalLanded(host, epicKey) {
     ) {
       return { status: "landed", merge_commit: null, smoke_ok: true, inferred: true };
     }
-    // Feature branch may be deleted after merge — grep main history
+    // Feature branch may be deleted after merge — grep main history.
+    // Newest hit wins; a Revert of the merge must not count as landed.
     const hit = gitOut(
       ["log", "origin/main", "--oneline", "--grep", epicKey, "-n", "1"],
       host
     );
     if (hit) {
       const sha = hit.split(/\s+/)[0] || null;
+      const subject = hit.replace(/^[a-f0-9]+\s+/i, "");
+      if (/^Revert\b/i.test(subject)) {
+        return { status: null, merge_commit: null, smoke_ok: null };
+      }
       return {
         status: "landed",
         merge_commit: sha,
@@ -167,8 +172,11 @@ function pickSide(fileSide, inferred) {
   if (
     fileSide.status === "landed" ||
     fileSide.status === "landing" ||
-    fileSide.status === "smoke-main"
+    fileSide.status === "smoke-main" ||
+    fileSide.status === "pending" ||
+    fileSide.status === "deferred"
   ) {
+    // Explicit land.json wins (incl. pending after a reverted Local merge)
     return { ...fileSide, inferred: false };
   }
   if (inferred?.status) return inferred;

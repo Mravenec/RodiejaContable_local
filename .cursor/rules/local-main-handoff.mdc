@@ -1,14 +1,16 @@
 ---
-description: After epic 100%, merge feature into Local main before claiming Prod parity; propose KEBOCA handoff
+description: After Prod smoke + Local main merge; propose KEBOCA handoff — never merge Local before Prod smoke
 globs:
 alwaysApply: true
 ---
 
 # Local `main` handoff (epic complete)
 
-When the epic is **100%** in `summarize`:
+**Gate:** Production smoke human-approved **before** any Local `main` merge — `production-smoke-before-local-main.mdc`.
 
-1. **Parity first** — Local `main` gets the **same unit** as Production (`feature/{}` or batched `release/{MM.DD}`). Specs: `local-prod-product-parity.md`, `single-vs-batch-production-land.md`. `_linear/` is legacy junk on disk (gitignored); board is `.linear/`.
+When the epic is ready for Local parity (Prod smoke OK):
+
+1. **Parity** — Local `main` gets the **same unit** as Production (`feature/{}` or `release/{MM.DD}`). Specs: `production-smoke-before-local-main.md`, `local-prod-product-parity.md`.
 2. Show full **`git status`** (read-only).
 3. Propose **one** copy-paste line — do **not** run it unless the human asks to publish/align:
 
@@ -17,7 +19,7 @@ git merge feature/{n}-{slug} && git add .cursor .docs/board .linear 0.BaseDeDato
 ```
 
 4. Never stage `_linear/` or `.worktrees/`.
-5. Delete ephemeral `feature/*` only **after** Local `main` has the merge.
+5. After Local push + `land.json`: **immediately** delete ephemeral `feature/*` (worktree + local + origin). **Verify** `git branch` → only `* main` (`delete-ephemeral-feature-after-land.mdc`).
 6. Then manager smoke fence + GitHub Description fence.
 
-Canonical: deployment `.agents/specs/local-main-handoff.md` + skill `local_main_handoff`.
+Canonical: deployment `.agents/specs/local-main-handoff.md` + skill `local_main_handoff` + `delete-ephemeral-feature-after-land.md`.

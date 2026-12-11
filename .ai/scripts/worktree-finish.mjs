@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
- * Commit the ticket worktree (if dirty), then move the board issue to done.
- * Dependents must not be claimed until this succeeds — otherwise their
- * worktree-add would start without the files.
+ * Commit the ticket worktree (if dirty), then move the board issue to local-ready.
+ * Human Local smoke is NOT per ticket — only on the feature card after integrate.
+ * Do NOT move to done — done is only after feature qa-uat.
+ * Dependents may claim once this commit exists (local-ready is a start point).
+ * Integrate waits until every product ticket is in local-ready.
  * Refuses before committing when the layer audit (layer-audit.mjs) finds violations.
  *
  *   node .ai/scripts/worktree-finish.mjs APP-1-2 --agent backend-agent-1
@@ -103,9 +105,11 @@ const move = spawnSync(
     path.join(linear, "scripts", "board.mjs"),
     "move",
     id,
-    "done",
+    "local-ready",
     "--agent",
     agent,
+    "--reason",
+    "AI testing passed; ticket parked local-ready for integrate",
   ],
   { cwd: linear, encoding: "utf8" }
 );
@@ -118,7 +122,7 @@ if (move.status !== 0) {
         committed: commit.committed,
         sha: commit.sha || null,
         folder: found.dir,
-        board: "move done failed — ticket is committed locally; fix flags and retry worktree-finish",
+        board: "move local-ready failed — ticket is committed locally; fix board and retry worktree-finish",
       },
       null,
       2
@@ -133,8 +137,9 @@ console.log(
       finished: true,
       id,
       commit,
+      column: "local-ready",
       folder: found.dir,
-      next: "Dependents may claim. worktree-add will start from this committed branch (including cross-epic blocked_by).",
+      next: "Dependents may claim from this committed ticket branch. When every product ticket is local-ready: worktree-integrate → feature card → one human Local smoke-local.",
     },
     null,
     2

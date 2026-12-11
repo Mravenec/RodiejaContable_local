@@ -5,7 +5,7 @@
 | Id | 2 |
 | Slug | env-export-prefix |
 | Status | in_progress |
-| Progress | **42%** (0/3 in summarize · column + checklist) |
+| Progress | **100%** (4/4 in summarize · column + checklist) |
 | Color | #b45309 |
 
 ## Board
@@ -39,9 +39,7 @@ _empty_
 
 ### 4. local-ready
 
-- `ROD-2-1` Config: rodieja.db.export-prefix per environment (protected properties) _(role:database)_
-- `ROD-2-2` Backend/export_db: stamp PREFIX_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz _(role:backend)_
-- `ROD-2-3` Frontend: fallback stamp + Ajustes copy use env prefix from status _(role:frontend)_
+_empty_
 
 ### 5. qa-development
 
@@ -73,5 +71,8 @@ _empty_
 
 ### 12. summarize
 
-_empty_
+- `ROD-2-1` Config: rodieja.db.export-prefix per environment (protected properties) _(role:database)_
+- `ROD-2-2` Backend/export_db: stamp PREFIX_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz _(role:backend)_
+- `ROD-2-3` Frontend: fallback stamp + Ajustes copy use env prefix from status _(role:frontend)_
+- `ROD-2-4` feature/2-env-export-prefix _(role:orchestrator)_
 

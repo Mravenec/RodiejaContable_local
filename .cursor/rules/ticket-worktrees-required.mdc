@@ -1,0 +1,26 @@
+---
+description: Product code in ticket worktrees; human Local smoke only after integrate on feature
+globs:
+alwaysApply: true
+---
+
+# Ticket worktrees → then feature smoke
+
+## While tickets are open
+
+1. `claim <ISSUE_ID>` → `worktree-add <ISSUE_ID>`
+2. Implement **only** in `.worktrees/{n}-{slug}/{ISSUE_ID}` on `ticket/{n}-{slug}/{ISSUE_ID}`
+3. `doing` → `testing` (AI) → **`worktree-finish` → `local-ready`**
+
+## Forbidden
+
+- Product edits on Local `main` or on `_epic` before integrate
+- Putting **product tickets** in **`smoke-local`** or **`qa-*`**
+- Asking the human to smoke each ticket
+- Creating `feature/{n}-{slug}` before every product ticket is `local-ready`
+
+## After all product tickets are `local-ready`
+
+`worktree-integrate` → prune `ticket/…` → board card `feature/{n}-{slug}` → **one** human Local `smoke-local` on `_epic` → then `qa-development` → …
+
+Canonical: `RodiejaContable_Deployment/.agents/specs/ticket-worktrees-required.md` and `promote-unified-feature.md`.

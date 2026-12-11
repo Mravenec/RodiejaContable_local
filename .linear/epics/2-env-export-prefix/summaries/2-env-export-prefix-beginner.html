@@ -138,20 +138,20 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
     <span class="badge">Epic 2</span>
     <span class="badge">2-env-export-prefix</span>
     <span class="badge">Rodieja · Local → Production</span>
-    <span class="badge">living summary</span>
+    <span class="badge">summarize · handoff pending</span>
   </div>
   <h1>Env-prefixed dump download names (LOCAL_/DEV_/STG_/UAT_/PROD_)</h1>
   <p>This page is a study guide for the epic. Tickets must show <strong>this work’s</strong> compact code, commands, and results — not the same glossary copied from every other summary. Dark windows are artifacts to study.</p>
-  <p class="small" style="opacity:.85;">Slug <code>env-export-prefix</code> · 0/3 in summarize · Generated 2026-12-11T03:50:58.498Z · active work <strong>4m 39s</strong> (elapsed 13m 25s)</p>
+  <p class="small" style="opacity:.85;">Slug <code>env-export-prefix</code> · 4/4 in summarize · Generated 2026-12-11T04:37:02.462Z · active work <strong>4m 40s</strong> (elapsed 59m 29s)</p>
 </header>
 
 <div class="card ok" id="time">
   <strong>Active work time</strong>
   <p>Counted only while the board sees work. Waiting for a Run / Approve click, overnight, or parked-in-done time is not included.</p>
   <ul>
-    <li>Active (calendar of working windows): <strong>4m 39s</strong></li>
-    <li>Agent effort (sum of tickets): <strong>9m 47s</strong></li>
-    <li>Elapsed wall (first work → last event): <strong>13m 25s</strong></li>
+    <li>Active (calendar of working windows): <strong>4m 40s</strong></li>
+    <li>Agent effort (sum of tickets): <strong>9m 48s</strong></li>
+    <li>Elapsed wall (first work → last event): <strong>59m 29s</strong></li>
   </ul>
   <p class="small">Started 2026-12-11T03:37:32.446Z · idle gap 3 min</p>
 </div>
@@ -180,9 +180,10 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
     <a href="#time">Active time</a>
     <a href="#log">Epic work log</a>
     <a href="#tickets">Tickets (sections)</a>
-    <a href="#ROD-2-1">ROD-2-1 — Config: rodieja.db.export-prefix per environment (protected properties) <span class="small">(local-ready)</span></a>
-<a href="#ROD-2-2">ROD-2-2 — Backend/export_db: stamp PREFIX_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz <span class="small">(local-ready)</span></a>
-<a href="#ROD-2-3">ROD-2-3 — Frontend: fallback stamp + Ajustes copy use env prefix from status <span class="small">(local-ready)</span></a>
+    <a href="#ROD-2-1">ROD-2-1 — Config: rodieja.db.export-prefix per environment (protected properties) <span class="small">(summarize)</span></a>
+<a href="#ROD-2-2">ROD-2-2 — Backend/export_db: stamp PREFIX_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz <span class="small">(summarize)</span></a>
+<a href="#ROD-2-3">ROD-2-3 — Frontend: fallback stamp + Ajustes copy use env prefix from status <span class="small">(summarize)</span></a>
+<a href="#ROD-2-4">ROD-2-4 — feature/2-env-export-prefix <span class="small">(summarize)</span></a>
     <a href="#handoff">Git command + Supervisor / Manager</a>
     <a href="#faq">FAQ for beginners</a>
     <a href="#file">Where this file lives</a>
@@ -198,12 +199,12 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <p><strong>React path</strong> — Frontend order is services (HTTP clients) → hooks → pages. Pages should not call raw HTTP helpers directly.</p>
 <p><strong>Summarize</strong> — Final wrap-up column. The living HTML grew from the first claim/move (all tickets, including testing → doing). After every ticket is in done, this column plus handoff store the git command and Supervisor / Manager note.</p>
 <p><strong>Evidence</strong> — Compact fenced snippets on the ticket (## Evidence): SQL, JOOQ, IRepository/Repository, .http request+status, Axios/hook/page, HTML preview. Without them every epic summary looks the same.</p>
-<p><strong>smoke-local</strong> — Human smoke on Local PER TICKET. Agents must not --force past this gate. Approving one ticket does not approve another.</p>
-<p><strong>qa-development / qa-stage / qa-uat</strong> — Smoke unified feature/{n}-{slug} on features/{development,stage,UAT}. qa-uat is human. Do not skip to done.</p>
-<p><strong>done</strong> — Env/product tickets park here ONLY after qa-uat (per epic). Then the feature card enters next-release.</p>
-<p><strong>next-release</strong> — Queue of feature/{n}-{slug} cards only — not env tickets. Ask human to cut release/{MM.DD}.</p>
-<p><strong>production</strong> — Human Production smoke and land of release/{MM.DD} onto main. Refresh local Docker DBs from Production dump.</p>
-<p><strong>completed</strong> — Features confirmed landed in Production. Then summarize.</p>
+<p><strong>local-ready</strong> — Product tickets park here after AI testing. When all are ready, integrate into feature/{n}-{slug}.</p>
+<p><strong>smoke-local</strong> — Human smoke ONCE on Local for the integrated feature/{n}-{slug} (_epic). Not per ticket. Unlocks Dev→Stage→UAT.</p>
+<p><strong>qa-development / qa-stage / qa-uat</strong> — Smoke unified feature/{n}-{slug} on features/{development,stage,UAT}. qa-uat is human.</p>
+<p><strong>done</strong> — Product tickets park here ONLY after feature qa-uat.</p>
+<p><strong>next-release</strong> — Queue of feature/{n}-{slug} cards only when ≥2 features wait for release/{MM.DD}.</p>
+<p><strong>production</strong> — Human Production land of single feature/{} or release/{MM.DD} onto both mains.</p>
 </div>
 
 <h2 id="board">Board flow</h2>
@@ -266,6 +267,16 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 <li class=""><code>2026-12-11T03:50:09.479Z</code> ROD-2-1 smoke-local → local-ready (human-authorized: confirmed Ajustes copy shows LOCAL_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz)</li>
 <li class=""><code>2026-12-11T03:50:57.829Z</code> ROD-2-2 smoke-local → local-ready (human-authorized: download LOCAL_sistema_vehicular_20261210_215040.sql.gz confirmed)</li>
 <li class=""><code>2026-12-11T03:50:58.352Z</code> ROD-2-3 smoke-local → local-ready (human-authorized: download LOCAL_sistema_vehicular_20261210_215040.sql.gz confirmed)</li>
+<li class=""><code>2026-12-11T04:36:59.799Z</code> ROD-2-1 local-ready → done (human-authorized: feature UAT OK + Prod smoke OK — restore board after wipe)</li>
+<li class=""><code>2026-12-11T04:37:00.176Z</code> ROD-2-2 local-ready → done (human-authorized: feature UAT OK + Prod smoke OK — restore board after wipe)</li>
+<li class=""><code>2026-12-11T04:37:00.520Z</code> ROD-2-3 local-ready → done (human-authorized: feature UAT OK + Prod smoke OK — restore board after wipe)</li>
+<li class=""><code>2026-12-11T04:37:00.837Z</code> ROD-2-4 production → completed (human-authorized: Prod smoke OK + Local main landed — restore board)</li>
+<li class=""><code>2026-12-11T04:37:01.142Z</code> ROD-2-1 done → summarize (human-authorized: epic closing)</li>
+<li class=""><code>2026-12-11T04:37:01.355Z</code> ROD-2-2 done → summarize (human-authorized: epic closing)</li>
+<li class=""><code>2026-12-11T04:37:01.605Z</code> ROD-2-3 done → summarize (human-authorized: epic closing)</li>
+<li class=""><code>2026-12-11T04:37:01.849Z</code> ROD-2-4 completed → summarize (human-authorized: epic closing)</li>
+<li class=""><code>2026-12-11T04:37:02.054Z</code> checklist ROD-2-4</li>
+<li class=""><code>2026-12-11T04:37:02.408Z</code> checklist ROD-2-4</li>
   </ul>
 </div>
 
@@ -276,7 +287,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 
 <section class="ticket" id="ROD-2-1">
   <h2>ROD-2-1 — Config: rodieja.db.export-prefix per environment (protected properties)</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:local-ready</span> <span class="pill pill-bounce">2 returns</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:database</span> · agent <code>Auto</code> · active <strong>4m 15s</strong></p>
+  <p><span class="pill">summarize</span> <span class="pill pill-bounce">2 returns</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:database</span> · agent <code>Auto</code> · active <strong>4m 15s</strong></p>
   <p class="small">Work folder (required after claim): <code>.worktrees/2-env-export-prefix/ROD-2-1</code> · ticket branch <code>ticket/2-env-export-prefix/ROD-2-1</code> · ships on <code>feature/2-env-export-prefix</code> after integrate (one push).</p>
 
   <h3>Goal</h3>
@@ -312,6 +323,9 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class=""><code>2026-12-11T04:37:01.140Z epic summary HTML → summaries/2-env-export-prefix-beginner.html</code></li>
+<li class=""><code>2026-12-11T04:37:01.107Z moved done → summarize (human-authorized: epic closing)</code></li>
+<li class=""><code>2026-12-11T04:36:59.790Z moved local-ready → done (human-authorized: feature UAT OK + Prod smoke OK — restore board after wipe)</code></li>
 <li class=""><code>2026-12-11T03:50:09.472Z moved smoke-local → local-ready (human-authorized: confirmed Ajustes copy shows LOCAL_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz)</code></li>
 <li class="hist-bounce"><code>2026-12-11T03:43:23.284Z moved testing → smoke-local (AI testing passed; awaiting human smoke-local)</code> <span class="pill pill-bounce">returned</span></li>
 <li class=""><code>2026-12-11T03:42:10.409Z checklist item 2 marked</code></li>
@@ -340,7 +354,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 
 <section class="ticket" id="ROD-2-2">
   <h2>ROD-2-2 — Backend/export_db: stamp PREFIX_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:local-ready</span> <span class="pill pill-bounce">2 returns</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:backend</span> · agent <code>Auto</code> · active <strong>2m 46s</strong></p>
+  <p><span class="pill">summarize</span> <span class="pill pill-bounce">2 returns</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:backend</span> · agent <code>Auto</code> · active <strong>2m 46s</strong></p>
   <p class="small">Work folder (required after claim): <code>.worktrees/2-env-export-prefix/ROD-2-2</code> · ticket branch <code>ticket/2-env-export-prefix/ROD-2-2</code> · ships on <code>feature/2-env-export-prefix</code> after integrate (one push).</p>
 
   <h3>Goal</h3>
@@ -384,6 +398,9 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class=""><code>2026-12-11T04:37:01.353Z epic summary HTML → summaries/2-env-export-prefix-beginner.html</code></li>
+<li class=""><code>2026-12-11T04:37:01.319Z moved done → summarize (human-authorized: epic closing)</code></li>
+<li class=""><code>2026-12-11T04:37:00.168Z moved local-ready → done (human-authorized: feature UAT OK + Prod smoke OK — restore board after wipe)</code></li>
 <li class=""><code>2026-12-11T03:50:57.820Z moved smoke-local → local-ready (human-authorized: download LOCAL_sistema_vehicular_20261210_215040.sql.gz confirmed)</code></li>
 <li class="hist-bounce"><code>2026-12-11T03:43:38.178Z moved testing → smoke-local (AI testing passed; awaiting human smoke-local)</code> <span class="pill pill-bounce">returned</span></li>
 <li class=""><code>2026-12-11T03:43:36.372Z checklist item 2 marked</code></li>
@@ -416,7 +433,7 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
 
 <section class="ticket" id="ROD-2-3">
   <h2>ROD-2-3 — Frontend: fallback stamp + Ajustes copy use env prefix from status</h2>
-  <p><span class="pill" style="background:var(--copper600)">column:local-ready</span> <span class="pill pill-bounce">2 returns</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:frontend</span> · agent <code>Auto</code> · active <strong>2m 45s</strong></p>
+  <p><span class="pill">summarize</span> <span class="pill pill-bounce">2 returns</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:frontend</span> · agent <code>Auto</code> · active <strong>2m 45s</strong></p>
   <p class="small">Work folder (required after claim): <code>.worktrees/2-env-export-prefix/ROD-2-3</code> · ticket branch <code>ticket/2-env-export-prefix/ROD-2-3</code> · ships on <code>feature/2-env-export-prefix</code> after integrate (one push).</p>
 
   <h3>Goal</h3>
@@ -453,6 +470,9 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
   <div class="card">
     <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
     <ul>
+<li class=""><code>2026-12-11T04:37:01.602Z epic summary HTML → summaries/2-env-export-prefix-beginner.html</code></li>
+<li class=""><code>2026-12-11T04:37:01.557Z moved done → summarize (human-authorized: epic closing)</code></li>
+<li class=""><code>2026-12-11T04:37:00.513Z moved local-ready → done (human-authorized: feature UAT OK + Prod smoke OK — restore board after wipe)</code></li>
 <li class=""><code>2026-12-11T03:50:58.341Z moved smoke-local → local-ready (human-authorized: download LOCAL_sistema_vehicular_20261210_215040.sql.gz confirmed)</code></li>
 <li class="hist-bounce"><code>2026-12-11T03:44:16.693Z moved testing → smoke-local (AI testing passed; awaiting human smoke-local)</code> <span class="pill pill-bounce">returned</span></li>
 <li class=""><code>2026-12-11T03:44:13.469Z checklist item 2 marked</code></li>
@@ -477,6 +497,71 @@ hr{border:none; border-top:1px solid var(--cream100); margin:30px 0;}
     <span class="filepath">copy-paste</span><pre><code>cd 2.frontend/&lt;module_name&gt;</code></pre>
 <span class="filepath">copy-paste</span><pre><code>npm install</code></pre>
 <span class="filepath">copy-paste</span><pre><code>npm run build</code></pre>
+  </div>
+</section>
+
+<section class="ticket" id="ROD-2-4">
+  <h2>ROD-2-4 — feature/2-env-export-prefix</h2>
+  <p><span class="pill">summarize</span> <span class="pill pill-bounce">1 return</span> <span class="badge" style="background:var(--cream100);color:var(--green900);border-color:var(--cream100)">role:orchestrator</span> · agent <code>Auto</code> · active <strong>1s</strong></p>
+  <p class="small">Work folder (required after claim): <code>.worktrees/2-env-export-prefix/ROD-2-4</code> · ticket branch <code>ticket/2-env-export-prefix/ROD-2-4</code> · ships on <code>feature/2-env-export-prefix</code> after integrate (one push).</p>
+
+  <h3>Goal</h3>
+  <div class="card ok">
+    <p>feature/2-env-export-prefix</p>
+    <p class="small">Checklist progress: <strong>2/2</strong>.</p>
+  </div>
+
+  <h3>Role</h3>
+  <div class="card note">
+    <p>Creates the journey/epic/issues (all of them first on large briefs) and keeps next/claim healthy. Does not write product features.</p>
+  </div>
+
+  <h3>Checklist</h3>
+  <div class="card">
+    <ul class="checklist">
+<li class=""><strong>Step 1.</strong> Implement</li>
+<li class=""><strong>Step 2.</strong> Verify locally (in testing — after `move testing`)</li>
+    </ul>
+  </div>
+
+  <h3>What was built (this ticket)</h3>
+  <div class="card warn">
+  <p><strong>No layer evidence yet.</strong> This ticket has board history but no compact code/command/result windows. A beginner cannot see what changed; a senior cannot audit the layer. After each checklist item record evidence:</p>
+  <pre><code>node scripts/board.mjs evidence ROD-2-4 --title "…" --path "file" --lang sql --code-file … --command "…" --result-file …</code></pre>
+  <p class="small">Expected windows for role <code>orchestrator</code>:</p><ul><li>Journey or board snippet that defined the tickets</li></ul>
+</div>
+
+  <h3>Board history</h3>
+  <div class="card">
+    <p class="small">Forward moves, checklist marks, and returns (for example testing → doing when verification fails) all stay here. This is not a substitute for the code windows above.</p>
+    <ul>
+<li class=""><code>2026-12-11T04:37:02.402Z checklist item 2 marked</code></li>
+<li class=""><code>2026-12-11T04:37:02.050Z checklist item 1 marked</code></li>
+<li class=""><code>2026-12-11T04:37:01.845Z epic summary HTML → summaries/2-env-export-prefix-beginner.html</code></li>
+<li class=""><code>2026-12-11T04:37:01.800Z moved completed → summarize (human-authorized: epic closing)</code></li>
+<li class=""><code>2026-12-11T04:37:00.832Z moved production → completed (human-authorized: Prod smoke OK + Local main landed — restore board)</code></li>
+<li class=""><code>2026-12-11T04:08:01.570Z moved qa-uat → production (human-authorized: UAT smoke OK — UAT_sistema_vehicular_20261210_220731.sql.gz; single feature → production)</code></li>
+<li class=""><code>2026-12-11T04:05:32.938Z moved qa-stage → qa-uat (Stage agent QA OK: features/stage@dab43ea export-prefix=STG BE8085 FE3002; UAT tip ready for human smoke)</code></li>
+<li class=""><code>2026-12-11T04:03:54.806Z moved qa-development → qa-stage (Dev agent QA OK: features/development@29e65c2 export-prefix=DEV BE8084 FE3001)</code></li>
+<li class=""><code>2026-12-11T04:03:28.842Z moved smoke-local → qa-development (human-authorized: Local feature smoke OK on _epic — LOCAL_sistema_vehicular_20261210_220309.sql.gz)</code></li>
+<li class=""><code>2026-12-11T03:58:04.094Z moved qa-stage → smoke-local (human-authorized: revert — Local feature smoke on _epic not done yet; Dev hop was premature)</code></li>
+<li class=""><code>2026-12-11T03:57:57.323Z moved qa-development → qa-stage (human-authorized: Dev agent QA — features/development@29e65c2 pushed; Tomcat 8084 up; FE 3001 compiled; rodieja.db.export-prefix=DEV in jar; product files applied (login password not in agent env))</code></li>
+<li class=""><code>2026-12-11T03:55:33.512Z moved smoke-local → qa-development (human-authorized: Local feature smoke OK (LOCAL_sistema_vehicular_20261210_215040.sql.gz); proceed Dev)</code></li>
+<li class=""><code>2026-12-11T03:55:33.177Z moved local-ready → smoke-local (human-authorized: Local export smoke confirmed LOCAL_sistema_vehicular_20261210_215040.sql.gz)</code></li>
+<li class="hist-bounce"><code>2026-12-11T03:55:32.836Z moved testing → local-ready (human-authorized: feature formed; tickets pruned; Local smoke already confirmed LOCAL_sistema_vehicular_20261210_215040.sql.gz)</code> <span class="pill pill-bounce">returned</span></li>
+<li class=""><code>2026-12-11T03:55:32.516Z moved doing → testing (integrated tree verified in _epic)</code></li>
+<li class=""><code>2026-12-11T03:55:31.813Z claimed by Auto → doing</code></li>
+<li class=""><code>2026-12-11T03:55:31.142Z created → backlog</code></li>
+    </ul>
+  </div>
+
+  <h3>How you can verify this ticket</h3>
+  <div class="card step">
+    <ul>
+<li>Confirm epic/journey files exist and issues have a blocked_by chain that matches layer order.</li>
+<li>Confirm this ticket reached done, then summarize only after every epic ticket is in done. Living HTML is under summaries/&lt;n&gt;-&lt;slug&gt;-beginner.html (Open living summary). Wrap-up: handoff records git + Supervisor / Manager.</li>
+    </ul>
+    
   </div>
 </section>
 

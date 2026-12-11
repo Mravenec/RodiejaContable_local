@@ -55,12 +55,17 @@ export function joinFrontmatter(meta, body) {
   return `---\n${yaml}\n---\n${b.startsWith("\n") ? b.slice(1) : b}`;
 }
 
+/** Real epic folders only: `{n}-{slug}` (no `_bak` / `_premerge` leftovers). */
+export function isEpicFolderName(name) {
+  return /^\d+-[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(String(name || ""));
+}
+
 export function epicDirs() {
   const base = path.join(ROOT, "epics");
   if (!fs.existsSync(base)) return [];
   return fs
     .readdirSync(base, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && !d.name.startsWith("."))
+    .filter((d) => d.isDirectory() && isEpicFolderName(d.name))
     .map((d) => path.join(base, d.name));
 }
 

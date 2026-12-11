@@ -17,21 +17,21 @@ Works with `.linear` private.board on **1. Local/RodiejaContable_local**.
 ## Steady state
 
 ```text
-claim → worktree-add → implement ticket/* on Local
-→ testing (AI) → smoke-local (human, PER TICKET) → …
-→ merge feature/{n}-{slug} into features/development → qa-development
+claim → worktree-add → implement ONLY in .worktrees/{n}-{slug}/{ISSUE_ID}
+→ testing (AI) → worktree-finish → local-ready   (NO human smoke per ticket)
+→ (all tickets local-ready) worktree-integrate → feature/{n}-{slug} + prune ticket/*
+→ feature card: ONE human smoke-local on Local _epic
+→ STOP until human approves (feature-local-smoke-gate) — never invent human-authorized
+→ only then merge feature/{n}-{slug} into features/development → qa-development
 → features/stage → qa-stage → features/UAT → qa-uat
-→ move env tickets to done (per epic)
-→ worktree-integrate → feature/{n}-{slug} → worktree-push
-→ feature card waits in next-release (NOT env tickets)
-→ ask human → release/{MM.DD} → production smoke → main
+→ tickets → done
+→ one feature → production (both mains)  OR  ≥2 → next-release → release/{MM.DD}
 → completed → summarize; refresh local DBs from Production dump
-→ delete feature/{n}-{slug} only after Production OK
+→ delete feature/{n}-{slug} only after both mains have the land unit
 ```
 
-**Do not** smoke `ticket/…` on Dev/Stage/UAT.  
-Spec: `RodiejaContable_Deployment/.agents/specs/promote-unified-feature.md`  
-After UAT tickets are in `done`: skill **`cut_next_release`** for the feature in `next-release`.
+**Do not** implement on `_epic` before integrate. **Do not** human-smoke product tickets. **Do not** smoke `ticket/…` on Dev/Stage/UAT.  
+Specs: `ticket-worktrees-required.md`, `promote-unified-feature.md`, `single-vs-batch-production-land.md`.
 
 ## Epic 0 exception
 
