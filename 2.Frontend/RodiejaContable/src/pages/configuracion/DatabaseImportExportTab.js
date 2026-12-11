@@ -61,9 +61,14 @@ export function parseDumpStampUtc(filename) {
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
+/** Business / import country for Rodieja (not the OS browser IANA). */
+export const IMPORT_LOCAL_TIMEZONE = 'America/Costa_Rica';
+export const IMPORT_LOCAL_COUNTRY_LABEL = 'Costa Rica';
+
 /**
- * Dual labels for Última importación (approved Option A):
+ * Dual labels for Última importación (Option A + CR business zone):
  * Prefer dump filename UTC stamp; else importedAt ISO.
+ * Local line is always America/Costa_Rica (import country), not America/Guatemala from Windows.
  */
 export function formatImportedAtDual(iso, filename) {
   const fromFile = parseDumpStampUtc(filename);
@@ -75,15 +80,12 @@ export function formatImportedAtDual(iso, filename) {
     return iso ? { utcLine: String(iso), localLine: null } : null;
   }
   const utcWall = formatWallInZone(d, 'UTC');
-  const viewerTz =
-    (typeof Intl !== 'undefined' &&
-      Intl.DateTimeFormat().resolvedOptions().timeZone) ||
-    'UTC';
-  const localWall = formatWallInZone(d, viewerTz);
-  const gmt = formatGmtOffset(d, viewerTz);
+  const localTz = IMPORT_LOCAL_TIMEZONE;
+  const localWall = formatWallInZone(d, localTz);
+  const gmt = formatGmtOffset(d, localTz);
   return {
     utcLine: `${utcWall} (UTC · stamp del archivo / servidor)`,
-    localLine: `${localWall} (tu zona · ${viewerTz}, ${gmt})`,
+    localLine: `${localWall} (${IMPORT_LOCAL_COUNTRY_LABEL} · ${localTz}, ${gmt})`,
   };
 }
 
@@ -147,6 +149,10 @@ const DatabaseImportExportTab = () => {
     ? `${status.datosSql.bytes} bytes`
     : 'sin sincronizar';
 
+  const downloadPrefix =
+    String(status?.exportPrefix || 'LOCAL').trim().toUpperCase() || 'LOCAL';
+  const downloadNameExample = `${downloadPrefix}_sistema_vehicular_yyyyMMdd_HHmmss.sql.gz`;
+
   const last = status?.lastRefresh;
   const whenDual = formatImportedAtDual(last?.importedAt, last?.sourceFilename);
   const via = last?.importedVia ? `vía ${last.importedVia}` : null;
@@ -178,9 +184,9 @@ const DatabaseImportExportTab = () => {
       <Paragraph type="secondary">
         Exporta un respaldo comprimido (<Text code>.sql.gz</Text>) de la BD local (schema + datos +
         triggers). El archivo se descarga con fecha en el nombre (
-        <Text code>sistema_vehicular_yyyyMMdd_HHmmss.sql.gz</Text>). Importa ese archivo para dejar
-        otra máquina idéntica. Tras importar, la app recarga sola para que todas las pantallas
-        muestren los datos restaurados.
+        <Text code>{downloadNameExample}</Text>). Importa ese archivo para dejar otra máquina
+        idéntica. Tras importar, la app recarga sola para que todas las pantallas muestren los
+        datos restaurados.
       </Paragraph>
 
       {error && <Alert type="error" showIcon message={error} style={{ marginBottom: 16 }} />}

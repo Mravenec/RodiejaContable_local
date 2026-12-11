@@ -38,6 +38,19 @@ export_db.py / import_db.py
 3. Local → production data import is rare; schema/code land via normal deploy.
 4. After structural DDL changes: update numbered schema files, then `drop` → `setup_db` → `load_data`.
 
+## Última importación labels (FE)
+
+`DatabaseImportExportTab.formatImportedAtDual` shows **two** lines:
+
+1. **UTC** — dump filename stamp / server wall time (`… (UTC · stamp del archivo / servidor)`).
+2. **Business country** — always **`America/Costa_Rica`** with label **Costa Rica** (`IMPORT_LOCAL_TIMEZONE` / `IMPORT_LOCAL_COUNTRY_LABEL`). **Not** the OS/browser IANA (e.g. Windows `America/Guatemala`).
+
+Do not revert the local line to `Intl…resolvedOptions().timeZone` / “tu zona”.
+
+## Production smoke (Import / Export lands)
+
+After Prod JAR + Netlify: help text and downloads must use **`PROD_`**; local line must say **Costa Rica**. Canonical checklist: deployment `.agents/specs/production-import-export-smoke.md`.
+
 ## Safety
 
 - Import/rebuild **DROP** the database — confirm in UI; CLI requires `--yes`.
