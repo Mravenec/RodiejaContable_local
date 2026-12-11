@@ -10,6 +10,22 @@ import useDatabaseImportExport from '../../hooks/useDatabaseImportExport';
 
 const { Title, Paragraph, Text } = Typography;
 
+/** ISO / DB timestamp → Spanish local wall time for Ajustes. */
+export function formatImportedAtLocal(iso) {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso);
+  const formatted = new Intl.DateTimeFormat('es-CR', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  }).format(d);
+  return `${formatted} (hora local)`;
+}
+
 /**
  * ADMIN tab: Export/Import portable .sql.gz (ddev-style).
  */
@@ -65,9 +81,20 @@ const DatabaseImportExportTab = () => {
     : 'sin sincronizar';
 
   const last = status?.lastRefresh;
-  const lastImportLabel = last
-    ? `${last.sourceFilename || '—'} · ${last.importedAt || '—'} · via ${last.importedVia || '—'}`
-    : 'sin registro aún';
+  const whenLocal = formatImportedAtLocal(last?.importedAt);
+  const via = last?.importedVia ? `vía ${last.importedVia}` : null;
+  const lastImportDescription = !last ? (
+    'sin registro aún'
+  ) : (
+    <div>
+      <div>
+        <Text code>{last.sourceFilename || '—'}</Text>
+      </div>
+      <div style={{ marginTop: 4 }}>
+        {[whenLocal || last.importedAt || '—', via].filter(Boolean).join(' · ')}
+      </div>
+    </div>
+  );
 
   return (
     <div>
@@ -112,7 +139,7 @@ const DatabaseImportExportTab = () => {
             type="info"
             showIcon
             message="Última importación"
-            description={lastImportLabel}
+            description={lastImportDescription}
           />
 
           {status?.baseDirExists && (

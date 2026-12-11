@@ -41,6 +41,7 @@ public class DatabaseImportExportRepository implements IDatabaseImportExportRepo
     private final String dbUser;
     private final String dbPassword;
     private final String jdbcUrl;
+    private final String exportPrefix;
 
     public DatabaseImportExportRepository(
             @Value("${rodieja.db.base-dir:../../0.BaseDeDatos}") String baseDirProp,
@@ -48,13 +49,20 @@ public class DatabaseImportExportRepository implements IDatabaseImportExportRepo
             @Value("${rodieja.db.mode:docker}") String dbMode,
             @Value("${spring.datasource.username:root}") String dbUser,
             @Value("${spring.datasource.password:}") String dbPassword,
-            @Value("${spring.datasource.url:}") String jdbcUrl) {
+            @Value("${spring.datasource.url:}") String jdbcUrl,
+            @Value("${rodieja.db.export-prefix:LOCAL}") String exportPrefix) {
         this.baseDir = Paths.get(baseDirProp).toAbsolutePath().normalize();
         this.pythonCmd = pythonCmd;
         this.dbMode = dbMode == null ? "docker" : dbMode.trim().toLowerCase(Locale.ROOT);
         this.dbUser = dbUser;
         this.dbPassword = dbPassword;
         this.jdbcUrl = jdbcUrl;
+        String p = exportPrefix == null ? "LOCAL" : exportPrefix.trim().toUpperCase(Locale.ROOT);
+        this.exportPrefix = p.isEmpty() ? "LOCAL" : p;
+    }
+
+    public String getExportPrefix() {
+        return exportPrefix;
     }
 
     @Override
@@ -143,6 +151,7 @@ public class DatabaseImportExportRepository implements IDatabaseImportExportRepo
         env.put("RODIEJA_DB_MODE", dbMode);
         env.put("RODIEJA_DB_USER", dbUser);
         env.put("RODIEJA_DB_PASSWORD", dbPassword == null ? "" : dbPassword);
+        env.put("RODIEJA_DB_EXPORT_PREFIX", exportPrefix);
         applyJdbcEnv(env);
 
         java.util.List<String> cmd = new java.util.ArrayList<>();
