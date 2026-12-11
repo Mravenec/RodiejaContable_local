@@ -23,8 +23,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.sql.Timestamp;
 import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.Locale;
@@ -150,7 +151,8 @@ public class DatabaseImportExportService implements IDatabaseImportExportService
              Statement ensure = c.createStatement();
              PreparedStatement ps = c.prepareStatement(UPSERT_REFRESH)) {
             ensure.execute(ENSURE_REFRESH_DDL);
-            ps.setTimestamp(1, Timestamp.from(Instant.now()));
+            // Store UTC wall clock in DATETIME (no zone); pair with UTC read below.
+            ps.setObject(1, LocalDateTime.ofInstant(Instant.now(), ZoneOffset.UTC));
             ps.setString(2, filename);
             ps.setLong(3, bytes);
             ps.setString(4, sha256);
@@ -174,8 +176,10 @@ public class DatabaseImportExportService implements IDatabaseImportExportService
                 return null;
             }
             Map<String, Object> row = new LinkedHashMap<>();
-            Timestamp at = rs.getTimestamp("imported_at");
-            row.put("importedAt", at != null ? at.toInstant().toString() : null);
+            // DATETIME is written as UTC wall (pipeline + UI). Do not use getTimestamp().toInstant()
+            // — that applies the JVM default zone and shifts CR/Guatemala by +6h.
+            LocalDateTime at = rs.getObject("imported_at", LocalDateTime.class);
+            row.put("importedAt", at != null ? at.toInstant(ZoneOffset.UTC).toString() : null);
             row.put("sourceFilename", rs.getString("source_filename"));
             long bytes = rs.getLong("source_bytes");
             row.put("sourceBytes", rs.wasNull() ? null : bytes);

@@ -1,0 +1,6 @@
+{"at":"2026-12-11T05:17:20.908Z","type":"create","issueId":"ROD-4-1","column":"backlog"}
+{"at":"2026-12-11T05:17:25.337Z","type":"claim","issueId":"ROD-4-1","agent":"Auto"}
+{"at":"2026-12-11T05:17:47.260Z","type":"checklist","issueId":"ROD-4-1","item":"1"}
+{"at":"2026-12-11T05:17:50.212Z","type":"move","issueId":"ROD-4-1","from":"doing","to":"testing"}
+{"at":"2026-12-11T05:17:50.633Z","type":"checklist","issueId":"ROD-4-1","item":"2"}
+{"at":"2026-12-11T05:17:56.161Z","type":"move","issueId":"ROD-4-1","from":"testing","to":"local-ready","reason":"AI testing passed; ticket parked local-ready for integrate"}

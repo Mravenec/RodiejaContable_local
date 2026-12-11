@@ -1,0 +1,25 @@
+{
+  "idle_ms": 180000,
+  "started_at": "2026-12-11T05:17:25.339Z",
+  "finished_at": null,
+  "issues": {
+    "ROD-4-1": {
+      "active_ms": 0,
+      "paused": false,
+      "open": {
+        "start": "2026-12-11T05:17:25.339Z",
+        "last": "2026-12-11T05:17:56.164Z",
+        "agent": "Auto",
+        "event": "move"
+      },
+      "segments": []
+    }
+  },
+  "land": {
+    "started_at": null,
+    "finished_at": null,
+    "paused": false,
+    "open": null,
+    "segments": []
+  }
+}
