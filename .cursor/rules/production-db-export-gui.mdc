@@ -1,5 +1,5 @@
 ---
-description: Prefer Production DB export via admin UI; one click per message; no EC2 dump by default
+description: Prefer Production DB export via admin UI; dated dump names; provenance in rodieja_db_refresh
 globs:
 alwaysApply: true
 ---
@@ -13,6 +13,7 @@ When refreshing local Docker DBs from Production (post-land or bootstrap):
 1. Prefer **admin UI**, not EC2 `mariadb-dump` (avoids OOM on `t3.small`).
 2. Path: **Configuración → Ajustes → Base de datos → Exportar**  
    Start URL: `https://contabilidad.tuprimernegocio.org/configuracion/ajustes`
-3. **One** short paragraph per message; one click or one URL; wait for the human.
-4. Typical download: `C:\Users\kcamp\Downloads\sistema_vehicular.sql.gz` — confirm size > 0 before import.
-5. Never import that file into RDS. Full sequence: deployment `.agents/skills/production_db_export_gui` + `.agents/specs/production-db-export-gui.md`.
+3. Expect download: `sistema_vehicular_yyyyMMdd_HHmmss.sql.gz` (dated — never undated).
+4. Import with `0.BaseDeDatos/import_envs_from_dump.py` so each schema gets `rodieja_db_refresh` (`imported_via=pipeline`).
+5. **One** short paragraph per message; one click or one URL; wait for the human.
+6. Never import that file into RDS. Full sequence: deployment `.agents/skills/production_db_export_gui` + `.agents/specs/production-db-export-gui.md`.
