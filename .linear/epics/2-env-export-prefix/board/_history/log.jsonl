@@ -1,0 +1,17 @@
+{"at":"2026-12-11T03:36:56.086Z","type":"create","issueId":"ROD-2-1","column":"backlog"}
+{"at":"2026-12-11T03:36:56.307Z","type":"create","issueId":"ROD-2-2","column":"backlog"}
+{"at":"2026-12-11T03:36:56.604Z","type":"create","issueId":"ROD-2-3","column":"backlog"}
+{"at":"2026-12-11T03:37:32.443Z","type":"move","issueId":"ROD-2-1","from":"backlog","to":"doing","reason":"implement env export prefix"}
+{"at":"2026-12-11T03:37:32.809Z","type":"move","issueId":"ROD-2-1","from":"doing","to":"testing","reason":"code on feature/2-env-export-prefix"}
+{"at":"2026-12-11T03:37:33.067Z","type":"move","issueId":"ROD-2-1","from":"testing","to":"smoke-local","reason":"await human Local smoke"}
+{"at":"2026-12-11T03:37:33.380Z","type":"move","issueId":"ROD-2-2","from":"backlog","to":"doing","reason":"implement env export prefix"}
+{"at":"2026-12-11T03:37:33.657Z","type":"move","issueId":"ROD-2-2","from":"doing","to":"testing","reason":"code on feature/2-env-export-prefix"}
+{"at":"2026-12-11T03:37:33.915Z","type":"move","issueId":"ROD-2-2","from":"testing","to":"smoke-local","reason":"await human Local smoke"}
+{"at":"2026-12-11T03:37:34.169Z","type":"move","issueId":"ROD-2-3","from":"backlog","to":"doing","reason":"implement env export prefix"}
+{"at":"2026-12-11T03:37:34.467Z","type":"move","issueId":"ROD-2-3","from":"doing","to":"testing","reason":"code on feature/2-env-export-prefix"}
+{"at":"2026-12-11T03:37:34.792Z","type":"move","issueId":"ROD-2-3","from":"testing","to":"smoke-local","reason":"await human Local smoke"}
+{"at":"2026-12-11T03:40:07.331Z","type":"move","issueId":"ROD-2-1","from":"smoke-local","to":"backlog","reason":"repair: rewind to ticket worktrees (skipped claim/worktree-add)"}
+{"at":"2026-12-11T03:40:08.012Z","type":"move","issueId":"ROD-2-2","from":"smoke-local","to":"backlog","reason":"repair: rewind to ticket worktrees (skipped claim/worktree-add)"}
+{"at":"2026-12-11T03:40:08.601Z","type":"move","issueId":"ROD-2-3","from":"smoke-local","to":"backlog","reason":"repair: rewind to ticket worktrees (skipped claim/worktree-add)"}
+{"at":"2026-12-11T03:41:42.723Z","type":"claim","issueId":"ROD-2-1","agent":"Auto"}
+{"at":"2026-12-11T03:41:59.253Z","type":"checklist","issueId":"ROD-2-1","item":"1"}
