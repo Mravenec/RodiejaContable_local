@@ -352,6 +352,7 @@ public class AudatexService {
 
         List<Map<String, Object>> todas = self.getOportunidadesFromDb();
         List<Map<String, Object>> resultado = todas.stream()
+                .filter(this::esOportunidadAbiertaOPendiente)
                 .filter(o -> {
                     if (esGenerico) {
                         return coincideVehiculoRango(o, fMarca, fModelo, fInicio, fFin);
@@ -371,8 +372,25 @@ public class AudatexService {
                         (marcaStr != null ? marcaStr : "") + " " + (modeloStr != null ? modeloStr : "")));
     }
 
+    /**
+     * En inventario/repuestos solo interesan oportunidades no cerradas o con ítems pendientes.
+     */
+    private boolean esOportunidadAbiertaOPendiente(Map<String, Object> o) {
+        if (o == null) {
+            return false;
+        }
+        String estado = o.get("estado") != null ? o.get("estado").toString().trim() : "";
+        if (!"CERRADA".equalsIgnoreCase(estado)) {
+            return true;
+        }
+        Object pendientes = o.get("pendientes");
+        return pendientes instanceof Number && ((Number) pendientes).intValue() > 0;
+    }
+
     public Map<Integer, Long> obtenerOportunidadesBatch() throws IOException {
-        List<Map<String, Object>> todasOportunidades = self.getOportunidadesFromDb();
+        List<Map<String, Object>> todasOportunidades = self.getOportunidadesFromDb().stream()
+                .filter(this::esOportunidadAbiertaOPendiente)
+                .collect(Collectors.toList());
         if (todasOportunidades.isEmpty()) {
             return Map.of();
         }

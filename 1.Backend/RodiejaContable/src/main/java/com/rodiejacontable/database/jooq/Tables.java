@@ -21,6 +21,7 @@ import com.rodiejacontable.database.jooq.tables.PagosComisiones;
 import com.rodiejacontable.database.jooq.tables.ParteVehiculo;
 import com.rodiejacontable.database.jooq.tables.PersonalData;
 import com.rodiejacontable.database.jooq.tables.Phones;
+import com.rodiejacontable.database.jooq.tables.RodiejaDbRefresh;
 import com.rodiejacontable.database.jooq.tables.RolPermisos;
 import com.rodiejacontable.database.jooq.tables.Roles;
 import com.rodiejacontable.database.jooq.tables.Submodulos;
@@ -48,7 +49,7 @@ import com.rodiejacontable.database.jooq.tables.VistaVentasPorEmpleado;
 /**
  * Convenience access to all tables in sistema_vehicular.
  */
-@SuppressWarnings({ "all", "unchecked", "rawtypes" })
+@SuppressWarnings({ "all", "unchecked", "rawtypes", "this-escape" })
 public class Tables {
 
     /**
@@ -135,6 +136,11 @@ public class Tables {
      * The table <code>sistema_vehicular.phones</code>.
      */
     public static final Phones PHONES = Phones.PHONES;
+
+    /**
+     * The table <code>sistema_vehicular.rodieja_db_refresh</code>.
+     */
+    public static final RodiejaDbRefresh RODIEJA_DB_REFRESH = RodiejaDbRefresh.RODIEJA_DB_REFRESH;
 
     /**
      * The table <code>sistema_vehicular.rol_permisos</code>.

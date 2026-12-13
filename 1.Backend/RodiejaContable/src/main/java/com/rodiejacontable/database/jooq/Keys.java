@@ -21,6 +21,7 @@ import com.rodiejacontable.database.jooq.tables.PagosComisiones;
 import com.rodiejacontable.database.jooq.tables.ParteVehiculo;
 import com.rodiejacontable.database.jooq.tables.PersonalData;
 import com.rodiejacontable.database.jooq.tables.Phones;
+import com.rodiejacontable.database.jooq.tables.RodiejaDbRefresh;
 import com.rodiejacontable.database.jooq.tables.RolPermisos;
 import com.rodiejacontable.database.jooq.tables.Roles;
 import com.rodiejacontable.database.jooq.tables.Submodulos;
@@ -46,6 +47,7 @@ import com.rodiejacontable.database.jooq.tables.records.PagosComisionesRecord;
 import com.rodiejacontable.database.jooq.tables.records.ParteVehiculoRecord;
 import com.rodiejacontable.database.jooq.tables.records.PersonalDataRecord;
 import com.rodiejacontable.database.jooq.tables.records.PhonesRecord;
+import com.rodiejacontable.database.jooq.tables.records.RodiejaDbRefreshRecord;
 import com.rodiejacontable.database.jooq.tables.records.RolPermisosRecord;
 import com.rodiejacontable.database.jooq.tables.records.RolesRecord;
 import com.rodiejacontable.database.jooq.tables.records.SubmodulosRecord;
@@ -66,7 +68,7 @@ import org.jooq.impl.Internal;
  * A class modelling foreign key relationships and constraints of tables in
  * sistema_vehicular.
  */
-@SuppressWarnings({ "all", "unchecked", "rawtypes" })
+@SuppressWarnings({ "all", "unchecked", "rawtypes", "this-escape" })
 public class Keys {
 
     // -------------------------------------------------------------------------
@@ -99,6 +101,7 @@ public class Keys {
     public static final UniqueKey<ParteVehiculoRecord> KEY_PARTE_VEHICULO_PRIMARY = Internal.createUniqueKey(ParteVehiculo.PARTE_VEHICULO, DSL.name("KEY_parte_vehiculo_PRIMARY"), new TableField[] { ParteVehiculo.PARTE_VEHICULO.ID }, true);
     public static final UniqueKey<PersonalDataRecord> KEY_PERSONAL_DATA_PRIMARY = Internal.createUniqueKey(PersonalData.PERSONAL_DATA, DSL.name("KEY_personal_data_PRIMARY"), new TableField[] { PersonalData.PERSONAL_DATA.USER_ID }, true);
     public static final UniqueKey<PhonesRecord> KEY_PHONES_PRIMARY = Internal.createUniqueKey(Phones.PHONES, DSL.name("KEY_phones_PRIMARY"), new TableField[] { Phones.PHONES.USER_ID }, true);
+    public static final UniqueKey<RodiejaDbRefreshRecord> KEY_RODIEJA_DB_REFRESH_PRIMARY = Internal.createUniqueKey(RodiejaDbRefresh.RODIEJA_DB_REFRESH, DSL.name("KEY_rodieja_db_refresh_PRIMARY"), new TableField[] { RodiejaDbRefresh.RODIEJA_DB_REFRESH.ID }, true);
     public static final UniqueKey<RolPermisosRecord> KEY_ROL_PERMISOS_PRIMARY = Internal.createUniqueKey(RolPermisos.ROL_PERMISOS, DSL.name("KEY_rol_permisos_PRIMARY"), new TableField[] { RolPermisos.ROL_PERMISOS.ID }, true);
     public static final UniqueKey<RolPermisosRecord> KEY_ROL_PERMISOS_UK_ROL_SUBMODULO = Internal.createUniqueKey(RolPermisos.ROL_PERMISOS, DSL.name("KEY_rol_permisos_uk_rol_submodulo"), new TableField[] { RolPermisos.ROL_PERMISOS.ROL_ID, RolPermisos.ROL_PERMISOS.SUBMODULO_ID }, true);
     public static final UniqueKey<RolesRecord> KEY_ROLES_NOMBRE = Internal.createUniqueKey(Roles.ROLES, DSL.name("KEY_roles_nombre"), new TableField[] { Roles.ROLES.NOMBRE }, true);
