@@ -5,7 +5,7 @@
 | Id | 7 |
 | Slug | inventario-oportunidades-activas |
 | Status | in_progress |
-| Progress | **28%** (0/1 in summarize · column + checklist) |
+| Progress | **42%** (0/1 in summarize · column + checklist) |
 | Color | #1d4ed8 |
 
 ## Board
@@ -31,7 +31,7 @@ _empty_
 
 ### 2. testing
 
-- `ROD-7-1` Backend: esOportunidadAbiertaOPendiente en listado por repuesto y batch _(role:backend)_
+_empty_
 
 ### 3. smoke-local
 
@@ -39,7 +39,7 @@ _empty_
 
 ### 4. local-ready
 
-_empty_
+- `ROD-7-1` Backend: esOportunidadAbiertaOPendiente en listado por repuesto y batch _(role:backend)_
 
 ### 5. qa-development
 

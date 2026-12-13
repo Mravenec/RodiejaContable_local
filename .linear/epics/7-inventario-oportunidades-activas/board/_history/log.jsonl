@@ -3,3 +3,4 @@
 {"at":"2026-12-13T02:44:13.411Z","type":"checklist","issueId":"ROD-7-1","item":"1"}
 {"at":"2026-12-13T02:44:13.825Z","type":"move","issueId":"ROD-7-1","from":"doing","to":"testing"}
 {"at":"2026-12-13T02:46:03.365Z","type":"checklist","issueId":"ROD-7-1","item":"2"}
+{"at":"2026-12-13T02:46:15.460Z","type":"move","issueId":"ROD-7-1","from":"testing","to":"local-ready","reason":"AI testing passed; ticket parked local-ready for integrate"}
