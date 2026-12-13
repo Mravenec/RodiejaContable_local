@@ -1,0 +1,19 @@
+---
+description: feature/{n}-{slug} cards use env milestone checklist; board.mjs move auto-syncs marks
+alwaysApply: true
+---
+
+# Feature-card env checklist
+
+Canonical: `RodiejaContable_Deployment/.agents/specs/feature-card-env-checklist.md` · skill `feature_card_env_checklist`.
+
+## Feature cards (`title` starts with `feature/`)
+
+- Checklist is **eight env milestones** (formed → Local smoke → Dev → Stage → UAT → **ship-vs-batch / next-release** → Prod → summarize), **not** Implement / Verify.
+- **`board.mjs move` auto-syncs** marks to the destination column (catch-up). Do not leave a feature card on `qa-*` with ticket-style boxes.
+- Repair without moving: `node scripts/board.mjs checklist-sync <ID>` from Local `.linear/`.
+- Auto-check ≠ human smoke truth. Still use `human-authorized` only after a real approve. Prefer `evidence` on meaningful hops.
+
+## Product tickets
+
+Keep Implement / Verify and mark with sequential `checklist <ID> n` (see `board-checklist-order.mdc`).

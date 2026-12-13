@@ -1,0 +1,17 @@
+{"at":"2026-12-13T02:43:50.810Z","type":"create","issueId":"ROD-7-1","column":"backlog"}
+{"at":"2026-12-13T02:43:54.398Z","type":"claim","issueId":"ROD-7-1","agent":"cursor"}
+{"at":"2026-12-13T02:44:13.411Z","type":"checklist","issueId":"ROD-7-1","item":"1"}
+{"at":"2026-12-13T02:44:13.825Z","type":"move","issueId":"ROD-7-1","from":"doing","to":"testing"}
+{"at":"2026-12-13T02:46:03.365Z","type":"checklist","issueId":"ROD-7-1","item":"2"}
+{"at":"2026-12-13T02:46:15.460Z","type":"move","issueId":"ROD-7-1","from":"testing","to":"local-ready","reason":"AI testing passed; ticket parked local-ready for integrate"}
+{"at":"2026-12-13T02:46:40.114Z","type":"create","issueId":"ROD-7-2","column":"backlog"}
+{"at":"2026-12-13T02:48:03.131Z","type":"move","issueId":"ROD-7-2","from":"backlog","to":"doing","reason":"orchestrator feature card to human smoke"}
+{"at":"2026-12-13T02:48:03.506Z","type":"move","issueId":"ROD-7-2","from":"doing","to":"testing","reason":"orchestrator feature card to human smoke"}
+{"at":"2026-12-13T02:48:04.317Z","type":"move","issueId":"ROD-7-2","from":"testing","to":"smoke-local","reason":"orchestrator feature card to human smoke"}
+{"at":"2026-12-13T02:58:07.000Z","type":"move","issueId":"ROD-7-2","from":"smoke-local","to":"qa-development","reason":"human-authorized: Local feature smoke OK on _epic — user approved Local inventario smoke and si to promote Dev/Stage/UAT"}
+{"at":"2026-12-13T02:58:07.416Z","type":"move","issueId":"ROD-7-2","from":"qa-development","to":"qa-stage","reason":"features/stage merge 0e558f2 green; Audatex filter present"}
+{"at":"2026-12-13T02:58:07.834Z","type":"move","issueId":"ROD-7-2","from":"qa-stage","to":"qa-uat","reason":"features/UAT c5e0cf4 + UAT JAR rebuilt on 8086; awaiting human UAT smoke"}
+{"at":"2026-12-13T03:03:01.299Z","type":"checklist-sync","issueId":"ROD-7-2","column":"qa-uat","markedThrough":4}
+{"at":"2026-12-13T03:08:56.169Z","type":"move","issueId":"ROD-7-1","from":"local-ready","to":"done","reason":"human-authorized: feature qa-uat OK — inventario UAT 2 Ops + detalle oportunidades L200 confirmed"}
+{"at":"2026-12-13T03:11:02.928Z","type":"move","issueId":"ROD-7-2","from":"qa-uat","to":"next-release","reason":"human-authorized: hold for batch — park feature/7 in next-release (other person / cut_next_release later)"}
+{"at":"2026-12-13T03:12:35.476Z","type":"checklist-sync","issueId":"ROD-7-2","column":"next-release","markedThrough":6}

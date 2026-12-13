@@ -13,7 +13,11 @@ Fuente: `.linear/AGENTS.md` + `AGENTS.md`. Gate previo: `linear-gate-obligatorio
 - Si el CLI/API local falla → **detener**. No cerrar “en silencio” sin mover el tablero.
 - El living HTML no sustituye marcar checklist + `evidence`.
 
-## Checklist secuencial
+## Feature cards (`feature/{…}`)
+
+Checklist de **ambientes** (no Implement/Verify). `move` auto-sincroniza marcas — `feature-card-env-checklist.mdc` / `.agents/specs/feature-card-env-checklist.md`.
+
+## Checklist secuencial (tickets de producto)
 
 Por cada ítem:
 

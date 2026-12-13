@@ -34,6 +34,9 @@ import {
   markChecklistInDescription,
   parseChecklistSpec,
   validateSequentialChecklistMark,
+  isFeatureCardMeta,
+  syncFeatureEnvChecklist,
+  FEATURE_ENV_CHECKLIST_ITEMS,
 } from "./lib/checklist.mjs";
 import {
   readClaims,
@@ -134,6 +137,7 @@ function usage() {
   node scripts/board.mjs summarize-epic <n|slug> [--force]
   node scripts/board.mjs handoff <n|slug> --git "..." [--note-file path | --note "..."]
   node scripts/board.mjs checklist <id> <n> [--agent NAME] [--force]
+  node scripts/board.mjs checklist-sync <id>
   node scripts/board.mjs evidence <id> --title SQL [--path file] [--lang sql] [--code-file f]
   node scripts/board.mjs checklist-status <id>
   node scripts/board.mjs progress [--epic N]
@@ -379,7 +383,31 @@ async function cmdIssueCreate(config, argv) {
   const file = `${id}-${short}.md`;
   const backlog = resolveColumn(config, "backlog");
   const dest = path.join(epicPath, "board", backlog.folder, file);
-  const body = `## Objetivo
+  const useFeatureChecklist =
+    role === "orchestrator" || /^feature\//i.test(title);
+  const featureLines = FEATURE_ENV_CHECKLIST_ITEMS.map(
+    (t) => `- [ ] ${t}`
+  ).join("\n");
+  const body = useFeatureChecklist
+    ? `## Objetivo
+
+${title}
+
+## Checklist
+
+Board auto-syncs these on \`move\` for feature cards (catch-up to destination column). Spec: feature-card-env-checklist.
+
+${featureLines}
+
+## Evidence
+
+Layer artifacts for the living HTML (code, commands, results). Compact windows — not the whole file. After meaningful env hops: \`evidence <id> --title …\`.
+
+## History
+
+- ${nowIso()} created → backlog
+`
+    : `## Objetivo
 
 ${title}
 
@@ -720,6 +748,19 @@ async function cmdMove(config, argv) {
     issue.body,
     moveHistoryLine(issue.column, target.id, reason, order)
   );
+  // Feature cards: rewrite env checklist + catch-up marks to destination column
+  const fromOrd = order[issue.column] ?? -1;
+  const toOrd = order[target.id] ?? -1;
+  if (isFeatureCardMeta(issue.meta) && toOrd !== fromOrd) {
+    const sync = syncFeatureEnvChecklist(body, target.id);
+    body = sync.body;
+    if (sync.markedThrough > 0) {
+      body = appendHistory(
+        body,
+        `checklist synced to column ${target.id} (items 1–${sync.markedThrough})`
+      );
+    }
+  }
   let meta = { ...issue.meta };
   if (target.id === "backlog") {
     meta.agent = null;
@@ -954,6 +995,54 @@ async function cmdChecklist(config, argv) {
         ok: true,
         id,
         checklist: `${summary.done}/${summary.total}`,
+        epicProgress: p.pct,
+      },
+      null,
+      2
+    )
+  );
+}
+
+/**
+ * Rewrite feature-card checklist to env milestones and mark through current column.
+ * Does not move the card. For repair when History shows hops but boxes stay open.
+ */
+async function cmdChecklistSync(config, argv) {
+  const id = argv[1];
+  if (!id) throw new Error("Usage: checklist-sync <id>");
+  const issue = findIssue(config, id);
+  if (!isFeatureCardMeta(issue.meta)) {
+    throw new Error(
+      `${id}: checklist-sync is only for feature/{n}-{slug} cards (title must start with feature/)`
+    );
+  }
+  const sync = syncFeatureEnvChecklist(issue.body, issue.column);
+  let body = sync.body;
+  if (sync.markedThrough > 0) {
+    body = appendHistory(
+      body,
+      `checklist synced to column ${issue.column} (items 1–${sync.markedThrough})`
+    );
+  }
+  writeIssueFile(issue.path, issue.meta, body);
+  appendBoardLog(issue.epicPath, {
+    type: "checklist-sync",
+    issueId: id,
+    column: issue.column,
+    markedThrough: sync.markedThrough,
+  });
+  clockPulseIssue(config, issue, "checklist");
+  const summary = checklistSummary(body);
+  const p = refreshEpicMd(config, issue.epicPath, issue.epicMeta);
+  await refreshLivingSummary(config, issue.epicPath, issue.epicMeta);
+  console.log(
+    JSON.stringify(
+      {
+        ok: true,
+        id,
+        column: issue.column,
+        checklist: `${summary.done}/${summary.total}`,
+        markedThrough: sync.markedThrough,
         epicProgress: p.pct,
       },
       null,
@@ -1345,6 +1434,7 @@ async function main() {
     else if (cmd === "clock") await cmdClock(config, argv);
     else if (cmd === "hours") cmdHours(config, argv);
     else if (cmd === "checklist") await cmdChecklist(config, argv);
+    else if (cmd === "checklist-sync") await cmdChecklistSync(config, argv);
     else if (cmd === "evidence") await cmdEvidence(config, argv);
     else if (cmd === "checklist-status") cmdChecklistStatus(config, argv);
     else if (cmd === "progress") cmdProgress(config, argv);
