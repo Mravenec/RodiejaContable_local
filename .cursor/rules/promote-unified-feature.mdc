@@ -19,8 +19,8 @@ Do **not** put product tickets in `smoke-local`, `qa-*`, or `next-release`. See 
 3. No `ticket/…` left in `git branch` / `worktree list`
 4. **One** human Local smoke (`smoke-local` on feature card, **`_epic`**, 8080/3000) — **wait for human approve** (`feature-local-smoke-gate.mdc`)
 5. **Only after approve:** `qa-development` → `qa-stage` → **`qa-uat`**. Feature-card env checklist **auto-syncs on each `move`** (`feature-card-env-checklist.mdc`).
-6. Tickets → **`done`**. **Count** + **ASK human** ship-alone vs **`next-release`** (`next-release.mdc`). **Wait.** Ship-alone → `production` (skip `release-uat`). Batch → later cut → **`release-uat`** (`release-uat-smoke.mdc`) → `production`. Empty column 9 ≠ auto-ship.
-7. Only after ship-alone OK: Production land → EC2/Netlify → **human Production smoke** → **only then** Local `main` (`production-smoke-before-local-main.mdc`)
+6. Tickets → **`done`**. **Count** + **ASK human** ship-alone vs **`next-release`** (`next-release.mdc`). **Wait.** Ship-alone → `production` with reason `ship-alone` (skip `release-uat`). Hold → `next-release` with `hold for next-release`. Batch → later cut → **`release-uat`** → `production`. Empty column 9 ≠ auto-ship.
+7. Before Prod git: `verify-prod-land-ready.mjs` + `verify-env-protected.mjs`. After ship-alone/batch OK: Production land → EC2/Netlify → **human Production smoke** → **only then** Local `main` (`production-smoke-before-local-main.mdc`)
 
 ## Env QA failure
 

@@ -108,6 +108,41 @@ export async function canAdvanceColumn(ctx, targetId) {
     }
   }
 
+  // Ship-vs-batch: qa-uat → production only after human chose ship-alone
+  if (isFeatureCard && from === "qa-uat" && to === "production") {
+    const r = String(ctx.reason || "");
+    const okPhrase =
+      /human-authorized\s*:\s*.*ship-alone/i.test(r);
+    if (!okPhrase) {
+      return {
+        ok: false,
+        reason:
+          `rodieja-pipeline: qa-uat → production requires ` +
+          `--reason "human-authorized: ship-alone — …" after the human answered the ship-vs-batch ask. ` +
+          `Generic human-authorized is not enough. Hold path uses next-release. ` +
+          `See single-vs-batch-production-land.md.`,
+      };
+    }
+  }
+
+  // Ship-vs-batch: qa-uat → next-release only after human chose hold/batch
+  if (isFeatureCard && from === "qa-uat" && to === "next-release") {
+    const r = String(ctx.reason || "");
+    const okPhrase =
+      /human-authorized\s*:\s*.*(hold for (batch )?next-release|next-release hold|hold for batch)/i.test(
+        r
+      );
+    if (!okPhrase) {
+      return {
+        ok: false,
+        reason:
+          `rodieja-pipeline: qa-uat → next-release requires ` +
+          `--reason "human-authorized: hold for next-release — …" (or hold for batch) after the human answered. ` +
+          `See single-vs-batch-production-land.md.`,
+      };
+    }
+  }
+
   // Batch path: never skip release-uat (next-release → production forbidden)
   if (isFeatureCard && from === "next-release" && to === "production") {
     return {
@@ -316,8 +351,10 @@ export function testingHints(role) {
       "qa-* = ONLY the feature/{n}-{slug} card (never product tickets)",
       "done = product tickets park ONLY after feature qa-uat",
       "after qa-uat: count then ASK human ship-alone vs next-release; empty col 9 ≠ auto-ship; no Prod main/EC2 until they answer",
-      "ship-alone: qa-uat → production (skip next-release and release-uat)",
+      "ship-alone: qa-uat → production needs reason ship-alone (skip next-release and release-uat)",
+      "hold: qa-uat → next-release needs reason hold for next-release / hold for batch",
       "batch: next-release → cut release/{MM.DD} → release-uat (HUMAN guided smoke) → production",
+      "before Prod main merge: run verify-prod-land-ready.mjs + verify-env-protected.mjs",
       "NEVER put product tickets in smoke-local; NEVER jump testing → done",
       "Epic 0 was pipeline-build exception; steady state follows promote-unified-feature spec",
     ];
