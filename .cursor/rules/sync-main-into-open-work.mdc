@@ -1,0 +1,19 @@
+---
+description: When main advances, merge it into open feature/{} with --no-ff, re-smoke Local, refresh envs already reached
+globs:
+alwaysApply: true
+---
+
+# Sync main into open work
+
+When Local or Production `main` moves while a `feature/{n}-{slug}` is still open:
+
+1. Local: `git merge --no-ff origin/main` into the feature (keep Local protected props).
+2. Human Local smoke on `_epic` again — do not continue if red.
+3. Re-merge / confirm tip on every env line the card has **already** reached (Dev / Stage / UAT). Destination protected files win. `verify-env-protected.mjs` per env.
+4. If the card is already in **`qa-uat` / `next-release` / `release-uat`:** **mandatory human UAT smoke** (3003/8086) — do not skip for “no product diff.”
+5. `next-release` cards: same sync + UAT smoke; stay parked. Cut `release/{MM.DD}` **from current Prod `main`**.
+
+Never merge Local `main` before Prod smoke for the land about to update Local. Never skip Local (or post-UAT human UAT) smoke after a main sync.
+
+Canonical: Deployment `.agents/specs/sync-main-into-open-work.md`.
