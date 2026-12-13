@@ -143,14 +143,32 @@ export async function canAdvanceColumn(ctx, targetId) {
     }
   }
 
+  // Regret hold: next-release → qa-uat only after human wants ship-alone now
+  if (isFeatureCard && from === "next-release" && to === "qa-uat") {
+    const r = String(ctx.reason || "");
+    const okPhrase =
+      /human-authorized\s*:\s*.*(regret hold|ship-alone now|leave next-release for ship-alone)/i.test(
+        r
+      );
+    if (!okPhrase) {
+      return {
+        ok: false,
+        reason:
+          `rodieja-pipeline: next-release → qa-uat (regret hold) requires ` +
+          `--reason "human-authorized: regret hold — ship-alone now — …" after the human changed their mind. ` +
+          `Then qa-uat → production with ship-alone. See single-vs-batch-production-land.md.`,
+      };
+    }
+  }
+
   // Batch path: never skip release-uat (next-release → production forbidden)
   if (isFeatureCard && from === "next-release" && to === "production") {
     return {
       ok: false,
       reason:
-        `rodieja-pipeline: batch features cannot skip release-uat. ` +
-        `Cut release/{MM.DD}, sync features/UAT, move to release-uat, human smoke, then production. ` +
-        `See release-uat-smoke.md.`,
+        `rodieja-pipeline: cannot go next-release → production. ` +
+        `Batch: release-uat first. Regret hold / ship-alone now: next-release → qa-uat (regret phrase), then qa-uat → production (ship-alone). ` +
+        `See single-vs-batch-production-land.md / release-uat-smoke.md.`,
     };
   }
 
@@ -353,6 +371,7 @@ export function testingHints(role) {
       "after qa-uat: count then ASK human ship-alone vs next-release; empty col 9 ≠ auto-ship; no Prod main/EC2 until they answer",
       "ship-alone: qa-uat → production needs reason ship-alone (skip next-release and release-uat)",
       "hold: qa-uat → next-release needs reason hold for next-release / hold for batch",
+      "regret hold: next-release → qa-uat (regret hold — ship-alone now) → production (ship-alone)",
       "batch: next-release → cut release/{MM.DD} → release-uat (HUMAN guided smoke) → production",
       "before Prod main merge: run verify-prod-land-ready.mjs + verify-env-protected.mjs",
       "NEVER put product tickets in smoke-local; NEVER jump testing → done",

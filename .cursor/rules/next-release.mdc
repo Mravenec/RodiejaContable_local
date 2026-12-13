@@ -16,6 +16,7 @@ After human **`qa-uat` OK**, tickets may → **`done`**. Then **STOP**.
 |--------------|-------|-----------|
 | Ship alone | → **`production`** with reason **`ship-alone`** (skip `next-release` + `release-uat`) | `verify-prod-land-ready` + `verify-env-protected` → that **`feature/{n}-{slug}`** |
 | Hold for batch | → **`next-release`** with reason **`hold for next-release`** | Later **`release/{MM.DD}`** → **`release-uat`** |
+| Regret hold (“ship now”) | **`next-release` → `qa-uat`** (`regret hold — ship-alone now`) → then **`production`** (`ship-alone`) | Same as ship-alone; clarify if others stay in the queue |
 
 **Empty column 9 (`0`) ≠ auto-ship.** Count is a recommendation only. UAT smoke OK ≠ ship-alone OK. Never invent `human-authorized` for this gate. Generic `human-authorized` without those phrases is rejected by `rodieja-pipeline.mjs`.
 
