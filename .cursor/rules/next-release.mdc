@@ -19,6 +19,8 @@ After human **`qa-uat` OK**, tickets may → **`done`**. Then **STOP**.
 
 **Empty column 9 (`0`) ≠ auto-ship.** Count is a recommendation only. UAT smoke OK ≠ ship-alone OK. Never invent `human-authorized` for this gate.
 
+After **hold** and the card is in **`next-release`:** **ASK once** (separate message) whether to **push handoff** so another clone can resume — `next-release-sync-handoff.mdc` / skill `next_release_push_handoff`. Stale clones: skill `next_release_pull_sync`.
+
 Never park tickets in `next-release`. Ask again before cutting `release/{MM.DD}`.
 
 ## After cutting `release/{MM.DD}` (batch)
