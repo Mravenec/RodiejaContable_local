@@ -17,6 +17,10 @@ Fuente: `.linear/AGENTS.md` + `AGENTS.md`. Gate previo: `linear-gate-obligatorio
 
 Checklist de **ambientes** (no Implement/Verify). `move` auto-sincroniza marcas — `feature-card-env-checklist.mdc` / `.agents/specs/feature-card-env-checklist.md`.
 
+## Gate duro (todos los agentes)
+
+`board.mjs` **rechaza** moves de tickets de producto si el checklist no va al día (Implement antes de `testing`; checklist completo antes de `local-ready`). Aplica a Cursor, Claude, Antigravity, Codex, etc. Spec: `.agents/specs/product-ticket-checklist-gate.md`.
+
 ## Checklist secuencial (tickets de producto)
 
 Por cada ítem:

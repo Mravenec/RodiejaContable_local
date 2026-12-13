@@ -164,3 +164,49 @@ export function syncFeatureEnvChecklist(body, columnId) {
     indices,
   };
 }
+
+/**
+ * Hard gate for product tickets (not feature/{} cards).
+ * doing → testing: every non-Verify item must be [x].
+ * → local-ready (or done): entire checklist must be [x].
+ * Returns { ok: true } or { ok: false, reason }.
+ */
+export function productTicketChecklistGate(body, fromColumn, toColumn) {
+  const { items, total, done, pending } = checklistSummary(body || "");
+  if (total === 0) return { ok: true };
+
+  if (fromColumn === "doing" && toColumn === "testing") {
+    const pendingImpl = items.filter(
+      (i) => !i.done && !/^verify\b/i.test(i.text)
+    );
+    if (pendingImpl.length) {
+      const first = pendingImpl[0];
+      return {
+        ok: false,
+        reason:
+          `Checklist gate: mark item ${first.index} ("${first.text}") before move testing. ` +
+          `Use: checklist <id> ${first.index}. Soft rules are not enough — board.mjs enforces this for all agents.`,
+      };
+    }
+    return { ok: true };
+  }
+
+  if (
+    toColumn === "local-ready" ||
+    toColumn === "done" ||
+    (fromColumn === "testing" && toColumn === "local-ready")
+  ) {
+    if (pending > 0) {
+      const first = items.find((i) => !i.done);
+      return {
+        ok: false,
+        reason:
+          `Checklist gate: incomplete (${done}/${total}). Mark item ${first?.index ?? "?"} ` +
+          `("${first?.text || ""}") before ${toColumn}. ` +
+          `Use: checklist <id> ${first?.index}. Enforced for Cursor/Claude/Antigravity/Codex via board.mjs.`,
+      };
+    }
+  }
+
+  return { ok: true };
+}

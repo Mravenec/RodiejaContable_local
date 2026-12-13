@@ -18,6 +18,8 @@ Never leave a ticket `[ ]` after you already did that step.
 
 **Feature cards** (`feature/{n}-{slug}`): use the env milestone checklist. `move` **auto-syncs** marks — see `feature-card-env-checklist.mdc`. Do not apply Implement/Verify to feature cards.
 
+**Hard gate (all agents):** `board.mjs` / harness **rejects** product-ticket moves with open checklist boxes (`doing`→`testing` needs Implement marked; →`local-ready` needs full checklist). Soft rules alone are not enough — see Deployment `.agents/specs/product-ticket-checklist-gate.md`.
+
 ## Loop (one item at a time) — product tickets
 
 1. Claim the issue (`doing`).

@@ -144,6 +144,23 @@ export async function canAdvanceColumn(ctx, targetId) {
     };
   }
 
+  // Product-ticket checklist hard gate (all agents via board.mjs — not soft rules alone)
+  if (isProductTicket) {
+    const bypassChecklist = ctx.force && humanAuthorized(ctx);
+    if (!bypassChecklist) {
+      const { productTicketChecklistGate } = await import(
+        "../scripts/lib/checklist.mjs"
+      );
+      const gate = productTicketChecklistGate(ctx.body, from, to);
+      if (!gate.ok) {
+        return {
+          ok: false,
+          reason: `rodieja-pipeline: ${gate.reason}`,
+        };
+      }
+    }
+  }
+
   if (ctx.force && !humanAuthorized(ctx)) {
     if (HUMAN_GATES.has(from) && (isForwardOnTicketChain || to === "production" || to === "release-uat" || to === "next-release" || to === "completed")) {
       return {
@@ -235,6 +252,23 @@ export async function canAdvanceColumn(ctx, targetId) {
 }
 
 export async function canMoveToTesting(ctx) {
+  const { isProductTicket, isFeatureCard } = cardKind(ctx);
+  if (isProductTicket && !isFeatureCard) {
+    const bypass = ctx.force && humanAuthorized(ctx);
+    if (!bypass) {
+      const { productTicketChecklistGate } = await import(
+        "../scripts/lib/checklist.mjs"
+      );
+      const gate = productTicketChecklistGate(
+        ctx.body,
+        ctx.column,
+        "testing"
+      );
+      if (!gate.ok) {
+        return { ok: false, reason: `rodieja-pipeline: ${gate.reason}` };
+      }
+    }
+  }
   return stackTesting(ctx);
 }
 
