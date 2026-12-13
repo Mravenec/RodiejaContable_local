@@ -359,6 +359,8 @@ export function boardHoursForMonth(rows, ym) {
     landActiveSum += t.land_active_ms || 0;
     landWallSum += t.land_wall_ms || 0;
   }
+  // Same order as /api/epics — numeric id descending (not readdir/folder lex order).
+  epics.sort((a, b) => Number(b.id) - Number(a.id));
   return {
     month: ym,
     active_ms: activeSum,
