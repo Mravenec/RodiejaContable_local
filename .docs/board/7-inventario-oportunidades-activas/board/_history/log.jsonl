@@ -15,3 +15,4 @@
 {"at":"2026-12-13T03:08:56.169Z","type":"move","issueId":"ROD-7-1","from":"local-ready","to":"done","reason":"human-authorized: feature qa-uat OK — inventario UAT 2 Ops + detalle oportunidades L200 confirmed"}
 {"at":"2026-12-13T03:11:02.928Z","type":"move","issueId":"ROD-7-2","from":"qa-uat","to":"next-release","reason":"human-authorized: hold for batch — park feature/7 in next-release (other person / cut_next_release later)"}
 {"at":"2026-12-13T03:12:35.476Z","type":"checklist-sync","issueId":"ROD-7-2","column":"next-release","markedThrough":6}
+{"at":"2026-12-13T03:34:28.544Z","type":"checklist-sync","issueId":"ROD-7-2","column":"next-release","markedThrough":6}

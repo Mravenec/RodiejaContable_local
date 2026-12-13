@@ -24,6 +24,7 @@ Board auto-syncs these on `move` for feature cards (catch-up to destination colu
 - [ ] Stage QA OK (leave qa-stage → qa-uat)
 - [ ] UAT smoke OK (leave qa-uat after human approve)
 - [ ] Ship-vs-batch done (next-release hold or ship-alone → production)
+- [ ] Batch release UAT OK (or skipped — ship-alone)
 - [ ] Production land OK (leave production → completed)
 - [ ] Landed / summarize ready (enter summarize)
 

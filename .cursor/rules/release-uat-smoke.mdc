@@ -1,0 +1,23 @@
+---
+description: Board column release-uat — batch release smoke before production; ship-alone skips
+alwaysApply: true
+---
+
+# Release-UAT (batch smoke)
+
+Canonical: `RodiejaContable_Deployment/.agents/specs/release-uat-smoke.md` · skill `release_uat_smoke`.
+
+## Paths
+
+| Choice after `qa-uat` | Board |
+|----------------------|--------|
+| **Ship alone** | `qa-uat` → **`production`** — skip `next-release` and **`release-uat`** |
+| **Hold / batch** | `next-release` → cut `release/{MM.DD}` → **`release-uat`** (guided human smoke on Local UAT) → **`production`** |
+
+## Rules
+
+- Never `next-release` → `production` (harness blocks).
+- Leave `release-uat` only with `human-authorized: … release UAT OK — …`.
+- Agent builds per-feature smoke from card Objetivo/Evidence/History + `RELEASE.NOTES`; dedupe overlapping UI steps; **one** human action per message.
+- Human executes smoke; agent guides only.
+- Product tickets never enter `release-uat`.

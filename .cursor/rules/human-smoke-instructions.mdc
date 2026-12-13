@@ -6,7 +6,7 @@ alwaysApply: true
 
 # Human smoke instructions
 
-For `smoke-local`, `qa-uat`, **ship-vs-batch (after UAT)**, Production (EC2/DDL/smoke), and Production DB export:
+For `smoke-local`, `qa-uat`, **ship-vs-batch (after UAT)**, **`release-uat`** (batch), Production (EC2/DDL/smoke), and Production DB export:
 
 1. **Exactly one** human action per message — never stack pull + DDL + rebuild + smoke.
 2. **At most one short paragraph** of prose (no multi-step lists for the human).
@@ -19,7 +19,7 @@ For `smoke-local`, `qa-uat`, **ship-vs-batch (after UAT)**, Production (EC2/DDL/
 9. Remind: **git sync = whole repo on EC2 disk**; **mvn = JAR only**; **public FE = Netlify**.
 10. **`smoke-local` is once per feature** (after integrate on `_epic`) — not per product ticket. **No Dev/Stage/UAT until the human approves that smoke**. Never invent `human-authorized` for it.
 11. **After `qa-uat` OK:** count ready `feature/{}`, then **ASK** ship-alone vs **`next-release`**. Empty column 9 ≠ auto-ship. **No** Prod `main` push / EC2 until they answer (`next-release.mdc`).
-12. **After cutting `release/{MM.DD}`:** human **UAT smoke of the combined release** before Prod `main` / EC2. Local `main` only **after** Prod smoke OK — never at cut/land Prod.
+12. **After cutting `release/{MM.DD}`:** cards in **`release-uat`**; guided human smoke (`release-uat-smoke.mdc`) before Prod `main` / EC2. Ship-alone skips `release-uat`. Local `main` only **after** Prod smoke OK — never at cut/land Prod.
 13. After epic **100% summarize**, Local `main` publish uses **`local-main-handoff`** (propose only; never run).
 
 Canonical: `RodiejaContable_Deployment/.agents/specs/human-smoke-instructions.md` + `ec2-production-commands.md`.

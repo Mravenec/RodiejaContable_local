@@ -23,6 +23,7 @@ Board auto-syncs these on `move` for feature cards (catch-up to destination colu
 - [x] Stage QA OK (leave qa-stage → qa-uat)
 - [x] UAT smoke OK (leave qa-uat after human approve)
 - [x] Ship-vs-batch done (next-release hold or ship-alone → production)
+- [ ] Batch release UAT OK (or skipped — ship-alone)
 - [ ] Production land OK (leave production → completed)
 - [ ] Landed / summarize ready (enter summarize)
 
@@ -32,6 +33,7 @@ Layer artifacts for the living HTML (code, commands, results). Compact windows �
 
 ## History
 
+- 2026-12-13T03:34:28.538Z checklist synced to column next-release (items 1–6)
 - 2026-12-13T03:12:35.469Z checklist synced to column next-release (items 1–6)
 - 2026-12-13T03:11:02.923Z checklist synced to column next-release (items 1–5)
 - 2026-12-13T03:11:02.920Z moved qa-uat → next-release (human-authorized: hold for batch — park feature/7 in next-release (other person / cut_next_release later))

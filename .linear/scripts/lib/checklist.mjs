@@ -82,6 +82,7 @@ export const FEATURE_ENV_CHECKLIST_ITEMS = [
   "Stage QA OK (leave qa-stage → qa-uat)",
   "UAT smoke OK (leave qa-uat after human approve)",
   "Ship-vs-batch done (next-release hold or ship-alone → production)",
+  "Batch release UAT OK (or skipped — ship-alone)",
   "Production land OK (leave production → completed)",
   "Landed / summarize ready (enter summarize)",
 ];
@@ -97,11 +98,12 @@ export const FEATURE_ENV_COLUMN_MARKED_THROUGH = {
   "qa-stage": 3,
   "qa-uat": 4,
   done: 4,
-  // 5 = UAT OK + 6 = ship-vs-batch (next-release hold OR ship-alone into production)
+  // 6 = ship-vs-batch; 7 = batch release-uat OK (or skipped on ship-alone into production)
   "next-release": 6,
-  production: 6,
-  completed: 7,
-  summarize: 8,
+  "release-uat": 6,
+  production: 7,
+  completed: 8,
+  summarize: 9,
 };
 
 export function isFeatureCardMeta(meta) {

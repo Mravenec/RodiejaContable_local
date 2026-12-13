@@ -673,6 +673,8 @@ async function cmdMove(config, argv) {
       "qa-development",
       "qa-stage",
       "qa-uat",
+      "next-release",
+      "release-uat",
       "production",
       "done",
       "summarize",

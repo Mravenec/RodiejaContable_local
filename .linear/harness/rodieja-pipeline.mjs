@@ -7,13 +7,14 @@
  *
  * Feature card feature/{n}-{slug}:
  *   local-ready → smoke-local (HUMAN, once on Local) → qa-development
- *   → qa-stage → qa-uat (HUMAN) → production | next-release → …
+ *   → qa-stage → qa-uat (HUMAN) → production (ship-alone)
+ *     OR next-release → release-uat (HUMAN batch) → production
  *
  * Steady state: never smoke/promote ticket/* through Dev/Stage/UAT.
  * Epic 0 was the one-time pipeline-build exception.
  *
- * Agents must NOT --force past human gates (smoke-local, qa-uat, production)
- * without human-authorized. Only the feature card uses smoke-local.
+ * Agents must NOT --force past human gates without human-authorized.
+ * Only the feature card uses smoke-local / release-uat.
  */
 
 import {
@@ -24,7 +25,12 @@ import {
   summaryProfile as stackProfile,
 } from "./mariadb-spring-jooq-react.mjs";
 
-const HUMAN_GATES = new Set(["smoke-local", "qa-uat", "production"]);
+const HUMAN_GATES = new Set([
+  "smoke-local",
+  "qa-uat",
+  "release-uat",
+  "production",
+]);
 
 /** Forward column chain (shared labels; product vs feature rules below). */
 const TICKET_CHAIN = [
@@ -82,7 +88,11 @@ export async function canAdvanceColumn(ctx, targetId) {
   if (
     isFeatureCard &&
     from === "smoke-local" &&
-    (to === "qa-development" || /^qa-/i.test(to) || to === "next-release" || to === "production")
+    (to === "qa-development" ||
+      /^qa-/i.test(to) ||
+      to === "next-release" ||
+      to === "release-uat" ||
+      to === "production")
   ) {
     const r = String(ctx.reason || "");
     const okPhrase =
@@ -98,8 +108,44 @@ export async function canAdvanceColumn(ctx, targetId) {
     }
   }
 
+  // Batch path: never skip release-uat (next-release → production forbidden)
+  if (isFeatureCard && from === "next-release" && to === "production") {
+    return {
+      ok: false,
+      reason:
+        `rodieja-pipeline: batch features cannot skip release-uat. ` +
+        `Cut release/{MM.DD}, sync features/UAT, move to release-uat, human smoke, then production. ` +
+        `See release-uat-smoke.md.`,
+    };
+  }
+
+  // Leave release-uat → production requires human release UAT approve phrase
+  if (isFeatureCard && from === "release-uat" && to === "production") {
+    const r = String(ctx.reason || "");
+    const okPhrase =
+      /human-authorized\s*:\s*.*release UAT OK/i.test(r);
+    if (!okPhrase) {
+      return {
+        ok: false,
+        reason:
+          `rodieja-pipeline: leave release-uat only with ` +
+          `--reason "human-authorized: … release UAT OK — …" after real human approve. ` +
+          `See release-uat-smoke.md.`,
+      };
+    }
+  }
+
+  // Product tickets must never enter release-uat
+  if (isProductTicket && to === "release-uat") {
+    return {
+      ok: false,
+      reason:
+        `rodieja-pipeline: release-uat is only for feature/{n}-{slug} cards in a batch release.`,
+    };
+  }
+
   if (ctx.force && !humanAuthorized(ctx)) {
-    if (HUMAN_GATES.has(from) && isForwardOnTicketChain) {
+    if (HUMAN_GATES.has(from) && (isForwardOnTicketChain || to === "production" || to === "release-uat" || to === "next-release" || to === "completed")) {
       return {
         ok: false,
         reason:
@@ -236,6 +282,8 @@ export function testingHints(role) {
       "qa-* = ONLY the feature/{n}-{slug} card (never product tickets)",
       "done = product tickets park ONLY after feature qa-uat",
       "after qa-uat: count then ASK human ship-alone vs next-release; empty col 9 ≠ auto-ship; no Prod main/EC2 until they answer",
+      "ship-alone: qa-uat → production (skip next-release and release-uat)",
+      "batch: next-release → cut release/{MM.DD} → release-uat (HUMAN guided smoke) → production",
       "NEVER put product tickets in smoke-local; NEVER jump testing → done",
       "Epic 0 was pipeline-build exception; steady state follows promote-unified-feature spec",
     ];
@@ -254,7 +302,7 @@ export function summaryProfile() {
     id: "rodieja-pipeline",
     label: "Rodieja · Local → Production",
     tagline:
-      "tickets→local-ready→integrate feature → smoke-local (human once) → qa-* → done after UAT.",
+      "tickets→local-ready→integrate feature → smoke-local (human once) → qa-* → done after UAT → ship-alone or next-release→release-uat→production.",
     concepts: [
       ...(base.concepts || []),
       {
@@ -276,6 +324,10 @@ export function summaryProfile() {
       {
         term: "next-release",
         def: "Board col 9: batch queue of feature/{n}-{slug}. After qa-uat: count, ASK human ship-alone vs hold here; UI 0 ≠ auto-ship. Hold → later release/{MM.DD}.",
+      },
+      {
+        term: "release-uat",
+        def: "Board col 10: HUMAN batch smoke of release/{MM.DD} on Local UAT (4. UAT). Ship-alone skips this column. Guided per-feature steps; one action per message.",
       },
       {
         term: "production",
