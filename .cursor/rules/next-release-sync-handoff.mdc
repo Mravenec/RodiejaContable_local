@@ -1,0 +1,25 @@
+---
+description: After next-release park ASK push handoff; stale clones use pull sync
+alwaysApply: true
+---
+
+# Next-release push handoff + pull sync
+
+Canonical: `RodiejaContable_Deployment/.agents/specs/next-release-sync-handoff.md`.
+
+## Push (save)
+
+After human **hold** and the feature card is in **`9. next-release`**, ask once:
+
+> ¿Pusheamos el handoff ahora (Deployment + Local board) para que otra máquina pueda partir desde next-release?
+
+If yes → skill **`next_release_push_handoff`**: push Deployment `.agents` (if dirty) + Local `main` (`.linear` / `.docs/board` / rules); verify `features/*` tips on origin. No Production `main`.
+
+## Pull (catch up)
+
+When the user says next-release has features / needs to pull / align after clone → skill **`next_release_pull_sync`**: pull Deployment + Local `main`, ff-only env worktrees, report `next-release=N`. After bootstrap, run pull sync if origin already has a queue.
+
+## Do not
+
+- Mix the ship-vs-batch ask and the push-handoff ask in the same message
+- Auto-cut release or land Prod as part of sync

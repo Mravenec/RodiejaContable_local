@@ -122,6 +122,7 @@ export const PARKED_COLUMNS = new Set([
   "qa-uat",
   "done",
   "next-release",
+  "release-uat",
   "production",
   "completed",
   "summarize",

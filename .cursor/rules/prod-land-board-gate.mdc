@@ -1,0 +1,22 @@
+---
+description: Before Prod main land, board columns must match ship-alone/batch path; run verify scripts
+globs:
+alwaysApply: true
+---
+
+# Prod land ↔ board gate
+
+Before merging Production `main` or guiding EC2 sync:
+
+1. Feature card(s) on the land path (`production` for ship-alone; `release-uat`/`production` for batch).
+2. From Local:
+
+```bash
+node .linear/scripts/verify-prod-land-ready.mjs --mode ship-alone --id <ID>
+node .linear/scripts/verify-prod-land-ready.mjs --mode batch --ids <ID1>,<ID2>
+node .linear/scripts/verify-env-protected.mjs --env production
+```
+
+Exit 0 required. Exit 1 → refuse Prod land.
+
+Canonical: Deployment `.agents/specs/prod-land-board-gate.md` + `protected-env-config-check.md`.

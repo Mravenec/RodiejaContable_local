@@ -5,14 +5,14 @@
 | Id | 7 |
 | Slug | inventario-oportunidades-activas |
 | Status | in_progress |
-| Progress | **42%** (0/1 in summarize · column + checklist) |
+| Progress | **67%** (0/2 in summarize · column + checklist) |
 | Color | #1d4ed8 |
 
 ## Board
 
 Issues under `board/` **are the tickets**. Agents move `.md` files:
 
-`0. backlog` → `1. doing` → `2. testing` → `3. smoke-local` (human, per ticket) → `4. local-ready` → `5. qa-development` → `6. qa-stage` → `7. qa-uat` → `8. done` (tickets) → `9. next-release` (`feature/{}`) → `10. production` → `11. completed` → `12. summarize`
+`0. backlog` → `1. doing` → `2. testing` → `3. smoke-local` (human, per ticket) → `4. local-ready` → `5. qa-development` → `6. qa-stage` → `7. qa-uat` → `8. done` (tickets) → `9. next-release` (`feature/{}`) → `10. release-uat` (batch human) → `11. production` → `12. completed` → `13. summarize`
 
 ## Narrative (host project)
 
@@ -39,7 +39,7 @@ _empty_
 
 ### 4. local-ready
 
-- `ROD-7-1` Backend: esOportunidadAbiertaOPendiente en listado por repuesto y batch _(role:backend)_
+_empty_
 
 ### 5. qa-development
 
@@ -55,21 +55,25 @@ _empty_
 
 ### 8. done
 
-_empty_
+- `ROD-7-1` Backend: esOportunidadAbiertaOPendiente en listado por repuesto y batch _(role:backend)_
 
 ### 9. next-release
 
-_empty_
+- `ROD-7-2` feature/7-inventario-oportunidades-activas _(role:orchestrator)_
 
-### 10. production
-
-_empty_
-
-### 11. completed
+### 10. release-uat
 
 _empty_
 
-### 12. summarize
+### 11. production
+
+_empty_
+
+### 12. completed
+
+_empty_
+
+### 13. summarize
 
 _empty_
 

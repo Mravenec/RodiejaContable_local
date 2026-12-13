@@ -1,0 +1,17 @@
+---
+description: After promote hops verify protected ports/DB/CORS; destination HEAD wins on conflict
+globs:
+alwaysApply: true
+---
+
+# Protected env config check
+
+After every promote into Dev/Stage/UAT/Prod (and before Prod land):
+
+```bash
+node .linear/scripts/verify-env-protected.mjs --env <dest>
+```
+
+On conflict keep destination `HEAD` for `application.properties`, `SecurityConfig.java`, `config.js`. Never drop `JooqConfig` or `exportPrefix` in shared Import/Export service.
+
+Canonical: Deployment `.agents/specs/protected-env-config-check.md`.

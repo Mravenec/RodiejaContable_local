@@ -146,8 +146,24 @@ function snapshotSegments(doc) {
   return all;
 }
 
+/** Board Hours months follow Costa Rica civil time (no DST; UTC−06). */
+export const HOURS_TZ = "America/Costa_Rica";
+
+export function monthKeyInHoursTz(msOrDate = Date.now()) {
+  const d = msOrDate instanceof Date ? msOrDate : new Date(msOrDate);
+  if (!Number.isFinite(d.getTime())) return null;
+  // en-CA → YYYY-MM-DD
+  const ymd = new Intl.DateTimeFormat("en-CA", {
+    timeZone: HOURS_TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(d);
+  return ymd.slice(0, 7);
+}
+
 export function currentMonthKey(now = new Date()) {
-  return now.toISOString().slice(0, 7);
+  return monthKeyInHoursTz(now);
 }
 
 export function monthKeyBounds(ym) {
@@ -156,14 +172,27 @@ export function monthKeyBounds(ym) {
   }
   const y = Number(ym.slice(0, 4));
   const m = Number(ym.slice(5, 7));
-  return { start: Date.UTC(y, m - 1, 1), end: Date.UTC(y, m, 1) };
+  // Costa Rica has no DST — fixed offset keeps month edges stable.
+  const start = Date.parse(
+    `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}-01T00:00:00-06:00`
+  );
+  const nextY = m === 12 ? y + 1 : y;
+  const nextM = m === 12 ? 1 : m + 1;
+  const end = Date.parse(
+    `${String(nextY).padStart(4, "0")}-${String(nextM).padStart(2, "0")}-01T00:00:00-06:00`
+  );
+  if (!Number.isFinite(start) || !Number.isFinite(end)) {
+    throw new Error(`Invalid month bounds for ${ym}`);
+  }
+  return { start, end };
 }
 
 function addMonthKey(set, iso) {
   if (!iso) return;
   const t = Date.parse(iso);
   if (!Number.isFinite(t)) return;
-  set.add(new Date(t).toISOString().slice(0, 7));
+  const key = monthKeyInHoursTz(t);
+  if (key) set.add(key);
 }
 
 export function collectMonthKeys(docs, now = new Date()) {
@@ -359,6 +388,8 @@ export function boardHoursForMonth(rows, ym) {
     landActiveSum += t.land_active_ms || 0;
     landWallSum += t.land_wall_ms || 0;
   }
+  // Same order as /api/epics — numeric id descending (not readdir/folder lex order).
+  epics.sort((a, b) => Number(b.id) - Number(a.id));
   return {
     month: ym,
     active_ms: activeSum,

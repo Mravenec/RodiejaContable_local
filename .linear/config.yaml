@@ -33,18 +33,22 @@ board:
     - id: next-release
       folder: "9. next-release"
       order: 9
-    - id: production
-      folder: "10. production"
+    - id: release-uat
+      folder: "10. release-uat"
       order: 10
-    - id: completed
-      folder: "11. completed"
+    - id: production
+      folder: "11. production"
       order: 11
-    - id: summarize
-      folder: "12. summarize"
+    - id: completed
+      folder: "12. completed"
       order: 12
+    - id: summarize
+      folder: "13. summarize"
+      order: 13
   # Shown on every epic board as a cross-epic queue (UI colors by epic.color)
   global_columns:
     - next-release
+    - release-uat
 roles:
   - database
   - backend
