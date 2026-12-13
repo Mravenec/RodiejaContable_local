@@ -12,7 +12,8 @@ When Local or Production `main` moves while a `feature/{n}-{slug}` is still open
 2. Human Local smoke on `_epic` again — do not continue if red.
 3. Re-merge / confirm tip on every env line the card has **already** reached (Dev / Stage / UAT). Destination protected files win. `verify-env-protected.mjs` per env.
 4. If the card is already in **`qa-uat` / `next-release` / `release-uat`:** **mandatory human UAT smoke** (3003/8086) — do not skip for “no product diff.”
-5. `next-release` cards: same sync + UAT smoke; stay parked. Cut `release/{MM.DD}` **from current Prod `main`**.
+5. `next-release` cards: same sync + UAT smoke; stay parked.
+6. **Before `release/{MM.DD}` cut:** every queued Local `feature/{}` gets `git merge --no-ff origin/main`, then those tips refresh `features/development|stage|UAT` (not Local `main` into Prod). Cut release **from current Prod `main`**, merge features serially.
 
 Never merge Local `main` before Prod smoke for the land about to update Local. After a **product** main sync, never skip Local (or post-UAT human UAT) smoke. Board/docs-only pushes to `main` do **not** trigger a new Local+UAT cycle (avoid loops) — see Deployment `sync-main-into-open-work.md` **No loop**.
 
