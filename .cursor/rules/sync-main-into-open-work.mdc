@@ -14,6 +14,6 @@ When Local or Production `main` moves while a `feature/{n}-{slug}` is still open
 4. If the card is already in **`qa-uat` / `next-release` / `release-uat`:** **mandatory human UAT smoke** (3003/8086) — do not skip for “no product diff.”
 5. `next-release` cards: same sync + UAT smoke; stay parked. Cut `release/{MM.DD}` **from current Prod `main`**.
 
-Never merge Local `main` before Prod smoke for the land about to update Local. Never skip Local (or post-UAT human UAT) smoke after a main sync.
+Never merge Local `main` before Prod smoke for the land about to update Local. After a **product** main sync, never skip Local (or post-UAT human UAT) smoke. Board/docs-only pushes to `main` do **not** trigger a new Local+UAT cycle (avoid loops) — see Deployment `sync-main-into-open-work.md` **No loop**.
 
 Canonical: Deployment `.agents/specs/sync-main-into-open-work.md`.
