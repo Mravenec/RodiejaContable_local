@@ -13,7 +13,7 @@ For `smoke-local`, `qa-uat`, **ship-vs-batch (after UAT)**, **`release-uat`** (b
 3. Start with **Open this URL:**, **Click:**, or **Run this command:** (or a single yes/no).
 4. One fenced block with the single URL / click target / command. Paths match the human’s cwd (no doubled `1. Local/…`); Windows: full CPython path for imports, not MySQL Shell `python`.
 5. **`Open this URL:` fence = bare URL only** (e.g. `https://contabilidad.tuprimernegocio.org/configuracion/ajustes`). Never put `→ Base de datos → Exportar` (or any click trail) inside the URL fence — those are later **`Click:`** messages.
-6. Wait for the human before the next instruction.
+6. Wait for the human before the next instruction. When they confirm a step, record it on the feature card with `board.mjs evidence` before the next instruction — `smoke-evidence-in-summary.mdc`.
 7. **UI when the product can; console when it must** (Production DB export → `production-db-export-gui`).
 8. For Production / EC2 / RDS / `git reset --hard` / rebuild / restart: same paragraph must cover **Qué hace / Qué no hace / Riesgo o downtime**, invite questions if unclear, then the labeled fence. Explain restart+curl (`active` / `local:NNN` / `local:000`) per `ec2-production-commands.md`.
 9. Remind: **git sync = whole repo on EC2 disk**; **mvn = JAR only**; **public FE = Netlify**.

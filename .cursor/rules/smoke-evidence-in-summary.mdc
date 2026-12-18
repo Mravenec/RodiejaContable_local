@@ -1,0 +1,17 @@
+---
+description: After each human-confirmed smoke step, board.mjs evidence on the feature card for /api/epic/{n}/summary
+globs:
+alwaysApply: true
+---
+
+# Smoke evidence in the living summary
+
+After the human confirms one smoke step (`smoke-local`, `qa-uat`, `release-uat`, Production), **before** the next instruction, from Local `.linear`:
+
+```bash
+node scripts/board.mjs evidence <FEATURE-ID> --title "…" --why "…" --result "…"
+```
+
+Feature card id only (`ROD-…`), not a product ticket. History / checklist ticks are not the smoke log. Never invent `human-authorized` because an evidence row exists.
+
+Canonical: `RodiejaContable_Deployment/.agents/specs/smoke-evidence-in-summary.md` · skill `smoke_evidence_in_summary`.
