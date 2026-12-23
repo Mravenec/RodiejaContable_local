@@ -1,6 +1,6 @@
 ### ========================================
 ### MÓDULO: AUDATEX — Sync incremental (GATE_HTTP)
-### Login dev: admin@rodieja.com / Admin123!
+### Login dev: admin@rodieja.com / !123Admin!
 ### ========================================
 
 ### 0. Login (obtener token)
@@ -10,7 +10,7 @@ Content-Type: application/json
 
 {
   "email": "admin@rodieja.com",
-  "password": "Admin123!"
+  "password": "!123Admin!"
 }
 
 ###
