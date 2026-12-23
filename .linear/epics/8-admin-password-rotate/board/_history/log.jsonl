@@ -1,0 +1,31 @@
+{"at":"2026-12-23T18:42:46.856Z","type":"create","issueId":"ROD-8-1","column":"backlog"}
+{"at":"2026-12-23T18:42:47.032Z","type":"create","issueId":"ROD-8-2","column":"backlog"}
+{"at":"2026-12-23T18:42:51.103Z","type":"claim","issueId":"ROD-8-1","agent":"database-agent-1"}
+{"at":"2026-12-23T18:43:08.141Z","type":"checklist","issueId":"ROD-8-1","item":"1"}
+{"at":"2026-12-23T18:43:08.367Z","type":"evidence","issueId":"ROD-8-1","title":"SQL admin seed hash"}
+{"at":"2026-12-23T18:43:08.589Z","type":"move","issueId":"ROD-8-1","from":"doing","to":"testing"}
+{"at":"2026-12-23T18:43:12.975Z","type":"evidence","issueId":"ROD-8-1","title":"Local login after hash update"}
+{"at":"2026-12-23T18:43:13.231Z","type":"checklist","issueId":"ROD-8-1","item":"2"}
+{"at":"2026-12-23T18:43:37.268Z","type":"move","issueId":"ROD-8-1","from":"testing","to":"local-ready","reason":"AI testing passed; ticket parked local-ready for integrate"}
+{"at":"2026-12-23T18:43:42.721Z","type":"claim","issueId":"ROD-8-2","agent":"backend-agent-1"}
+{"at":"2026-12-23T18:43:54.073Z","type":"checklist","issueId":"ROD-8-2","item":"1"}
+{"at":"2026-12-23T18:43:54.243Z","type":"evidence","issueId":"ROD-8-2","title":".http login fixture"}
+{"at":"2026-12-23T18:43:54.424Z","type":"move","issueId":"ROD-8-2","from":"doing","to":"testing"}
+{"at":"2026-12-23T18:43:54.753Z","type":"evidence","issueId":"ROD-8-2","title":"HTTP login 2xx with new password"}
+{"at":"2026-12-23T18:43:54.944Z","type":"checklist","issueId":"ROD-8-2","item":"2"}
+{"at":"2026-12-23T18:43:55.490Z","type":"move","issueId":"ROD-8-2","from":"testing","to":"local-ready","reason":"AI testing passed; ticket parked local-ready for integrate"}
+{"at":"2026-12-23T18:44:40.314Z","type":"create","issueId":"ROD-8-3","column":"backlog"}
+{"at":"2026-12-23T18:44:47.776Z","type":"claim","issueId":"ROD-8-3","agent":"orchestrator-1"}
+{"at":"2026-12-23T18:44:47.960Z","type":"move","issueId":"ROD-8-3","from":"doing","to":"testing","reason":"orchestrator feature card to human smoke"}
+{"at":"2026-12-23T18:44:48.164Z","type":"move","issueId":"ROD-8-3","from":"testing","to":"smoke-local","reason":"orchestrator feature card to human smoke"}
+{"at":"2026-12-23T18:48:59.947Z","type":"evidence","issueId":"ROD-8-3","title":"Local login with new admin password"}
+{"at":"2026-12-23T18:49:06.374Z","type":"move","issueId":"ROD-8-3","from":"smoke-local","to":"qa-development","reason":"human-authorized: Local feature smoke OK on _epic — human confirmed login works and approved"}
+{"at":"2026-12-23T18:49:20.093Z","type":"evidence","issueId":"ROD-8-3","title":"Development login after password rotate"}
+{"at":"2026-12-23T18:49:20.276Z","type":"move","issueId":"ROD-8-3","from":"qa-development","to":"qa-stage"}
+{"at":"2026-12-23T18:49:34.445Z","type":"evidence","issueId":"ROD-8-3","title":"Stage login after password rotate"}
+{"at":"2026-12-23T18:49:34.632Z","type":"move","issueId":"ROD-8-3","from":"qa-stage","to":"qa-uat"}
+{"at":"2026-12-23T18:49:50.366Z","type":"evidence","issueId":"ROD-8-3","title":"UAT environment prepared for human smoke"}
+{"at":"2026-12-23T18:51:57.341Z","type":"evidence","issueId":"ROD-8-3","title":"UAT login with new admin password"}
+{"at":"2026-12-23T18:51:57.508Z","type":"move","issueId":"ROD-8-1","from":"local-ready","to":"done","reason":"human-authorized: feature qa-uat OK — park product ticket done"}
+{"at":"2026-12-23T18:51:57.703Z","type":"move","issueId":"ROD-8-2","from":"local-ready","to":"done","reason":"human-authorized: feature qa-uat OK — park product ticket done"}
+{"at":"2026-12-23T18:54:08.407Z","type":"move","issueId":"ROD-8-3","from":"qa-uat","to":"next-release","reason":"human-authorized: hold for next-release — human chose park for batch with feature/7"}
