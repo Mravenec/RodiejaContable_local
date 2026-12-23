@@ -6,3 +6,11 @@
 {"at":"2026-12-23T18:43:08.589Z","type":"move","issueId":"ROD-8-1","from":"doing","to":"testing"}
 {"at":"2026-12-23T18:43:12.975Z","type":"evidence","issueId":"ROD-8-1","title":"Local login after hash update"}
 {"at":"2026-12-23T18:43:13.231Z","type":"checklist","issueId":"ROD-8-1","item":"2"}
+{"at":"2026-12-23T18:43:37.268Z","type":"move","issueId":"ROD-8-1","from":"testing","to":"local-ready","reason":"AI testing passed; ticket parked local-ready for integrate"}
+{"at":"2026-12-23T18:43:42.721Z","type":"claim","issueId":"ROD-8-2","agent":"backend-agent-1"}
+{"at":"2026-12-23T18:43:54.073Z","type":"checklist","issueId":"ROD-8-2","item":"1"}
+{"at":"2026-12-23T18:43:54.243Z","type":"evidence","issueId":"ROD-8-2","title":".http login fixture"}
+{"at":"2026-12-23T18:43:54.424Z","type":"move","issueId":"ROD-8-2","from":"doing","to":"testing"}
+{"at":"2026-12-23T18:43:54.753Z","type":"evidence","issueId":"ROD-8-2","title":"HTTP login 2xx with new password"}
+{"at":"2026-12-23T18:43:54.944Z","type":"checklist","issueId":"ROD-8-2","item":"2"}
+{"at":"2026-12-23T18:43:55.490Z","type":"move","issueId":"ROD-8-2","from":"testing","to":"local-ready","reason":"AI testing passed; ticket parked local-ready for integrate"}

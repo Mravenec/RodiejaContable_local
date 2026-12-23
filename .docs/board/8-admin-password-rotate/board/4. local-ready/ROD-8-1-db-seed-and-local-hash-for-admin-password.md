@@ -72,6 +72,7 @@ old_login_body Credenciales incorrectas o cuenta deshabilitada
 
 ## History
 
+- 2026-12-23T18:43:37.266Z moved testing → local-ready (AI testing passed; ticket parked local-ready for integrate)
 - 2026-12-23T18:43:13.229Z checklist item 2 marked
 - 2026-12-23T18:43:08.587Z moved doing → testing
 - 2026-12-23T18:43:08.138Z checklist item 1 marked

@@ -8,9 +8,20 @@
       "paused": false,
       "open": {
         "start": "2026-12-23T18:42:51.103Z",
-        "last": "2026-12-23T18:43:13.232Z",
+        "last": "2026-12-23T18:43:37.268Z",
         "agent": "database-agent-1",
-        "event": "checklist"
+        "event": "move"
+      },
+      "segments": []
+    },
+    "ROD-8-2": {
+      "active_ms": 0,
+      "paused": false,
+      "open": {
+        "start": "2026-12-23T18:43:42.722Z",
+        "last": "2026-12-23T18:43:55.490Z",
+        "agent": "backend-agent-1",
+        "event": "move"
       },
       "segments": []
     }
