@@ -4,7 +4,7 @@ Content-Type: application/json
 
 {
   "email": "admin@rodieja.com",
-  "password": "Admin123!"
+  "password": "!123Admin!"
 }
 
 ### Status scripts / files
