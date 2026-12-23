@@ -1,0 +1,9 @@
+id: 8
+slug: admin-password-rotate
+title: Rotate default admin password for admin@rodieja.com
+color: "#a16207"
+status: in_progress
+created_at: "2026-12-23T18:42:40.436Z"
+updated_at: "2026-12-23T18:43:13.234Z"
+summary_html: summaries/8-admin-password-rotate-beginner.html
+summary_updated_at: "2026-12-23T18:43:13.248Z"

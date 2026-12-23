@@ -1,0 +1,25 @@
+{
+  "idle_ms": 180000,
+  "started_at": "2026-12-23T18:42:51.103Z",
+  "finished_at": null,
+  "issues": {
+    "ROD-8-1": {
+      "active_ms": 0,
+      "paused": false,
+      "open": {
+        "start": "2026-12-23T18:42:51.103Z",
+        "last": "2026-12-23T18:43:13.232Z",
+        "agent": "database-agent-1",
+        "event": "checklist"
+      },
+      "segments": []
+    }
+  },
+  "land": {
+    "started_at": null,
+    "finished_at": null,
+    "paused": false,
+    "open": null,
+    "segments": []
+  }
+}

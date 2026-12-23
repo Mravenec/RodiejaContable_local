@@ -25,7 +25,7 @@ cd 2.Frontend/RodiejaContable; npm start
 #
 #    Rol     | Email               | Contraseña
 #    --------|---------------------|------------
-#    ADMIN   | admin@rodieja.com   | Admin123!
+#    ADMIN   | admin@rodieja.com   | !123Admin!
 #
 #    UI Import/Export: Configuración → pestaña "Base de datos"
 #    API: GET/POST /api/database/*  (ver 24.database_import_export.http)

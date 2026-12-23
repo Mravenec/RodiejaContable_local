@@ -108,11 +108,11 @@ END;
 DELIMITER ;
 
 -- 3. Insertar un usuario administrador por defecto
--- La contraseña es 'Admin123!' encriptada con BCrypt (Costo 10)
+-- La contraseña es '!123Admin!' encriptada con BCrypt (Costo 10)
 INSERT INTO users (email, password_hash, rol_id, is_active) 
 VALUES (
     'admin@rodieja.com', 
-    '$2a$10$poZvLjrn9Rm8tIJDo0x.Suv.3XD7FwNaiEmHmpgBpFplq9oP6E0.e', -- BCrypt hash para 'Admin123!'
+    '$2a$10$tT.BfYe46lj7OrYjOJyKHOdvGGmUmgrGdzT1Ih5wydCiLdKGiPKAO', -- BCrypt hash para '!123Admin!'
     (SELECT id FROM roles WHERE nombre = 'ADMIN'),
     TRUE
 );

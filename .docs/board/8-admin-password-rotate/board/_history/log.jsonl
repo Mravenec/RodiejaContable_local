@@ -1,0 +1,8 @@
+{"at":"2026-12-23T18:42:46.856Z","type":"create","issueId":"ROD-8-1","column":"backlog"}
+{"at":"2026-12-23T18:42:47.032Z","type":"create","issueId":"ROD-8-2","column":"backlog"}
+{"at":"2026-12-23T18:42:51.103Z","type":"claim","issueId":"ROD-8-1","agent":"database-agent-1"}
+{"at":"2026-12-23T18:43:08.141Z","type":"checklist","issueId":"ROD-8-1","item":"1"}
+{"at":"2026-12-23T18:43:08.367Z","type":"evidence","issueId":"ROD-8-1","title":"SQL admin seed hash"}
+{"at":"2026-12-23T18:43:08.589Z","type":"move","issueId":"ROD-8-1","from":"doing","to":"testing"}
+{"at":"2026-12-23T18:43:12.975Z","type":"evidence","issueId":"ROD-8-1","title":"Local login after hash update"}
+{"at":"2026-12-23T18:43:13.231Z","type":"checklist","issueId":"ROD-8-1","item":"2"}
