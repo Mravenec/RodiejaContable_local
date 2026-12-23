@@ -5,7 +5,7 @@
 | Id | 8 |
 | Slug | admin-password-rotate |
 | Status | in_progress |
-| Progress | **13%** (0/2 in summarize · column + checklist) |
+| Progress | **40%** (0/2 in summarize · column + checklist) |
 | Color | #a16207 |
 
 ## Board
@@ -23,7 +23,7 @@ This folder is the **operational** board (claims, checklist, %). There is no `.a
 
 ### 0. backlog
 
-- `ROD-8-2` BE · .http fixtures use new admin password _(role:backend)_
+_empty_
 
 ### 1. doing
 
@@ -31,7 +31,7 @@ _empty_
 
 ### 2. testing
 
-- `ROD-8-1` DB · seed and Local hash for admin password _(role:database)_
+_empty_
 
 ### 3. smoke-local
 
@@ -39,7 +39,8 @@ _empty_
 
 ### 4. local-ready
 
-_empty_
+- `ROD-8-1` DB · seed and Local hash for admin password _(role:database)_
+- `ROD-8-2` BE · .http fixtures use new admin password _(role:backend)_
 
 ### 5. qa-development
 
